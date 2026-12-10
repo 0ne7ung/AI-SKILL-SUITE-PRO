@@ -1,0 +1,40 @@
+{
+  "baseline": "7aa26b07704afa5c38ffb6f2053cbfc1d6a43483",
+  "status": "SESSION_GUARD_PARTIAL_NOT_RELEASED",
+  "environment": {
+    "os": "Linux",
+    "node": "v22.16.0"
+  },
+  "initial_tests": {
+    "pass": 29,
+    "fail": 0
+  },
+  "final_tests": {
+    "pass": 37,
+    "fail": 0
+  },
+  "repository_relative_import_retest": {
+    "pass": 37,
+    "fail": 0
+  },
+  "prior_phase_program_tests": 124,
+  "prior_reexecuted_this_phase": false,
+  "cli_examples": {
+    "usage": {
+      "input": 100,
+      "cached_input": 40,
+      "output": 20,
+      "total_tokens": 120,
+      "quota_remaining": null
+    },
+    "invalid_mode_exit": 1
+  },
+  "tested_blob_sha": {
+    "skills/ai-efficiency-pro/scripts/session-guard.mjs": "48771ef9699d4b49ee9589aafa4f0cc13285342c",
+    "tests/test-session-guard.mjs": "ddfb3e23b10b02acfac16f46378194b5724aab27"
+  },
+  "actual_host_execution": "NOT_RUN",
+  "native_compaction": "NOT_RUN",
+  "model_usage_savings": "NOT_MEASURED",
+  "company_data_used": false
+}

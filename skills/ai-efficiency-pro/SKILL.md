@@ -2,7 +2,7 @@
 name: ai-efficiency-pro
 description: "업무·학습·조사·개발의 긴 AI 세션에서 컨텍스트 관리, 즉시 인계 요약, 반복 탐색 감소, 실제 사용량 비교를 지원한다. Use for long tasks, compaction, handoff summaries and token efficiency. 간단한 작업에는 요약·압축을 강제하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-session.1"
 ---
 
 # AI Efficiency PRO
@@ -33,6 +33,9 @@ metadata:
 - 단계가 바뀌었거나, 실제 컨텍스트 압력이 확인되거나, 사용자가 인계를 요청한 경우에만 고려한다.
 - 작업 중간의 미확인 원인, 테스트, 데이터 계약이 손실될 위험이 있으면 먼저 상태를 기록한다.
 - 호스트의 내장 압축이 있으면 이를 우선하고, 이미 압축한 상태에 중복 압축을 강제하지 않는다.
+- 실제 측정과 승인 상태를 확보한 경우에만 선택적으로 [session-guard.mjs](scripts/session-guard.mjs)의 advise, checkpoint, compare, reuse, usage, codex 모드를 사용한다. 추천 결과는 실행 증거가 아니고 호스트 기능을 호출하지 않는다. 소규모 작업에는 실행 자체를 강제하지 않는다.
+- 재사용은 출처·버전·필요 범위·접근 경계·현재 해시가 동일하고 접근 승인이 유효한 경우만 검토한다. 호출자가 현재 관측을 확인하며 해시를 임의로 만들지 않는다.
+- 사용량 기록은 단일 턴 증가분과 세션 누적값을 분리한다. Codex JSON 이벤트 정규화는 확인된 새 세션의 단일 턴만 허용하고 재개/누적 기록을 그대로 합산하지 않는다.
 - 호스트 명령이나 토큰 임계값을 추정해서 실행하지 않는다.
 - 내장 기능이 없으면 필요한 상태 요약을 제공하고 수동 인계할 수 있게 한다.
 - 읽기 범위를 줄이는 것과 실제 컨텍스트를 압축하는 것을 구분한다.
@@ -72,3 +75,4 @@ metadata:
 
 ## 필요할 때 읽을 자료
 - [context-and-metrics.md](references/context-and-metrics.md): 상세 절차, 예시, 예외. 필요한 부분만 읽는다.
+- [session-guard-workflow.md](references/session-guard-workflow.md): 로컬 보조 도구 사용 계약·상태 보존 및 측정

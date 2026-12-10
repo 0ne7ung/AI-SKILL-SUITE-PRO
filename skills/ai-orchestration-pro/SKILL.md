@@ -2,7 +2,7 @@
 name: ai-orchestration-pro
 description: "업무·연구·개발에서 실제 다른 AI에 업무를 전달하거나 독립 검토·역할 분담·협업을 수행하도록 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-session.1"
 ---
 
 # AI Orchestration PRO
@@ -58,6 +58,8 @@ Paseo가 실제로 제공되는 경우 아래 공식 흐름을 사용한다. 다
 - 새 worktree에서 필요한 파일/스킬/미커밋 상태가 자동 전달된다고 가정하지 않는다.
 - 동일 작업 트리에 두 에이전트가 동시에 쓰지 않는다.
 - 자동 재귀 위임, 무한 재검토, 상시 봇 생성, 자동 merge/push는 하지 않는다.
+- 선택적 로컬 협업 판단은 Efficiency의 session-guard를 사용할 수 있다. 요청 종류·승인·데이터 경계·실제 호스트 가용성·기술적 읽기 전용 권한·미완료 쓰기 및 추가 에이전트 예산을 먼저 확인한다. 로컬 판단은 실행 권한을 부여하지 않으며 실제 승인 상태를 별도로 확인한다.
+- 현재 호스트의 공식 프로필과 실제 provider/model을 확인하고 사용자가 정한 추가 호출 한도를 지킨다. 권한 확인이 불가능한 읽기 전용 검토는 외부 위임 대신 현재 에이전트 또는 승인된 수동 인계로 전환한다.
 
 ### 4. 결과 통합
 - advisor/committee 응답이 실제 도착하면 원본 근거와 현재 diff를 대조한다.
@@ -82,3 +84,4 @@ Paseo가 실제로 제공되는 경우 아래 공식 흐름을 사용한다. 다
 
 ## 필요할 때 읽을 자료
 - [handoff-and-review.md](references/handoff-and-review.md): 상세 절차, 예시, 예외. 필요한 부분만 읽는다.
+- [host-integration.md](references/host-integration.md): 실제 호스트 기능·협업 및 사용량 경계

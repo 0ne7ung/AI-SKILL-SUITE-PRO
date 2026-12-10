@@ -2,7 +2,7 @@
 name: documentation-pro
 description: "업무·연구·학습·개발의 기술 문서, 지식 정리, 의사결정 기록, 버전 관리, 장기 인계 및 프로젝트 기억을 지원한다. Use for documentation, knowledge management, decision logs, onboarding, handoff and project continuity. 단순 수정이나 일회성 답변에는 별도 기록 체계를 강제하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-session.1"
 ---
 
 # Documentation & Memory PRO
@@ -45,6 +45,7 @@ metadata:
 - 현재 호스트가 제공하는 실제 메모리 기능과 파일 저장을 구분한다.
 - 프로젝트 간 지속성, 자동 기억, 계정 간 동기화를 보장하지 않는다.
 - 다음 담당자가 읽을 목표·경로·결정·실패·검증 및 다음 작업을 간결하게 정리한다.
+- 긴 작업의 동일 시점 인계에서 누락 방지가 필요하면 Efficiency의 구조화 checkpoint/compare 도구를 선택한다. 목표와 제약, 결정, 실패, 검증 상태, 대기 항목 및 출처를 보존하고 의미·최신성은 실제 원본과 대조한다. 진행 후 변경된 결정은 새로운 시점의 기록으로 남기며 이전 상태를 덮어써서 같게 만들지 않는다.
 - Git 기반 개발이면 기준 커밋·변경 상태, 사무 업무면 원문 버전·검토 상태를 기록한다.
 - 기록에는 비밀값·세션 전문·승인되지 않은 실제 회사 자료를 포함하지 않는다.
 - 수신자가 접근할 수 있는 위치인지 확인한다.
@@ -72,3 +73,4 @@ metadata:
 ## 필요할 때 읽을 자료
 - [knowledge-records.md](references/knowledge-records.md): 결정·상태·지식 기록 템플릿
 - [handoff-and-retention.md](references/handoff-and-retention.md): 세션 인계 및 저장 경계
+- [checkpoint-contract.md](references/checkpoint-contract.md): 기록 보존과 인계 상태 비교
