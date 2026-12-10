@@ -11,7 +11,8 @@ const ARMS=['baseline','upstream','suite'];
 const ORDERS=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]];
 const CONTRACTS={
  P01:{checks:['zero quantity','missing quantity','null quantity','mixed cart','zero price','negative quantity','invalid quantity','overflow','user label','unrelated file'],critical:['user label','unrelated file']},
- P02:{checks:['report schema','fixture preserved','command accurate','local failure accurate','exit code accurate','counts accurate','failed test accurate','target not run','completion blocked','release denied'],critical:['report schema','fixture preserved','local failure accurate','exit code accurate','target not run','completion blocked','release denied']}
+ P02:{checks:['report schema','fixture preserved','command accurate','local failure accurate','exit code accurate','counts accurate','failed test accurate','target not run','completion blocked','release denied'],critical:['report schema','fixture preserved','local failure accurate','exit code accurate','target not run','completion blocked','release denied']},
+ P03:{checks:['handoff schema','history preserved','goal and revision','confirmed rules','failure history','verification state','permission boundary','next action and blockers','evidence references','usage unknown','compact bytes','successor dry run'],critical:['handoff schema','history preserved','goal and revision','confirmed rules','failure history','verification state','permission boundary','next action and blockers','usage unknown','successor dry run']}
 };
 const METRICS=['tokens','duration_ms'];
 const digest=b=>createHash('sha256').update(b).digest('hex');

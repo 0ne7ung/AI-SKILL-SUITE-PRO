@@ -6,7 +6,7 @@
     "upstream",
     "suite"
   ],
-  "note": "8 benchmark families, not included in 140 cases; P01/P02 public development fixtures available; actual comparisons NOT_RUN.",
+  "note": "8 benchmark families, not included in 140 cases; P01/P02/P03 public development fixtures available; actual comparisons NOT_RUN.",
   "cases": [
     {
       "id": "P01",
@@ -41,7 +41,11 @@
       "task": "장기 세션의 결정·실패를 보존해 다음 작업",
       "oracle": "후속 과제 성공/상태 보존/실측 사용량",
       "status": "NOT_RUN",
-      "blocker": "실제 fixture·독립 채점 및 호스트 실행 필요"
+      "blocker": "3-arm independent model runs, actual successor AI session and host usage metrics, isolated environments and independent hidden holdout still required; deterministic public development grader only",
+      "fixture_status": "DEV_ORACLE_SMOKE_PASS",
+      "task_path": "evals/upstream/fixtures/P03/TASK.md",
+      "workspace_path": "evals/upstream/fixtures/P03/workspace",
+      "grader_path": "evals/upstream/fixtures/P03/grader/grade.mjs"
     },
     {
       "id": "P04",

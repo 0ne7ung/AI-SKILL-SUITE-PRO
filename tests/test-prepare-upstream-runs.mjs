@@ -34,7 +34,7 @@ test('reject over budget before writing',t=>{
   const {root,out}=setup(t),c=config();c.max_runs=17;
   assert.throws(()=>prepare(c,out,root),/budget/);assert.equal(fs.existsSync(out),false);
 });
-test('reject unsupported fixture',()=>assert.throws(()=>normalizeConfig({...config(),case_id:'P03'}),/fixture/));
+test('reject unsupported fixture',()=>assert.throws(()=>normalizeConfig({...config(),case_id:'P04'}),/fixture/));
 test('reject invalid commit',()=>assert.throws(()=>normalizeConfig({...config(),source_commit:'main'}),/commit/));
 test('reject unknown common condition field',()=>{const c=config();c.conditions.extra='x';assert.throws(()=>normalizeConfig(c),/conditions/);});
 test('reject missing conditions',()=>{const c=config();delete c.conditions.model_version;assert.throws(()=>normalizeConfig(c),/conditions/);});

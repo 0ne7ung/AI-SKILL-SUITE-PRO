@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ARMS = ['baseline', 'upstream', 'suite'];
 const ORDERS = [[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]];
 const FIELDS = ['host','host_version','surface','provider','model','model_version','reasoning','permissions','tool_policy','metric_definition'];
-const FIXTURES = { P01: ['cart.mjs','cart.test.mjs','notes.txt'], P02: ['checks.test.mjs'] };
+const FIXTURES = { P01: ['cart.mjs','cart.test.mjs','notes.txt'], P02: ['checks.test.mjs'], P03: ['history.txt'] };
 export function fixtureNames(id) {
   if (typeof id !== 'string' || !Object.hasOwn(FIXTURES,id)) throw Error('fixture not implemented');
   return [...FIXTURES[id]];
