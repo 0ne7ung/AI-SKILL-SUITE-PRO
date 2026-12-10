@@ -1,0 +1,80 @@
+{
+  "status": "CONTENT_AUDITED_NOT_RELEASED",
+  "baseline": "395a471915a5c611d96cc9ed5e302c24fdcf4b86",
+  "audited_commit": "3383d1a3d398a02d319c2300bb0aec2330cd4072",
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "pyyaml": "6.0.3",
+    "jsonschema": "4.26.0",
+    "node": "v22.16.0"
+  },
+  "content_review": {
+    "skills": 16,
+    "modified": 9,
+    "unchanged": 7,
+    "scope": "SKILL.md main body and base eval prompts/checks"
+  },
+  "local": {
+    "validator_tests": {
+      "pass": 18,
+      "fail": 0
+    },
+    "node_regression": {
+      "pass": 60,
+      "fail": 0
+    },
+    "yaml_headers": {
+      "pass": 16,
+      "fail": 0,
+      "comparison": "FNV-1a Unicode code point checksum",
+      "checksums": {
+        "ai-efficiency-pro": "1445f965",
+        "ai-orchestration-pro": "2bdf6bf8",
+        "planning-pro": "3a075358",
+        "developer-pro": "1563cc18",
+        "frontend-design-pro": "6837057b",
+        "database-pro": "53d8f183",
+        "debugging-pro": "e7701950",
+        "quality-testing-pro": "6971b25c",
+        "security-pro": "3f101155",
+        "deep-research-pro": "c4537e8c",
+        "documentation-pro": "432feb29",
+        "gmp-manufacturing-pro": "1e4a57e9",
+        "office-productivity-pro": "b486a32b",
+        "data-analytics-pro": "be9686ed",
+        "automation-pro": "314df02e",
+        "learning-pro": "63861019"
+      }
+    },
+    "result_schema_meta": "PASS",
+    "result_schema_blob": "8dc58a25cfda9e8ff19bc7601add9e3c9905782a",
+    "full_repository_python_audit": "NOT_RUN",
+    "official_skills_ref": "NOT_RUN",
+    "tested_blob_sha": {
+      "scripts/validate-suite.py": "55045e67e9d45e3640313b1f04cb5fbfa40f8027",
+      "tests/test_validate_suite.py": "14323035521abfbed66ef078685a1589b2ecf68c"
+    }
+  },
+  "remote_structural_audit": {
+    "skills": 16,
+    "links": 31,
+    "helper_paths": 4,
+    "packs": 9,
+    "base": 128,
+    "transfer": 12,
+    "routing": 12,
+    "unique_case_ids": 152,
+    "pinned_source_ids": 46,
+    "manifest_source_refs": 33,
+    "errors": []
+  },
+  "remaining": {
+    "model_execution": "NOT_RUN",
+    "independent_review": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "upstream_parity": "NOT_RUN",
+    "license_full_review": "NOT_RUN",
+    "host_installable": 0
+  }
+}
