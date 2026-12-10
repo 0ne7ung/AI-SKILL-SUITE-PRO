@@ -361,8 +361,9 @@
         "copilot": "NOT_RUN"
       },
       "additional_sources_required": false,
-      "draft_status": "PLANNED",
-      "layer": "core"
+      "draft_status": "DRAFT_WRITTEN",
+      "layer": "core",
+      "draft_version": "0.4.1-wave4.1"
     },
     {
       "id": "documentation-pro",
@@ -384,8 +385,9 @@
         "copilot": "NOT_RUN"
       },
       "additional_sources_required": false,
-      "draft_status": "PLANNED",
-      "layer": "core"
+      "draft_status": "DRAFT_WRITTEN",
+      "layer": "core",
+      "draft_version": "0.4.1-wave4.1"
     },
     {
       "id": "gmp-manufacturing-pro",
@@ -406,8 +408,23 @@
         "copilot": "NOT_RUN"
       },
       "additional_sources_required": true,
-      "draft_status": "PLANNED",
-      "layer": "specialist"
+      "draft_status": "DRAFT_WRITTEN",
+      "layer": "specialist",
+      "draft_version": "0.4.1-wave4.1",
+      "regulatory_source_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ]
     },
     {
       "id": "office-productivity-pro",

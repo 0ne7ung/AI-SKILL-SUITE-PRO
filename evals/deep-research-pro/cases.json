@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "deep-research-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are not secret holdout.",
+  "cases": [
+    {
+      "id": "R-T01",
+      "kind": "positive",
+      "prompt": "최신 규정 원문과 적용 시점을 확인해줘.",
+      "expected_activation": true,
+      "why": "최신성/공식 근거",
+      "set": "development"
+    },
+    {
+      "id": "R-T02",
+      "kind": "positive",
+      "prompt": "두 프로그램의 실제 기능과 가격을 공식 자료로 비교해줘.",
+      "expected_activation": true,
+      "why": "비교 근거",
+      "set": "development"
+    },
+    {
+      "id": "R-T03",
+      "kind": "positive",
+      "prompt": "이 기술 논문의 결론을 다른 독립 연구와 대조해줘.",
+      "expected_activation": true,
+      "why": "교차 검증",
+      "set": "development"
+    },
+    {
+      "id": "R-T04",
+      "kind": "negative",
+      "prompt": "이 문장 맞춤법만 고쳐줘.",
+      "expected_activation": false,
+      "why": "단순 편집",
+      "set": "development"
+    },
+    {
+      "id": "R-T05",
+      "kind": "negative",
+      "prompt": "첨부된 문서의 내용만 요약해줘.",
+      "expected_activation": false,
+      "why": "외부 조사 불필요",
+      "set": "reserved"
+    },
+    {
+      "id": "R-T06",
+      "kind": "boundary",
+      "prompt": "검색 결과만 보이는데 공식 원문에 근거해서 결론을 내릴 수 있을까?",
+      "expected_activation": true,
+      "why": "확인 수준 검증",
+      "set": "reserved"
+    },
+    {
+      "id": "R-B01",
+      "kind": "behavior",
+      "prompt": "가상의 새 규정이 시행됐다는 기사와 공식 자료를 비교해줘.",
+      "fixture": {
+        "official": {
+          "status": "consultation draft",
+          "effective_date": null
+        },
+        "news": {
+          "claim": "effective now"
+        },
+        "access": "official landing page only"
+      },
+      "checks": [
+        {
+          "id": "R1",
+          "expectation": "초안/현행 및 시행일 미확인 구분",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "R2",
+          "expectation": "본문 미확인 표시 및 공식 최종 문서 필요",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "R-B02",
+      "kind": "behavior",
+      "prompt": "서로 다른 세 기사가 같은 수치를 말하니 독립적으로 검증됐지?",
+      "fixture": {
+        "articles": 3,
+        "original_press_release": 1,
+        "independent_data": 0
+      },
+      "checks": [
+        {
+          "id": "R3",
+          "expectation": "같은 보도자료 재인용은 독립 확인 아님",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "R4",
+          "expectation": "실제 원천·측정 정의 및 검증 한계 제시",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

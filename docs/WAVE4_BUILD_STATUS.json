@@ -1,0 +1,57 @@
+{
+  "version": "0.4.1-wave4.1",
+  "baseline_commit": "d5f2d8b46311945fbdc4442dde92c062b470a70b",
+  "status": "DRAFT_STATIC_CHECKED_NOT_RELEASED",
+  "skills_written": [
+    "deep-research-pro",
+    "documentation-pro",
+    "gmp-manufacturing-pro"
+  ],
+  "skills_total_draft": 12,
+  "planned_total": 16,
+  "cumulative_cases": {
+    "trigger": 72,
+    "behavior": 24,
+    "transfer": 12,
+    "total": 108
+  },
+  "regulatory_sources": 12,
+  "validation": {
+    "scope": "New three skills restricted in-memory checks only",
+    "errors": [],
+    "negative_controls": [
+      {
+        "name": "wrong name",
+        "rejected": true
+      },
+      {
+        "name": "missing ref",
+        "rejected": true
+      },
+      {
+        "name": "missing cases",
+        "rejected": true
+      },
+      {
+        "name": "wrong activation",
+        "rejected": true
+      },
+      {
+        "name": "no critical check",
+        "rejected": true
+      }
+    ],
+    "node_cli_execution": "NOT_RUN",
+    "official_yaml_validation": "NOT_RUN",
+    "agent_evaluation": "NOT_RUN",
+    "windows_install": "NOT_RUN"
+  },
+  "remaining": [
+    "Wave 5 four drafts",
+    "GMP current-version and applicability checks at use",
+    "full suite validation",
+    "independent review",
+    "host tests and A/B evaluation",
+    "installer"
+  ]
+}
