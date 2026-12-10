@@ -173,8 +173,12 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.5.0-session.1",
-      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
+      "draft_version": "0.5.0-collab.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
+      "additional_helpers": [
+        "review-exchange.mjs"
+      ],
+      "local_tool_status": "LINUX_SYNTHETIC_MANUAL_REVIEW_EXCHANGE_PASS"
     },
     {
       "id": "planning-pro",

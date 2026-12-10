@@ -2,7 +2,7 @@
 name: ai-orchestration-pro
 description: "업무·연구·개발에서 실제 다른 AI에 업무를 전달하거나 독립 검토·역할 분담·협업을 수행하도록 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
 metadata:
-  version: "0.5.0-session.1"
+  version: "0.5.0-collab.1"
 ---
 
 # AI Orchestration PRO
@@ -62,6 +62,7 @@ Paseo가 실제로 제공되는 경우 아래 공식 흐름을 사용한다. 다
 - 현재 호스트의 공식 프로필과 실제 provider/model을 확인하고 사용자가 정한 추가 호출 한도를 지킨다. 권한 확인이 불가능한 읽기 전용 검토는 외부 위임 대신 현재 에이전트 또는 승인된 수동 인계로 전환한다.
 
 ### 4. 결과 통합
+- 단일 advisor의 가상 자료 수동 리뷰를 사용자가 승인한 경우에만 선택적으로 [review-exchange.mjs](scripts/review-exchange.mjs)를 활용할 수 있다. [수동 리뷰 교환 계약](references/review-exchange.md)에 따라 기존 Efficiency의 context-pack과 usage-plan이 같은 프로젝트/작업/접근 경계에서 연결되는지 확인하고, 별도 보관한 요청 해시와 응답 항목을 대조한다. 두 스킬의 상대 경로 배치가 확인되지 않으면 수동 절차로 전환한다. 이 파일럿은 synthetic만 허용하고 실제 회사 자료, approved_local, 자동 모델 호출, 권한 강제, 쓰기 및 자동 반영은 지원하지 않는다. 응답의 PASS는 리뷰어 진술일 뿐 작업 완료 증거가 아니다.
 - advisor/committee 응답이 실제 도착하면 원본 근거와 현재 diff를 대조한다.
 - 의견의 일치가 사실을 보장하지 않는다. 검증 가능성과 비용·위험으로 판단한다.
 - 구현 인계는 생성/전달 상태와 완료 상태를 분리한다.
