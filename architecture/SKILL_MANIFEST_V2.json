@@ -118,9 +118,9 @@
     {
       "id": "ai-efficiency-pro",
       "group": "core",
-      "trigger": "컨텍스트 압축·장기 세션·중복 탐색",
-      "non_trigger": "단순 설명이나 일회성 수정",
-      "acceptance": "컨텍스트 보존 목록 및 실제 측정 가능 여부",
+      "trigger": "업무·학습·조사·개발의 컨텍스트/사용량",
+      "non_trigger": "단순 작업",
+      "acceptance": "핵심 정보 보존·실측 여부",
       "source_ids": [
         "R01-F01",
         "R10-F01",
@@ -138,14 +138,15 @@
       },
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "core"
+      "layer": "core",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "ai-orchestration-pro",
       "group": "core",
-      "trigger": "명시적인 인계·독립 의견·고난도 협업",
-      "non_trigger": "작은 수정과 일반 질문",
-      "acceptance": "프로필·위임 범위·결과 검증",
+      "trigger": "업무·연구·개발 협업 및 인계",
+      "non_trigger": "작은 작업/추가 호출 불필요",
+      "acceptance": "권한·실제 협업·근거·수동 대체",
       "source_ids": [
         "R09-F02",
         "R09-F03",
@@ -163,14 +164,15 @@
       },
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "core"
+      "layer": "core",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "planning-pro",
       "group": "core",
-      "trigger": "다단계 구현·아키텍처·인터페이스 결정",
-      "non_trigger": "명확한 단일 수정",
-      "acceptance": "수용 기준·파일 범위·의존성·검증 방법",
+      "trigger": "다단계 업무·연구·학습·개발 계획",
+      "non_trigger": "단순 작업",
+      "acceptance": "목표·수용 기준·의존성·검증",
       "source_ids": [
         "R02-F04",
         "R05-F01"
@@ -186,14 +188,15 @@
       },
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "core"
+      "layer": "core",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "developer-pro",
       "group": "development",
-      "trigger": "일반 구현·API·리팩터링",
-      "non_trigger": "순수 조사·UI 전용 또는 DB 전용 변경",
-      "acceptance": "diff·계약·오류 처리·통합 검증",
+      "trigger": "소프트웨어·웹·CLI 기능 및 API 구현",
+      "non_trigger": "순수 조사·UI/DB 전용",
+      "acceptance": "실제 스택·계약·변경·통합 검증",
       "source_ids": [
         "R02-F04",
         "R01-F02",
@@ -210,14 +213,15 @@
       },
       "additional_sources_required": true,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "specialist"
+      "layer": "specialist",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "frontend-design-pro",
       "group": "development",
-      "trigger": "UI·UX·React·3D·접근성",
-      "non_trigger": "API 전용 수정",
-      "acceptance": "화면 상태·접근성·브라우저·성능 증거",
+      "trigger": "웹·앱 UI/UX·디자인·접근성·해당시 3D",
+      "non_trigger": "API/DB 전용",
+      "acceptance": "디자인 방향·사용자 흐름·실제 화면·성능",
       "source_ids": [
         "R03-F02",
         "R03-F03",
@@ -238,14 +242,15 @@
       },
       "additional_sources_required": true,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "specialist"
+      "layer": "specialist",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "database-pro",
       "group": "development",
-      "trigger": "PostgreSQL 스키마·쿼리·권한·마이그레이션",
-      "non_trigger": "스타일 수정",
-      "acceptance": "격리 DB 제약·권한·복구 검증",
+      "trigger": "데이터 저장소·무결성·권한·복구",
+      "non_trigger": "DB 무관",
+      "acceptance": "실제 DB의 제약·변경·권한·복구",
       "source_ids": [
         "R08-F01",
         "R08-F02"
@@ -261,14 +266,15 @@
       },
       "additional_sources_required": true,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "specialist"
+      "layer": "specialist",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "debugging-pro",
       "group": "development",
-      "trigger": "오류·테스트 실패·예상 외 동작",
-      "non_trigger": "정상 신규 구현",
-      "acceptance": "재현·근본 원인 근거·최소 수정·회귀",
+      "trigger": "코드·문서·데이터·앱 연결 오류",
+      "non_trigger": "정상 신규 작업",
+      "acceptance": "실패 경계·새 근거·재검증",
       "source_ids": [
         "R02-F01"
       ],
@@ -283,14 +289,15 @@
       },
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "core"
+      "layer": "core",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "quality-testing-pro",
       "group": "quality",
-      "trigger": "구현 완료 검증·테스트·리뷰",
-      "non_trigger": "코드 없는 가벼운 설명",
-      "acceptance": "명령·종료코드·실제 결과·대상 환경",
+      "trigger": "업무 산출물·데이터·코드 검증",
+      "non_trigger": "가벼운 설명",
+      "acceptance": "실제 근거·목표 환경·미실행",
       "source_ids": [
         "R01-F02",
         "R02-F02",
@@ -307,14 +314,15 @@
       },
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "specialist"
+      "layer": "specialist",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "security-pro",
       "group": "quality",
-      "trigger": "인증·권한·민감정보·외부연결·보안 검토",
-      "non_trigger": "일반 CSS(기본 안전 규칙은 적용)",
-      "acceptance": "위협·권한·검증·잔여 위험",
+      "trigger": "업무/개발 정보 보호·권한·외부 전송",
+      "non_trigger": "단순 비민감 수정",
+      "acceptance": "실제 신뢰 경계·권한·잔여 위험",
       "source_ids": [
         "R01-F03",
         "R05-F02",
@@ -331,7 +339,8 @@
       },
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
-      "layer": "specialist"
+      "layer": "specialist",
+      "draft_version": "0.4.1-universal.1"
     },
     {
       "id": "deep-research-pro",
