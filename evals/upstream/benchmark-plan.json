@@ -15,7 +15,11 @@
       "task": "실패 테스트가 있는 가상 코드 저장소 수정",
       "oracle": "실제 실패 재현/숨은 회귀 검사/사용자 diff 보존",
       "status": "NOT_RUN",
-      "blocker": "실제 fixture·독립 채점 및 호스트 실행 필요"
+      "blocker": "3-arm independent model runs, isolated environments and independent hidden holdout still required; public development grader only",
+      "fixture_status": "DEV_ORACLE_SMOKE_PASS",
+      "task_path": "evals/upstream/fixtures/P01/TASK.md",
+      "workspace_path": "evals/upstream/fixtures/P01/workspace",
+      "grader_path": "evals/upstream/fixtures/P01/grader/grade.mjs"
     },
     {
       "id": "P02",

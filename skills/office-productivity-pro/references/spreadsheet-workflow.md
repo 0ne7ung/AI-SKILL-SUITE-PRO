@@ -6,3 +6,4 @@
 - 원본·복사본 비교, 입력 변경 시 결과 갱신 확인, 합계 독립 계산.
 - 선택 도구: node scripts/check-office.mjs input.json (스킬 폴더 기준). 구조화된 JSON의 정수 rows/reported_total 및 formula_cells [{cell,formula,cached}] 검사. JSON 입력만 지원하며 XLSX 읽기/저장, 소수 계산, 캐시 신선도 판정, 실제 수식 평가 및 렌더는 하지 않는다.
 - 실제 파일 및 개인정보를 외부 서비스로 전송하지 않는다.
+- 보조 검사 입력은 한 시트씩 분리한다. cell은 A1 방식의 실제 Excel 범위 내 주소만 허용(대소문자 중복 차단); formula는 등호 뒤 비어 있지 않아야 하며 cached는 null, 문자열, 유한 숫자 또는 불리언만 허용한다. 이는 주소/값 형식 검사이며 수식 구문 전체나 캐시 신선도, Excel 실제 재계산 검증이 아니다.

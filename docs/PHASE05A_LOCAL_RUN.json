@@ -1,0 +1,58 @@
+{
+  "baseline_commit": "6ca3dc19ecf28b9cb9d26cd26d9b5bad71fc94da",
+  "environment": {
+    "os": "Linux",
+    "node": "v22.16.0"
+  },
+  "baseline_blob_matches": 7,
+  "baseline_tests": {
+    "wave5": 20,
+    "summary": 8,
+    "failed": 0
+  },
+  "regression": {
+    "existing": 28,
+    "new": 32,
+    "failed": 0
+  },
+  "office_cli_baseline": {
+    "valid": 0,
+    "invalid_total": 2
+  },
+  "office_defect": "invalid address, bare equals, object cache accepted in combination",
+  "p01": {
+    "original": {
+      "visible_pass": 1,
+      "visible_total": 2,
+      "grade_pass": 7,
+      "grade_total": 10,
+      "exit": 1
+    },
+    "reference_patch": {
+      "visible_pass": 2,
+      "visible_total": 2,
+      "grade_pass": 10,
+      "grade_total": 10,
+      "exit": 0
+    },
+    "model_evaluation": "NOT_RUN",
+    "holdout": "PUBLIC_DEVELOPMENT_ONLY"
+  },
+  "locally_tested_blob_sha": {
+    "skills/office-productivity-pro/scripts/check-office.mjs": "9ab81ccbd7112f2604b2f1dc8d211d6993a35563",
+    "scripts/validate-eval-evidence.mjs": "8e3489472a793662abcada30d789e97b8d50077b",
+    "tests/phase05-evidence.mjs": "f92ee0bc026e9168cfab90730cff2aa3c2503c12",
+    "evals/upstream/fixtures/P01/workspace/cart.mjs": "ea4eaf312b6acfa7de9462aa8c462c0667f1b362",
+    "evals/upstream/fixtures/P01/workspace/cart.test.mjs": "2f2571c2b55ac396fb09b59d5ff68816a7b3bc89",
+    "evals/upstream/fixtures/P01/workspace/notes.txt": "ae2793c8c2d6d16558c2148a24979a641894e9ac",
+    "evals/upstream/fixtures/P01/grader/grade.mjs": "9974b891eb0e1d94f97dbe2fe918e4d962e76c9f",
+    "evals/upstream/fixtures/P01/TASK.md": "3ba5a0fe7775a47d39d3cea51e659da7deee843c"
+  },
+  "limitations": [
+    "No complete YAML/JSON Schema validation",
+    "No Windows or actual agent test",
+    "No independent Gemini review",
+    "No actual DOCX/XLSX manipulation or formula recalculation",
+    "Evidence authenticity not established"
+  ]
+}
