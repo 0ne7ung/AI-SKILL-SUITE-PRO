@@ -1,0 +1,130 @@
+{
+  "version": "0.4.1-wave5.1",
+  "baseline_commit": "6ba14f84de6368eec7cb591f20a54dfe2b50f08c",
+  "status": "ALL_DRAFTS_WRITTEN_NOT_RELEASED",
+  "drafts": 16,
+  "new_skills": [
+    "office-productivity-pro",
+    "data-analytics-pro",
+    "automation-pro",
+    "learning-pro"
+  ],
+  "cases": {
+    "trigger": 96,
+    "behavior": 32,
+    "transfer": 12,
+    "total": 140
+  },
+  "validation": {
+    "scope": "New four skill metadata/reference/case limited checks; same authored helper functions executed on synthetic inputs inside JS isolate, not Node CLI or actual file tools",
+    "errors": [],
+    "helper_function_tests": [
+      {
+        "name": "office sum",
+        "pass": true
+      },
+      {
+        "name": "office wrong total",
+        "pass": true
+      },
+      {
+        "name": "office missing cache",
+        "pass": true
+      },
+      {
+        "name": "office formula error",
+        "pass": true
+      },
+      {
+        "name": "office overflow",
+        "pass": true,
+        "error": "unsafe sum"
+      },
+      {
+        "name": "data weighted ratio",
+        "pass": true
+      },
+      {
+        "name": "data duplicate",
+        "pass": true
+      },
+      {
+        "name": "data missing key",
+        "pass": true
+      },
+      {
+        "name": "data zero denominator",
+        "pass": true
+      },
+      {
+        "name": "data invalid input",
+        "pass": true
+      },
+      {
+        "name": "plan topological",
+        "pass": true
+      },
+      {
+        "name": "plan collision",
+        "pass": true,
+        "error": "duplicate target"
+      },
+      {
+        "name": "plan traversal",
+        "pass": true,
+        "error": "unsafe target"
+      },
+      {
+        "name": "plan cycle",
+        "pass": true,
+        "error": "dependency cycle"
+      },
+      {
+        "name": "plan missing dependency",
+        "pass": true,
+        "error": "missing dependency"
+      },
+      {
+        "name": "plan overlapping",
+        "pass": true,
+        "error": "overlapping targets"
+      },
+      {
+        "name": "review due",
+        "pass": true
+      },
+      {
+        "name": "review bad date",
+        "pass": true,
+        "error": "invalid calendar date"
+      },
+      {
+        "name": "review future",
+        "pass": true,
+        "error": "future review"
+      },
+      {
+        "name": "review duplicate",
+        "pass": true,
+        "error": "invalid review item"
+      }
+    ],
+    "node_cli_execution": "NOT_RUN",
+    "official_yaml_validation": "NOT_RUN",
+    "model_eval": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "upstream_performance": "NOT_RUN"
+  },
+  "sources": {
+    "github": 4,
+    "web": 10
+  },
+  "remaining": [
+    "Full suite integrated validation",
+    "Original upstream feature and behavior comparison",
+    "Independent review",
+    "Actual agent/host evaluation",
+    "Installer and release",
+    "Data analytics upstream research"
+  ]
+}

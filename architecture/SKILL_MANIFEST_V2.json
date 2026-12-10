@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "design_version": "0.3.1-universal",
-  "status": "UNIVERSAL_DRAFT_NOT_INSTALLABLE",
+  "status": "ALL_DRAFTS_WRITTEN_NOT_RELEASED",
   "baseline_commit": "fe85c5fc120341cc47500b198a2e4e552a5a4e9f",
   "canonical_root": "skills",
   "project_install_root": ".agents/skills",
@@ -439,16 +439,26 @@
       "layer": "specialist",
       "wave": "wave-5",
       "entry": "skills/office-productivity-pro/SKILL.md",
-      "draft_status": "PLANNED_RESEARCH_REQUIRED",
+      "draft_status": "DRAFT_WRITTEN",
       "source_ids": [],
-      "additional_sources_required": true,
+      "additional_sources_required": false,
       "installable": false,
       "host_status": {
         "codex": "NOT_RUN",
         "omp": "NOT_RUN",
         "antigravity": "NOT_RUN",
         "copilot": "NOT_RUN"
-      }
+      },
+      "draft_version": "0.4.1-wave5.1",
+      "additional_source_ids": [
+        "W5-G01",
+        "W5-G02",
+        "W5-G03",
+        "W5-S01",
+        "W5-S02",
+        "W5-S03"
+      ],
+      "helper": "check-office.mjs"
     },
     {
       "id": "data-analytics-pro",
@@ -463,7 +473,7 @@
       "layer": "specialist",
       "wave": "wave-5",
       "entry": "skills/data-analytics-pro/SKILL.md",
-      "draft_status": "PLANNED_RESEARCH_REQUIRED",
+      "draft_status": "DRAFT_WRITTEN",
       "source_ids": [],
       "additional_sources_required": true,
       "installable": false,
@@ -472,7 +482,13 @@
         "omp": "NOT_RUN",
         "antigravity": "NOT_RUN",
         "copilot": "NOT_RUN"
-      }
+      },
+      "draft_version": "0.4.1-wave5.1",
+      "additional_source_ids": [
+        "W5-S04",
+        "W5-S05"
+      ],
+      "helper": "profile-data.mjs"
     },
     {
       "id": "automation-pro",
@@ -487,16 +503,24 @@
       "layer": "specialist",
       "wave": "wave-5",
       "entry": "skills/automation-pro/SKILL.md",
-      "draft_status": "PLANNED_RESEARCH_REQUIRED",
+      "draft_status": "DRAFT_WRITTEN",
       "source_ids": [],
-      "additional_sources_required": true,
+      "additional_sources_required": false,
       "installable": false,
       "host_status": {
         "codex": "NOT_RUN",
         "omp": "NOT_RUN",
         "antigravity": "NOT_RUN",
         "copilot": "NOT_RUN"
-      }
+      },
+      "draft_version": "0.4.1-wave5.1",
+      "additional_source_ids": [
+        "W5-G04",
+        "W5-S06",
+        "W5-S07",
+        "W5-S08"
+      ],
+      "helper": "check-plan.mjs"
     },
     {
       "id": "learning-pro",
@@ -511,16 +535,22 @@
       "layer": "specialist",
       "wave": "wave-5",
       "entry": "skills/learning-pro/SKILL.md",
-      "draft_status": "PLANNED_RESEARCH_REQUIRED",
+      "draft_status": "DRAFT_WRITTEN",
       "source_ids": [],
-      "additional_sources_required": true,
+      "additional_sources_required": false,
       "installable": false,
       "host_status": {
         "codex": "NOT_RUN",
         "omp": "NOT_RUN",
         "antigravity": "NOT_RUN",
         "copilot": "NOT_RUN"
-      }
+      },
+      "draft_version": "0.4.1-wave5.1",
+      "additional_source_ids": [
+        "W5-S09",
+        "W5-S10"
+      ],
+      "helper": "review-queue.mjs"
     }
   ],
   "defaults": {

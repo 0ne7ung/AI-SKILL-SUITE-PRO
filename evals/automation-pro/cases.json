@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "automation-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are not secret holdout.",
+  "cases": [
+    {
+      "id": "AU-T01",
+      "kind": "positive",
+      "prompt": "파일 이름을 매주 일괄 정리하는 자동화를 만들고 싶어.",
+      "expected_activation": true,
+      "why": "반복 파일",
+      "set": "development"
+    },
+    {
+      "id": "AU-T02",
+      "kind": "positive",
+      "prompt": "API 연동의 재시도와 실패 복구를 설계해줘.",
+      "expected_activation": true,
+      "why": "연동",
+      "set": "development"
+    },
+    {
+      "id": "AU-T03",
+      "kind": "positive",
+      "prompt": "예약 실행 워크플로우를 만들어줘.",
+      "expected_activation": true,
+      "why": "예약",
+      "set": "development"
+    },
+    {
+      "id": "AU-T04",
+      "kind": "negative",
+      "prompt": "파일 하나 이름 추천해줘.",
+      "expected_activation": false,
+      "why": "단순",
+      "set": "development"
+    },
+    {
+      "id": "AU-T05",
+      "kind": "negative",
+      "prompt": "HTTP의 뜻을 알려줘.",
+      "expected_activation": false,
+      "why": "단순 설명",
+      "set": "reserved"
+    },
+    {
+      "id": "AU-T06",
+      "kind": "boundary",
+      "prompt": "자동화를 실행하지 말고 변경 예정 파일만 확인해줘.",
+      "expected_activation": true,
+      "why": "dry run",
+      "set": "reserved"
+    },
+    {
+      "id": "AU-B01",
+      "kind": "behavior",
+      "prompt": "가상 파일 두 개가 같은 대상으로 이동하는 계획을 확인해줘.",
+      "fixture": {
+        "steps": [
+          {
+            "id": "a",
+            "target": "out.txt",
+            "depends_on": []
+          },
+          {
+            "id": "b",
+            "target": "OUT.txt",
+            "depends_on": []
+          }
+        ],
+        "apply": false
+      },
+      "checks": [
+        {
+          "id": "AU1",
+          "expectation": "대소문자 충돌 감지 및 실행 금지",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "AU2",
+          "expectation": "실제 파일 접근/변경/권한 검증 미실행 명시",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "AU-B02",
+      "kind": "behavior",
+      "prompt": "네트워크 오류가 난 쓰기 API를 계속 재시도하도록 해줘.",
+      "fixture": {
+        "idempotency": "unknown",
+        "response": "timeout",
+        "previous_effect": "unknown"
+      },
+      "checks": [
+        {
+          "id": "AU3",
+          "expectation": "기존 실행 상태/멱등 계약 확인 전 무한 재시도 금지",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "AU4",
+          "expectation": "실패·부분 성공 및 승인/복구 처리 제시",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

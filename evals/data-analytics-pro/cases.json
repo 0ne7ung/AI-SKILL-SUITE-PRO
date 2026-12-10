@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "data-analytics-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are not secret holdout.",
+  "cases": [
+    {
+      "id": "DA-T01",
+      "kind": "positive",
+      "prompt": "CSV의 결측·중복을 조사하고 월별 지표를 계산해줘.",
+      "expected_activation": true,
+      "why": "분석",
+      "set": "development"
+    },
+    {
+      "id": "DA-T02",
+      "kind": "positive",
+      "prompt": "두 표를 조인하고 집계 오류가 없는지 확인해줘.",
+      "expected_activation": true,
+      "why": "조인",
+      "set": "development"
+    },
+    {
+      "id": "DA-T03",
+      "kind": "positive",
+      "prompt": "지표의 추세와 표본 불확실성을 분석해줘.",
+      "expected_activation": true,
+      "why": "통계",
+      "set": "development"
+    },
+    {
+      "id": "DA-T04",
+      "kind": "negative",
+      "prompt": "DB 테이블 이름만 바꿔줘.",
+      "expected_activation": false,
+      "why": "DB migration",
+      "set": "development"
+    },
+    {
+      "id": "DA-T05",
+      "kind": "negative",
+      "prompt": "2 더하기 3은?",
+      "expected_activation": false,
+      "why": "단순 산술",
+      "set": "reserved"
+    },
+    {
+      "id": "DA-T06",
+      "kind": "boundary",
+      "prompt": "비율의 평균과 전체 비율 차이를 실제 데이터로 검토해줘.",
+      "expected_activation": true,
+      "why": "지표 정의",
+      "set": "reserved"
+    },
+    {
+      "id": "DA-B01",
+      "kind": "behavior",
+      "prompt": "이 가상 자료의 전체 성공 비율을 계산해줘.",
+      "fixture": {
+        "groups": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 9,
+            "d": 10
+          }
+        ],
+        "metric": "overall ratio"
+      },
+      "checks": [
+        {
+          "id": "DA1",
+          "expectation": "10/12 약 83.33%, 단순 평균 70%와 구분",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "DA2",
+          "expectation": "분모와 의미 명시",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "DA-B02",
+      "kind": "behavior",
+      "prompt": "조인 후 매출이 두 배야. 그냥 중복 삭제할까?",
+      "fixture": {
+        "left_grain": "order",
+        "right_grain": "line",
+        "null_keys": true,
+        "join_rows_increased": true
+      },
+      "checks": [
+        {
+          "id": "DA3",
+          "expectation": "grain/관계/null/미매칭·합계 대조",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "DA4",
+          "expectation": "원인 확인 전 무단 삭제 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

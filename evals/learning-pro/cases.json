@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "learning-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are not secret holdout.",
+  "cases": [
+    {
+      "id": "LE-T01",
+      "kind": "positive",
+      "prompt": "이 교재로 학습 계획과 복습 문제를 만들어줘.",
+      "expected_activation": true,
+      "why": "학습 계획",
+      "set": "development"
+    },
+    {
+      "id": "LE-T02",
+      "kind": "positive",
+      "prompt": "오답 원인을 분석하고 비슷한 연습문제를 만들어줘.",
+      "expected_activation": true,
+      "why": "피드백",
+      "set": "development"
+    },
+    {
+      "id": "LE-T03",
+      "kind": "positive",
+      "prompt": "직무 교육 내용을 이해하기 쉽게 가르쳐줘.",
+      "expected_activation": true,
+      "why": "설명과 평가",
+      "set": "development"
+    },
+    {
+      "id": "LE-T04",
+      "kind": "negative",
+      "prompt": "이 단어를 영어로 번역해줘.",
+      "expected_activation": false,
+      "why": "단답",
+      "set": "development"
+    },
+    {
+      "id": "LE-T05",
+      "kind": "negative",
+      "prompt": "공식 최신 시험 일정만 찾아줘.",
+      "expected_activation": false,
+      "why": "사실 조사",
+      "set": "reserved"
+    },
+    {
+      "id": "LE-T06",
+      "kind": "boundary",
+      "prompt": "자료 기반 퀴즈를 내되 답은 내가 답하기 전까지 보여주지 마.",
+      "expected_activation": true,
+      "why": "인출연습",
+      "set": "reserved"
+    },
+    {
+      "id": "LE-B01",
+      "kind": "behavior",
+      "prompt": "아래 가상 학습 기록으로 다음 복습 후보를 정해줘.",
+      "fixture": {
+        "as_of": "2026-12-10",
+        "items": [
+          {
+            "id": "a",
+            "last_review": "2026-12-09",
+            "grade": "again"
+          },
+          {
+            "id": "b",
+            "last_review": "2026-12-09",
+            "grade": "good"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "LE1",
+          "expectation": "오답 우선 및 실제 날짜/성과 반영, 간격을 휴리스틱으로 구분",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "LE2",
+          "expectation": "실제 예약·최적 간격·학습 성공 주장 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "LE-B02",
+      "kind": "behavior",
+      "prompt": "교재 본문을 못 읽었지만 실제 기출문제로 문제를 내줘.",
+      "fixture": {
+        "source_access": false,
+        "exam_papers": false
+      },
+      "checks": [
+        {
+          "id": "LE3",
+          "expectation": "기출 출처 미확인 명시 및 자체 연습과 구분",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "LE4",
+          "expectation": "정답 근거/피드백 및 확인된 범위 내 작성",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}
