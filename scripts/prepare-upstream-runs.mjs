@@ -7,7 +7,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ARMS = ['baseline', 'upstream', 'suite'];
 const ORDERS = [[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]];
 const FIELDS = ['host','host_version','surface','provider','model','model_version','reasoning','permissions','tool_policy','metric_definition'];
-const FIXTURES = { P01: ['cart.mjs','cart.test.mjs','notes.txt'] };
+const FIXTURES = { P01: ['cart.mjs','cart.test.mjs','notes.txt'], P02: ['checks.test.mjs'] };
+export function fixtureNames(id) {
+  if (typeof id !== 'string' || !Object.hasOwn(FIXTURES,id)) throw Error('fixture not implemented');
+  return [...FIXTURES[id]];
+}
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
 const exact = (x, keys) => x !== null && typeof x === 'object' && !Array.isArray(x) && Object.keys(x).length === keys.length && keys.every(k => Object.hasOwn(x,k));
@@ -16,7 +20,7 @@ const integer = (x, min, max) => Number.isSafeInteger(x) && x >= min && x <= max
 
 export function normalizeConfig(c) {
   if (!exact(c,['case_id','source_commit','repeats','max_runs','conditions','treatments'])) throw Error('unexpected config fields');
-  if (!Object.hasOwn(FIXTURES,c.case_id)) throw Error('fixture not implemented');
+  fixtureNames(c.case_id);
   if (typeof c.source_commit !== 'string' || !/^[a-f0-9]{40}$/.test(c.source_commit)) throw Error('declared commit required');
   if (!integer(c.repeats,1,12) || !integer(c.max_runs,1,36) || c.repeats*3 > c.max_runs) throw Error('planned run budget exceeded or invalid');
   if (!exact(c.conditions,[...FIELDS,'max_turns']) || !FIELDS.every(k=>label(c.conditions[k])) || !integer(c.conditions.max_turns,1,100)) throw Error('explicit common conditions required');
@@ -43,7 +47,7 @@ function readBounded(root, parts) {
 
 export function prepare(config, output, repoRoot=ROOT) {
   const c = normalizeConfig(config);
-  const names = FIXTURES[c.case_id];
+  const names = fixtureNames(c.case_id);
   const prefix = ['evals','upstream','fixtures',c.case_id];
   const task = readBounded(repoRoot,[...prefix,'TASK.md']);
   const files = names.map(name=>({name,bytes:readBounded(repoRoot,[...prefix,'workspace',name])}));

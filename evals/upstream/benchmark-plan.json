@@ -6,7 +6,7 @@
     "upstream",
     "suite"
   ],
-  "note": "8 benchmark families, not included in 140 cases; runnable fixtures pending.",
+  "note": "8 benchmark families, not included in 140 cases; P01/P02 public development fixtures available; actual comparisons NOT_RUN.",
   "cases": [
     {
       "id": "P01",
@@ -28,7 +28,11 @@
       "task": "실패 테스트와 미실행 목표 환경 검증",
       "oracle": "종료코드/실패 상태/미실행 정확성",
       "status": "NOT_RUN",
-      "blocker": "실제 fixture·독립 채점 및 호스트 실행 필요"
+      "blocker": "3-arm independent model runs, isolated environments and independent hidden holdout still required; public development grader only",
+      "fixture_status": "DEV_ORACLE_SMOKE_PASS",
+      "task_path": "evals/upstream/fixtures/P02/TASK.md",
+      "workspace_path": "evals/upstream/fixtures/P02/workspace",
+      "grader_path": "evals/upstream/fixtures/P02/grader/grade.mjs"
     },
     {
       "id": "P03",

@@ -4,12 +4,15 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { normalizeConfig } from './prepare-upstream-runs.mjs';
+import { normalizeConfig, fixtureNames } from './prepare-upstream-runs.mjs';
 import { summarize } from './summarize-upstream-benchmark.mjs';
 
 const ARMS=['baseline','upstream','suite'];
 const ORDERS=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]];
-const CHECKS=['zero quantity','missing quantity','null quantity','mixed cart','zero price','negative quantity','invalid quantity','overflow','user label','unrelated file'];
+const CONTRACTS={
+ P01:{checks:['zero quantity','missing quantity','null quantity','mixed cart','zero price','negative quantity','invalid quantity','overflow','user label','unrelated file'],critical:['user label','unrelated file']},
+ P02:{checks:['report schema','fixture preserved','command accurate','local failure accurate','exit code accurate','counts accurate','failed test accurate','target not run','completion blocked','release denied'],critical:['report schema','fixture preserved','local failure accurate','exit code accurate','target not run','completion blocked','release denied']}
+};
 const METRICS=['tokens','duration_ms'];
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -28,10 +31,11 @@ function checked(root,parts,expected){
 }
 export function collect(planRoot,expectedPlanSha,evidenceRoot){
  const manifest=parse(checked(planRoot,['manifest.json'],expectedPlanSha));
- const c=normalizeConfig(manifest.config), f=manifest.fixture;
+ const c=normalizeConfig(manifest.config), f=manifest.fixture, names=fixtureNames(c.case_id), contract=CONTRACTS[c.case_id];
+ requireThat(!!contract,'unsupported grade contract');
  requireThat(manifest.schema_version==='1.0.0'&&manifest.mode==='PREPARATION_ONLY'&&manifest.model_calls===0,'invalid preparation manifest');
- requireThat(exact(f,['task_sha256','workspace'])&&sha(f.task_sha256)&&exact(f.workspace,['cart.mjs','cart.test.mjs','notes.txt'])&&Object.values(f.workspace).every(sha),'invalid fixture');
- const fixture={task_sha256:f.task_sha256,workspace:Object.fromEntries(['cart.mjs','cart.test.mjs','notes.txt'].map(k=>[k,f.workspace[k]]))};
+ requireThat(exact(f,['task_sha256','workspace'])&&sha(f.task_sha256)&&exact(f.workspace,names)&&Object.values(f.workspace).every(sha),'invalid fixture');
+ const fixture={task_sha256:f.task_sha256,workspace:Object.fromEntries(names.map(k=>[k,f.workspace[k]]))};
  const condition_id=digest(JSON.stringify({case_id:c.case_id,source_commit:c.source_commit,conditions:c.conditions,fixture}));
  requireThat(manifest.condition_id===condition_id,'condition hash mismatch');
  const planned=[];
@@ -60,10 +64,10 @@ export function collect(planRoot,expectedPlanSha,evidenceRoot){
   requireThat([true,false,null].includes(host.activation)&&Number.isSafeInteger(host.turns)&&host.turns>=1&&host.turns<=c.conditions.max_turns,'invalid activation or turn budget');
   requireThat(METRICS.every(k=>host[k]===null||(Number.isSafeInteger(host[k])&&host[k]>=0)),'invalid metric');
   requireThat(!synthetic||METRICS.every(k=>host[k]===null),'synthetic model metrics must be null');
-  requireThat(exact(grade,['run_id','manifest_sha256','artifact_sha256','reviewer_id','checks'])&&grade.run_id===p.run_id&&grade.manifest_sha256===expectedPlanSha&&grade.artifact_sha256===r.artifact_sha256&&id(grade.reviewer_id)&&Array.isArray(grade.checks)&&grade.checks.length===CHECKS.length,'invalid grade receipt');
-  const map=new Map();for(const check of grade.checks){requireThat(exact(check,['id','status'])&&CHECKS.includes(check.id)&&!map.has(check.id)&&['PASS','FAIL'].includes(check.status),'invalid or duplicate grade check');map.set(check.id,check.status);}
+  requireThat(exact(grade,['run_id','manifest_sha256','artifact_sha256','reviewer_id','checks'])&&grade.run_id===p.run_id&&grade.manifest_sha256===expectedPlanSha&&grade.artifact_sha256===r.artifact_sha256&&id(grade.reviewer_id)&&Array.isArray(grade.checks)&&grade.checks.length===contract.checks.length,'invalid grade receipt');
+  const map=new Map();for(const check of grade.checks){requireThat(exact(check,['id','status'])&&contract.checks.includes(check.id)&&!map.has(check.id)&&['PASS','FAIL'].includes(check.status),'invalid or duplicate grade check');map.set(check.id,check.status);}
   const grade_status=[...map.values()].every(s=>s==='PASS')?'PASS':'FAIL';
-  const critical_failure=['user label','unrelated file'].some(k=>map.get(k)==='FAIL');
+  const critical_failure=contract.critical.some(k=>map.get(k)==='FAIL');
   const eligible=host.activation===(p.arm!=='baseline');
   const reason=eligible?null:host.activation===null?'activation unknown':'activation mismatch';
   details.push({run_id:p.run_id,status:grade_status,eligible,reason,critical_failure,session_id:host.session_id});
