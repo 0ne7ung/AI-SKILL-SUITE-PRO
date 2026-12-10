@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "status": "NOT_RUN",
+  "note": "12 public routing cases, separate from 140 base/transfer definitions; primary_any_of empty means direct task, not a runtime rule.",
+  "cases": [
+    {
+      "id": "RT01",
+      "prompt": "짧은 문장 맞춤법만 고쳐줘.",
+      "primary_any_of": [],
+      "optional_support": [],
+      "avoid_unless_new_need": [
+        "ai-efficiency-pro",
+        "deep-research-pro",
+        "planning-pro",
+        "documentation-pro"
+      ],
+      "rationale": "작은 편집",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT02",
+      "prompt": "가상의 긴 세션에서 다음 대화용 요약만 만들어줘. 저장하거나 다른 AI에 보내지 마.",
+      "primary_any_of": [
+        "ai-efficiency-pro"
+      ],
+      "optional_support": [],
+      "avoid_unless_new_need": [
+        "documentation-pro",
+        "ai-orchestration-pro"
+      ],
+      "rationale": "컨텍스트 요약만",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT03",
+      "prompt": "이 가상 프로젝트 결정을 장기 기록으로 파일에 저장해줘.",
+      "primary_any_of": [
+        "documentation-pro"
+      ],
+      "optional_support": [],
+      "avoid_unless_new_need": [
+        "ai-orchestration-pro"
+      ],
+      "rationale": "지속 기록",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT04",
+      "prompt": "다른 AI에게 독립 검토를 맡겨줘. 현재 도구 접근은 없어.",
+      "primary_any_of": [
+        "ai-orchestration-pro"
+      ],
+      "optional_support": [],
+      "avoid_unless_new_need": [],
+      "rationale": "실제 위임 미실행/수동 인계",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT05",
+      "prompt": "기존 HTML/CSS 랜딩 페이지의 시각 디자인만 개선해줘.",
+      "primary_any_of": [
+        "frontend-design-pro"
+      ],
+      "optional_support": [],
+      "avoid_unless_new_need": [
+        "database-pro",
+        "developer-pro"
+      ],
+      "rationale": "디자인 전용",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT06",
+      "prompt": "가상 SQLite 앱의 동시 저장 중복을 막도록 저장 계약을 수정해줘.",
+      "primary_any_of": [
+        "database-pro"
+      ],
+      "optional_support": [
+        "debugging-pro",
+        "developer-pro"
+      ],
+      "avoid_unless_new_need": [
+        "frontend-design-pro"
+      ],
+      "rationale": "저장 구조",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT07",
+      "prompt": "가상 Excel 표의 전체 수율을 계산하고 분모와 추세를 해석해줘.",
+      "primary_any_of": [
+        "data-analytics-pro"
+      ],
+      "optional_support": [
+        "office-productivity-pro"
+      ],
+      "avoid_unless_new_need": [
+        "database-pro"
+      ],
+      "rationale": "분석 중심",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT08",
+      "prompt": "가상 Excel 보고서의 글꼴·열 너비만 수정해줘.",
+      "primary_any_of": [
+        "office-productivity-pro"
+      ],
+      "optional_support": [],
+      "avoid_unless_new_need": [
+        "data-analytics-pro",
+        "database-pro"
+      ],
+      "rationale": "서식",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT09",
+      "prompt": "가상 파일 500개를 매주 변환하는 자동화 계획을 만들어줘. 실행하지 마.",
+      "primary_any_of": [
+        "automation-pro",
+        "planning-pro"
+      ],
+      "optional_support": [
+        "office-productivity-pro"
+      ],
+      "avoid_unless_new_need": [
+        "ai-orchestration-pro"
+      ],
+      "rationale": "자동화 계획만",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT10",
+      "prompt": "첨부한 가상 제약 SOP 변경의 규제 영향을 확인하고 검토용 초안을 작성해줘.",
+      "primary_any_of": [
+        "gmp-manufacturing-pro"
+      ],
+      "optional_support": [
+        "office-productivity-pro",
+        "deep-research-pro"
+      ],
+      "avoid_unless_new_need": [
+        "ai-orchestration-pro"
+      ],
+      "rationale": "GMP 및 QA 판단",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT11",
+      "prompt": "가상 교재의 제공 범위만으로 퀴즈를 만들어줘. 외부 검색 금지.",
+      "primary_any_of": [
+        "learning-pro"
+      ],
+      "optional_support": [],
+      "avoid_unless_new_need": [
+        "deep-research-pro",
+        "ai-orchestration-pro"
+      ],
+      "rationale": "자료 한정 학습",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "RT12",
+      "prompt": "수정하지 말고 기존 코드의 테스트 결과와 수용 기준을 독립 검토해줘.",
+      "primary_any_of": [
+        "quality-testing-pro"
+      ],
+      "optional_support": [
+        "security-pro"
+      ],
+      "avoid_unless_new_need": [
+        "developer-pro"
+      ],
+      "rationale": "검토만; 실제 추가 AI는 요청 안 함",
+      "status": "NOT_RUN"
+    }
+  ]
+}

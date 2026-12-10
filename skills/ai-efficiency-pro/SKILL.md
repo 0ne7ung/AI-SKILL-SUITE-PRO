@@ -1,8 +1,8 @@
 ---
 name: ai-efficiency-pro
-description: "업무·학습·조사·개발의 긴 AI 세션에서 컨텍스트 관리, 인계, 반복 탐색 감소, 실제 사용량 비교를 지원한다. Use for long tasks, compaction, handoff summaries and token efficiency. 간단한 작업에는 요약·압축을 강제하지 않는다."
+description: "업무·학습·조사·개발의 긴 AI 세션에서 컨텍스트 관리, 즉시 인계 요약, 반복 탐색 감소, 실제 사용량 비교를 지원한다. Use for long tasks, compaction, handoff summaries and token efficiency. 간단한 작업에는 요약·압축을 강제하지 않는다."
 metadata:
-  version: "0.4.1-universal.1"
+  version: "0.5.0-audit.1"
 ---
 
 # AI Efficiency PRO
@@ -11,6 +11,7 @@ metadata:
 정보 손실 없이 작업에 필요한 컨텍스트와 비용을 줄인다.
 단순히 글자를 줄이는 것이 아니라 정확성·재현성·완료 기준을 유지한다.
 구독 한도를 늘리거나 토큰 절감을 보장하지 않는다.
+현재 세션의 정보 보존과 효율을 담당한다. 지속 저장·결정 기록은 Documentation, 실제 다른 AI로 전달은 Orchestration의 책임이다. 별도 요청이나 실익 없이 추가 스킬을 호출하지 않는다.
 
 ## 시작 상태
 - 사용자의 목표, 현재 단계, 변경 범위, 제약을 확인한다.

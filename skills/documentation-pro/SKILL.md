@@ -2,7 +2,7 @@
 name: documentation-pro
 description: "업무·연구·학습·개발의 기술 문서, 지식 정리, 의사결정 기록, 버전 관리, 장기 인계 및 프로젝트 기억을 지원한다. Use for documentation, knowledge management, decision logs, onboarding, handoff and project continuity. 단순 수정이나 일회성 답변에는 별도 기록 체계를 강제하지 않는다."
 metadata:
-  version: "0.4.1-wave4.1"
+  version: "0.5.0-audit.1"
 ---
 
 # Documentation & Memory PRO
@@ -10,7 +10,7 @@ metadata:
 ## 목적과 적용 범위
 필요한 사실과 결정, 원문 위치, 검증 상태를 다음 작업에서 재사용할 수 있게 관리한다.
 기존 기록을 존중하고 실제 저장 및 재조회가 가능한 범위만 기억한다고 말한다.
-문서 작성 자체는 Office 전문 스킬과, 즉시 세션 요약은 Efficiency와 구분한다.
+문서 작성 자체는 Office 전문 스킬과, 즉시 세션 요약은 Efficiency와 구분한다. 다른 AI에 실제 전달하는 행동은 Orchestration과 구분한다. 지속 기록이 주 목적일 때만 주도하며 저장 지시가 없는 일회성 산출물에는 별도 기록을 만들지 않는다.
 
 ## 시작 상태
 - 저장할 지식의 목적·독자·범위·민감도·보존 요구를 확인한다.

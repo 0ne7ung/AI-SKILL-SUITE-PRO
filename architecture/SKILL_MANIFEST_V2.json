@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "design_version": "0.3.1-universal",
-  "status": "ALL_DRAFTS_WRITTEN_NOT_RELEASED",
+  "status": "CONTENT_AUDITED_NOT_RELEASED",
   "baseline_commit": "fe85c5fc120341cc47500b198a2e4e552a5a4e9f",
   "canonical_root": "skills",
   "project_install_root": ".agents/skills",
@@ -139,7 +139,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "ai-orchestration-pro",
@@ -165,7 +166,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "planning-pro",
@@ -189,7 +191,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "developer-pro",
@@ -214,7 +217,8 @@
       "additional_sources_required": true,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "specialist",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "frontend-design-pro",
@@ -243,7 +247,8 @@
       "additional_sources_required": true,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "specialist",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "database-pro",
@@ -267,7 +272,8 @@
       "additional_sources_required": true,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "specialist",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "debugging-pro",
@@ -290,7 +296,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "quality-testing-pro",
@@ -315,7 +322,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "specialist",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "security-pro",
@@ -340,7 +348,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "specialist",
-      "draft_version": "0.4.1-universal.1"
+      "draft_version": "0.4.1-universal.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "deep-research-pro",
@@ -363,7 +372,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.4.1-wave4.1"
+      "draft_version": "0.4.1-wave4.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "documentation-pro",
@@ -387,7 +397,8 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.4.1-wave4.1"
+      "draft_version": "0.5.0-audit.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "gmp-manufacturing-pro",
@@ -424,7 +435,8 @@
         "G10",
         "G11",
         "G12"
-      ]
+      ],
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "office-productivity-pro",
@@ -458,7 +470,8 @@
         "W5-S02",
         "W5-S03"
       ],
-      "helper": "check-office.mjs"
+      "helper": "check-office.mjs",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "data-analytics-pro",
@@ -488,7 +501,8 @@
         "W5-S04",
         "W5-S05"
       ],
-      "helper": "profile-data.mjs"
+      "helper": "profile-data.mjs",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "automation-pro",
@@ -520,7 +534,8 @@
         "W5-S07",
         "W5-S08"
       ],
-      "helper": "check-plan.mjs"
+      "helper": "check-plan.mjs",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     },
     {
       "id": "learning-pro",
@@ -550,7 +565,8 @@
         "W5-S09",
         "W5-S10"
       ],
-      "helper": "review-queue.mjs"
+      "helper": "review-queue.mjs",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
     }
   ],
   "defaults": {
@@ -567,8 +583,10 @@
   "notes": [
     "Phase 03 v0.3.0 and all historical manifests remain historical baselines. This is the forward design contract.",
     "Packs are planned selection sets, not currently installable packages.",
-    "All 16 host statuses NOT_RUN. New skills require research. No actual internal company data."
+    "All 16 host statuses NOT_RUN. New skills require research. No actual internal company data.",
+    "Phase05B: routing guidance and content audit, not runtime activation guarantee. All installable flags remain false."
   ],
   "project_profile_template": "templates/PROJECT_PROFILE.md",
-  "profile_loading": "explicit-local-context-only"
+  "profile_loading": "explicit-local-context-only",
+  "routing_contract": "architecture/SKILL_ROUTING_CONTRACT.md"
 }

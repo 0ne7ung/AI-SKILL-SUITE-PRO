@@ -1,8 +1,8 @@
 ---
 name: ai-orchestration-pro
-description: "AI 간 업무 인계, 독립 검토, 역할 분담 및 협업을 업무·연구·개발에서 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
+description: "실제 다른 AI에 업무를 전달하거나 독립 검토·역할 분담·협업을 수행을 업무·연구·개발에서 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
 metadata:
-  version: "0.4.1-universal.1"
+  version: "0.5.0-audit.1"
 ---
 
 # AI Orchestration PRO
@@ -17,8 +17,8 @@ Suite 자체는 협업 도구나 백그라운드 실행기를 제공하지 않�
 - 현재 작업 공간, 기존 산출물, 변경 상태, 수신자가 접근 가능한 파일을 확인한다. Git 프로젝트라면 기준 커밋도 확인한다.
 - 현재 호스트의 협업 도구와 권한을 확인한다. Paseo라면 공식 스킬을 확인하고, 다른 환경에서는 해당 호스트의 실제 기능만 사용한다.
 - 추가 AI 사용 및 데이터 공유가 허용되는 범위를 확인한다.
-- 호스트에서 사용 가능한 프로필 및 역할 설명을 읽는다.
-- 명시된 프로필이 없으면 실제 후보를 조회한다. 가상의 프로필을 만들지 않는다.
+- 추가 AI 사용이 요청되거나 승인된 경우에만 현재 호스트의 프로필 및 역할 설명을 읽고 후보를 조회한다. 가상의 프로필을 만들지 않는다.
+- 단순한 다음 세션용 요약이나 저장할 기록은 Efficiency/Documentation의 영역이다. 그 요청만으로 다른 AI를 생성하지 않는다.
 
 ## 협업 방법 선택
 | 상황 | 방법 |

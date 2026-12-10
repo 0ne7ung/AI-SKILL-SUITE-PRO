@@ -2,7 +2,7 @@
 name: planning-pro
 description: "업무·연구·학습·문서·개발 등 다단계 작업의 목표·범위·수용 기준·의존성·실행 계획을 정의한다. Use for project planning, work breakdown, implementation planning and acceptance criteria. 단순 수정·단답에는 대형 계획을 강제하지 않는다."
 metadata:
-  version: "0.4.1-universal.1"
+  version: "0.5.0-audit.1"
 ---
 
 # Planning PRO
@@ -10,6 +10,7 @@ metadata:
 ## 목적과 적용 범위
 실행할 사람이 추측하지 않아도 되는 검증 가능한 계획을 만든다.
 작업 규모와 위험에 비례해 계획의 깊이를 조절한다.
+별도 계획이 산출물이거나 복잡한 의존성·위험을 정리해야 할 때 주 역할을 맡는다. 단일 구현의 짧은 작업 순서는 Developer 등 주 스킬에서 직접 다루고 별도 계획 스킬을 자동 호출하지 않는다.
 계획을 작성한 것과 구현이 완료된 것을 혼동하지 않는다.
 
 ## 시작 상태
