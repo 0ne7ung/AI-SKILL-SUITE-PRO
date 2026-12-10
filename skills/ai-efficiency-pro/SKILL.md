@@ -2,7 +2,7 @@
 name: ai-efficiency-pro
 description: "업무·학습·조사·개발의 긴 AI 세션에서 컨텍스트 관리, 즉시 인계 요약, 반복 탐색 감소, 실제 사용량 비교를 지원한다. Use for long tasks, compaction, handoff summaries and token efficiency. 간단한 작업에는 요약·압축을 강제하지 않는다."
 metadata:
-  version: "0.5.0-session.1"
+  version: "0.5.0-routing.1"
 ---
 
 # AI Efficiency PRO
@@ -22,6 +22,7 @@ metadata:
 
 ## 실행 절차
 ### 1. 먼저 낭비를 제거
+- 복합 작업에서 실제 목표·위험·가용/로드 상태·예산이 확인되면 선택적으로 [route-plan.mjs](scripts/route-plan.mjs)로 스킬 선택·재사용·필수 검토·보류 사유를 계획한다. [라우팅 계약](references/structured-routing.md)을 참고한다. 단순 요청에서는 이 도구도 생략한다. 계획은 실제 로드나 승인·검증을 의미하지 않는다.
 - 같은 파일의 같은 버전을 다시 읽기 전에 이전 결과의 유효성을 확인한다.
 - 변경 후에는 필요한 구간을 다시 읽는다. 오래된 결과를 현재 사실로 사용하지 않는다.
 - 파일 목록, 검색 결과, 심볼 또는 관련 범위를 이용해 필요한 자료부터 좁힌다.
