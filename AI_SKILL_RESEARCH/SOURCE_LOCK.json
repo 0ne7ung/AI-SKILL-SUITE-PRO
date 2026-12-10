@@ -1,0 +1,534 @@
+{
+  "date_kst": "2026-12-10",
+  "status": "phase-01-selected-file-review; not exhaustive; not executed",
+  "scope": "Public GitHub sources only; no employer data. File contents fetched at commit; selected excerpts and headings examined, not complete line-by-line audits.",
+  "repositories": [
+    {
+      "id": "R01",
+      "repository": "affaan-m/ECC",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "tree_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "license_observation": "MIT",
+      "files": [
+        {
+          "id": "R01-F01",
+          "path": ".agents/skills/strategic-compact/SKILL.md",
+          "blob_sha": "a4164df44b0ba1a7c557fd9e65591bbfdfef3c05",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/strategic-compact/SKILL.md",
+          "observation": "단계 경계에서 압축; 컨텍스트와 도구 호출 횟수를 별도로 고려",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R01-F02",
+          "path": ".agents/skills/verification-loop/SKILL.md",
+          "blob_sha": "1a0dca129ea345708f94d237890e40e7caf18d13",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/verification-loop/SKILL.md",
+          "observation": "빌드·타입·린트·테스트·보안·diff, 로컬과 목표 환경 검증 분리",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R01-F03",
+          "path": ".agents/skills/security-review/SKILL.md",
+          "blob_sha": "3a83447a7dacec888cabff7150ac682546669bae",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/security-review/SKILL.md",
+          "observation": "비밀정보, 입력 검증, SQL 삽입 방지, 파일 업로드 검증",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R01-F04",
+          "path": ".agents/skills/deep-research/SKILL.md",
+          "blob_sha": "74dc3e52affc23401ed8dd3c0169dc0c7eb31ab7",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/deep-research/SKILL.md",
+          "observation": "하위 질문, 다중 검색, 원문 읽기, 출처 추적; 특정 MCP 의존",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R01-F05",
+          "path": "scripts/hooks/suggest-compact.js",
+          "blob_sha": "8f4aa220191168f64a65f7a9e74bb840e1a101d7",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/scripts/hooks/suggest-compact.js",
+          "observation": "컨텍스트 및 도구 호출 수로 압축 제안; 호스트 의존 입력",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R01-F06",
+          "path": ".agents/skills/skill-host-compat/SKILL.md",
+          "blob_sha": "3805b4607a5c05cad74e614c433c59ef42ba52bd",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/skill-host-compat/SKILL.md",
+          "observation": "공통 스킬과 호스트 전용 설정 검증을 분리",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R01-F07",
+          "path": ".agents/skills/eval-harness/SKILL.md",
+          "blob_sha": "8b60b99b1aa09d0c9b7eb1d22cf1de9396be80ea",
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/eval-harness/SKILL.md",
+          "observation": "역량·회귀 평가, 코드·모델·사람 평가, 반복 실행",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+        "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE"
+      }
+    },
+    {
+      "id": "R02",
+      "repository": "obra/superpowers",
+      "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "tree_url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7",
+      "license_observation": "MIT",
+      "files": [
+        {
+          "id": "R02-F01",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "blob_sha": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md",
+          "observation": "재현·최근 변경·경계 계측·원인 추적 후 수정",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R02-F02",
+          "path": "skills/test-driven-development/SKILL.md",
+          "blob_sha": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md",
+          "observation": "실패 테스트→최소 구현→리팩터링; 예외 및 엄격한 삭제 규칙",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R02-F03",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "blob_sha": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
+          "observation": "검증 명령 실제 실행, 출력과 종료코드 확인 후 완료 보고",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R02-F04",
+          "path": "skills/writing-plans/SKILL.md",
+          "blob_sha": "4cf0275d88d67aa4ef09f4bbca9970ed6ff74a00",
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md",
+          "observation": "파일별 책임, 인터페이스, 작은 작업, 검증 기준 및 인계",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+        "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE"
+      }
+    },
+    {
+      "id": "R03",
+      "repository": "anthropics/skills",
+      "commit_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "tree_url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license_observation": "개별 라이선스 확인",
+      "files": [
+        {
+          "id": "R03-F01",
+          "path": "skills/skill-creator/SKILL.md",
+          "blob_sha": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+          "observation": "요구 정의→초안→평가→수정; 적용/미적용 비교와 호출 정확도",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R03-F02",
+          "path": "skills/frontend-design/SKILL.md",
+          "blob_sha": "a5333457c414d20d625f307df945842c0952ecc3",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+          "observation": "업무 맥락 기반 디자인, 시각적 의도, 자체 비평",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R03-F03",
+          "path": "skills/webapp-testing/SKILL.md",
+          "blob_sha": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md",
+          "observation": "Playwright, 서버 관리, 렌더링된 DOM 탐색, 스크립트 --help 우선",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R03-F04",
+          "path": "skills/skill-creator/scripts/quick_validate.py",
+          "blob_sha": "ed8e1dddce77b16af13c6f36b3fe86c4ac7c590c",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/quick_validate.py",
+          "observation": "SKILL.md 및 YAML 구조 검사",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R03-F05",
+          "path": "skills/skill-creator/scripts/run_eval.py",
+          "blob_sha": "e58c70bea39d5b252a1e819f242bbdcdf20e8b87",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/run_eval.py",
+          "observation": "Claude 전용 트리거 평가 구현; 이식 필요",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R03-F06",
+          "path": "skills/skill-creator/references/schemas.md",
+          "blob_sha": "b6eeaa2d4a34c1653069585c6c5603da39a5bdbe",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/references/schemas.md",
+          "observation": "evals, grading, timing, benchmark 결과 구조",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "skills/skill-creator/LICENSE.txt",
+        "blob_sha": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/LICENSE.txt"
+      },
+      "additional_license_files": [
+        {
+          "path": "skills/frontend-design/LICENSE.txt",
+          "blob_sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt",
+          "observation": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "repository": "agentskills/agentskills",
+      "commit_sha": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "tree_url": "https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e",
+      "license_observation": "Apache-2.0 (루트)",
+      "files": [
+        {
+          "id": "R04-F01",
+          "path": "docs/specification.mdx",
+          "blob_sha": "d9a2db099d905da8b879a5c6f996728073985279",
+          "url": "https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx",
+          "observation": "YAML name/description 필수, 선택 필드, 디렉터리 및 점진적 로딩",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R04-F02",
+          "path": "docs/skill-creation/evaluating-skills.mdx",
+          "blob_sha": "7c90d54295be88ac40de7f19db0876cee6180c4e",
+          "url": "https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/skill-creation/evaluating-skills.mdx",
+          "observation": "독립 세션, 스킬 유무 비교, 검증 가능한 평가 항목과 비용 측정",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "a20f4476df158a57a68409015ea607c738856f57",
+        "url": "https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/LICENSE"
+      }
+    },
+    {
+      "id": "R05",
+      "repository": "openai/skills",
+      "commit_sha": "49f948faa9258a0c61caceaf225e179651397431",
+      "tree_url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431",
+      "license_observation": "개별 라이선스 확인",
+      "files": [
+        {
+          "id": "R05-F01",
+          "path": "skills/.curated/define-goal/SKILL.md",
+          "blob_sha": "87f111bd700e0d993465f7ac741847b5daee57d6",
+          "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal/SKILL.md",
+          "observation": "측정 가능 목표, 완료 증거, 범위, 중단 기준; 전용 goal 도구 분리",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R05-F02",
+          "path": "skills/.curated/security-best-practices/SKILL.md",
+          "blob_sha": "45ccbd8d671c4c4cc3e7e0645a16a3f80ec50de7",
+          "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md",
+          "observation": "보안 작업에 한정 트리거, 언어·프레임워크별 참고자료 로드",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "skills/.curated/security-best-practices/LICENSE.txt",
+        "blob_sha": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/LICENSE.txt"
+      }
+    },
+    {
+      "id": "R06",
+      "repository": "github/awesome-copilot",
+      "commit_sha": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "tree_url": "https://github.com/github/awesome-copilot/tree/fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "license_observation": "MIT (루트)",
+      "files": [
+        {
+          "id": "R06-F01",
+          "path": ".github/skills/code-review/SKILL.md",
+          "blob_sha": "2556cccdfd02c9137fb8686be1148401a91d9e21",
+          "url": "https://github.com/github/awesome-copilot/blob/fd7ed59cc7f06e827716d93460fd830fab64a4ac/.github/skills/code-review/SKILL.md",
+          "observation": "스킬 기여 리뷰: 출처·고유 가치·검증 증거·호환성",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R06-F02",
+          "path": "skills/acquire-codebase-knowledge/SKILL.md",
+          "blob_sha": "0ef102e7a65fecd906998e2b03f86cc435870a46",
+          "url": "https://github.com/github/awesome-copilot/blob/fd7ed59cc7f06e827716d93460fd830fab64a4ac/skills/acquire-codebase-knowledge/SKILL.md",
+          "observation": "명시적 코드베이스 온보딩에서만 증거 기반 구조·기술 문서",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "89bc5e962c9944cdb050887062afdaaf89be504a",
+        "url": "https://github.com/github/awesome-copilot/blob/fd7ed59cc7f06e827716d93460fd830fab64a4ac/LICENSE"
+      }
+    },
+    {
+      "id": "R07",
+      "repository": "vercel-labs/agent-skills",
+      "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "tree_url": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license_observation": "React/Composition frontmatter MIT; 루트 LICENSE 404; 기타 미확인",
+      "files": [
+        {
+          "id": "R07-F01",
+          "path": "skills/react-best-practices/SKILL.md",
+          "blob_sha": "237988de4a66dd8a71d30a2c24ebe1a86b58d04e",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/SKILL.md",
+          "observation": "React 성능 규칙 우선순위, 필요 참조 선택",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R07-F02",
+          "path": "skills/composition-patterns/SKILL.md",
+          "blob_sha": "d07025bf943345bc1cf15eb923594f889ff881f0",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md",
+          "observation": "컴포넌트 조합, 상태 관리, 불리언 props 증가 방지",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R07-F03",
+          "path": "skills/web-design-guidelines/SKILL.md",
+          "blob_sha": "6e67f6e080d104973fe89a7903464c74d980edca",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md",
+          "observation": "접근성 검토 및 고정된 가이드 스냅샷, 파일·줄 근거",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R07-F04",
+          "path": "skills/react-best-practices/rules/rerender-derived-state-no-effect.md",
+          "blob_sha": "3d9fe4050794ea6655add6bee50cfbc104e5dc31",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/rules/rerender-derived-state-no-effect.md",
+          "observation": "파생 상태의 중복 저장과 불필요한 effect 방지",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R07-F05",
+          "path": "skills/react-best-practices/rules/bundle-dynamic-imports.md",
+          "blob_sha": "60b62695e7a080e2020ff2242d8d841c5e3ecbc4",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/rules/bundle-dynamic-imports.md",
+          "observation": "무거운 컴포넌트 지연 로딩; Next 전용 예제는 Vite에 맞춰 변경",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": null
+    },
+    {
+      "id": "R08",
+      "repository": "supabase/agent-skills",
+      "commit_sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "tree_url": "https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "license_observation": "MIT",
+      "files": [
+        {
+          "id": "R08-F01",
+          "path": "skills/supabase-postgres-best-practices/SKILL.md",
+          "blob_sha": "6400792389dfcc82c81953054e546bd72ebcd259",
+          "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+          "observation": "DB 스키마·마이그레이션·성능·권한·복구 관련 범위",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R08-F02",
+          "path": "skills/supabase-postgres-best-practices/references/security-privileges.md",
+          "blob_sha": "448ec345fab6c5a0116c584d65638b86d758c558",
+          "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/references/security-privileges.md",
+          "observation": "최소 권한과 역할 분리; 앱에 superuser 권한 부여 금지",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "d3c9e94fbc6c28f66ecb5a01407d543c99c811b6",
+        "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/LICENSE"
+      }
+    },
+    {
+      "id": "R09",
+      "repository": "getpaseo/paseo",
+      "commit_sha": "a95bb4a00956161092dd0074c1de5740f9a07877",
+      "tree_url": "https://github.com/getpaseo/paseo/tree/a95bb4a00956161092dd0074c1de5740f9a07877",
+      "license_observation": "Apache-2.0 (제3자 제외)",
+      "files": [
+        {
+          "id": "R09-F01",
+          "path": "public-docs/skills.md",
+          "blob_sha": "3c14d6ddd91548713f7a00d26f07c9194f4de455",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/public-docs/skills.md",
+          "observation": "공식 스킬 네 종류와 설치 방법",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F02",
+          "path": "skills/paseo-handoff/SKILL.md",
+          "blob_sha": "fac6793e5ed7ce6c9099e757e89aef34ea02415c",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/skills/paseo-handoff/SKILL.md",
+          "observation": "프로필 조회, 자체 완결 브리핑, 실패 이력·수용 기준·작업공간",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F03",
+          "path": "skills/paseo-advisor/SKILL.md",
+          "blob_sha": "23868d9a2dd1d96c85f2eeb291a2433a08c0fe1f",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/skills/paseo-advisor/SKILL.md",
+          "observation": "다른 공급자 한 명의 독립 조언, 필요한 스킬 전달",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F04",
+          "path": "skills/paseo-committee/SKILL.md",
+          "blob_sha": "e41ca8ba81a6d5c002101b8d8e28916df37ce066",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/skills/paseo-committee/SKILL.md",
+          "observation": "고난도 문제에 독립 에이전트 2명 활용",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F05",
+          "path": "packages/server/src/server/orchestration-skills/internal/paths.ts",
+          "blob_sha": "ff4bf254a338436ed46d263798c877b41c73c6a6",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/packages/server/src/server/orchestration-skills/internal/paths.ts",
+          "observation": "공식 스킬 설치 루트: 홈 .agents, .claude, .gemini/config 및 .codex",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F06",
+          "path": "public-docs/supported-providers/omp.md",
+          "blob_sha": "dc87aa3fdf62b1fbe64fad4d157c1ffa402ef718",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/public-docs/supported-providers/omp.md",
+          "observation": "설치 CLI 사용; 기본 비활성 및 Full Access 기본값 주의",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F07",
+          "path": "public-docs/supported-providers/github-copilot.md",
+          "blob_sha": "cee512a0a2f600e8e7b276388b7fcc6e3e7953a1",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/public-docs/supported-providers/github-copilot.md",
+          "observation": "공식 copilot --acp 및 기존 로그인 사용",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F08",
+          "path": "public-docs/supported-providers/antigravity.md",
+          "blob_sha": "bcaa17beafca8de771ab06118d57a790f8a6afda",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/public-docs/supported-providers/antigravity.md",
+          "observation": "agy acp, 1.5.1 이상, 기존 로그인; Full Access 기본값 주의",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F09",
+          "path": "public-docs/supported-providers/codex.md",
+          "blob_sha": "009dd3b0532c78321871bd12c1386db508be5e88",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/public-docs/supported-providers/codex.md",
+          "observation": "공식 codex app-server, 기존 로그인",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R09-F10",
+          "path": "skills/paseo/SKILL.md",
+          "blob_sha": "afba700b0cfa07ceb88e266264cded73f90ecebf",
+          "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/skills/paseo/SKILL.md",
+          "observation": "호스트·프로젝트·작업 공간·에이전트 관리, MCP/CLI",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "2f5903143b08de0aa991ab535d9582aca6b9b44a",
+        "url": "https://github.com/getpaseo/paseo/blob/a95bb4a00956161092dd0074c1de5740f9a07877/LICENSE"
+      }
+    },
+    {
+      "id": "R10",
+      "repository": "can1357/oh-my-pi",
+      "commit_sha": "0a7b644cc724bbedf7273f5e36fa2a56642b037b",
+      "tree_url": "https://github.com/can1357/oh-my-pi/tree/0a7b644cc724bbedf7273f5e36fa2a56642b037b",
+      "license_observation": "MIT (루트)",
+      "files": [
+        {
+          "id": "R10-F01",
+          "path": "docs/skills.md",
+          "blob_sha": "ed95c7abaffc214691f997783a23dc81c7bb3049",
+          "url": "https://github.com/can1357/oh-my-pi/blob/0a7b644cc724bbedf7273f5e36fa2a56642b037b/docs/skills.md",
+          "observation": "시작 시 탐색, metadata, skill://, /skill:name, 중복 우선순위",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R10-F02",
+          "path": "docs/compaction.md",
+          "blob_sha": "f4f81759eac4a8691e8db15fd5b5af49b82bc5e3",
+          "url": "https://github.com/can1357/oh-my-pi/blob/0a7b644cc724bbedf7273f5e36fa2a56642b037b/docs/compaction.md",
+          "observation": "히스토리 압축, 분기 요약, 복구와 전용 구현 경로",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R10-F03",
+          "path": ".omp/skills/semantic-compression/SKILL.md",
+          "blob_sha": "299a0b137fbf1ec5c21794293c3500d9637db551",
+          "url": "https://github.com/can1357/oh-my-pi/blob/0a7b644cc724bbedf7273f5e36fa2a56642b037b/.omp/skills/semantic-compression/SKILL.md",
+          "observation": "의미를 유지하는 압축, 대표 구간 토큰 측정, 손실 방지",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "09a0c6c926a81c9d56dc3326cff1e5358c63c6d6",
+        "url": "https://github.com/can1357/oh-my-pi/blob/0a7b644cc724bbedf7273f5e36fa2a56642b037b/LICENSE"
+      }
+    },
+    {
+      "id": "R11",
+      "repository": "vercel-labs/skills",
+      "commit_sha": "ebe364037dc18771a385b331d7e7c835881bbaaa",
+      "tree_url": "https://github.com/vercel-labs/skills/tree/ebe364037dc18771a385b331d7e7c835881bbaaa",
+      "license_observation": "MIT",
+      "files": [
+        {
+          "id": "R11-F01",
+          "path": "docs/agents.md",
+          "blob_sha": "28a977034ab3c8222d7d4927ffbb4e93822d715d",
+          "url": "https://github.com/vercel-labs/skills/blob/ebe364037dc18771a385b331d7e7c835881bbaaa/docs/agents.md",
+          "observation": "Codex, Antigravity, Copilot 프로젝트 경로 .agents/skills; 전역 경로 차이",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R11-F02",
+          "path": "docs/creating-skills.md",
+          "blob_sha": "453d8ffaaa05bbfad848b1681343e9150128e083",
+          "url": "https://github.com/vercel-labs/skills/blob/ebe364037dc18771a385b331d7e7c835881bbaaa/docs/creating-skills.md",
+          "observation": "스킬 초기화, 필수 메타데이터, 탐색 경로",
+          "review_level": "selected content/structure; not executed"
+        },
+        {
+          "id": "R11-F03",
+          "path": "skills/find-skills/SKILL.md",
+          "blob_sha": "a41bdd074bb587afd861332cf2f473f3154de4d7",
+          "url": "https://github.com/vercel-labs/skills/blob/ebe364037dc18771a385b331d7e7c835881bbaaa/skills/find-skills/SKILL.md",
+          "observation": "기존 스킬 검색, 품질 검토 후 설치",
+          "review_level": "selected content/structure; not executed"
+        }
+      ],
+      "license_file": {
+        "path": "LICENSE",
+        "blob_sha": "eabe3008f6c0275929faa8b07d406e82717648cc",
+        "url": "https://github.com/vercel-labs/skills/blob/ebe364037dc18771a385b331d7e7c835881bbaaa/LICENSE"
+      }
+    }
+  ],
+  "selected_file_count": 46
+}
