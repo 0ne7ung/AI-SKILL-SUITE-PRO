@@ -2,7 +2,7 @@
 name: documentation-pro
 description: "업무·연구·학습·개발의 기술 문서, 지식 정리, 의사결정 기록, 버전 관리, 장기 인계 및 프로젝트 기억을 지원한다. Use for documentation, knowledge management, decision logs, onboarding, handoff and project continuity. 단순 수정이나 일회성 답변에는 별도 기록 체계를 강제하지 않는다."
 metadata:
-  version: "0.5.0-memory.1"
+  version: "0.5.0-learning.1"
 ---
 
 # Documentation & Memory PRO
@@ -50,7 +50,12 @@ metadata:
 - 기록에는 비밀값·세션 전문·승인되지 않은 실제 회사 자료를 포함하지 않는다.
 - 수신자가 접근할 수 있는 위치인지 확인한다.
 
-### 5. 저장 및 확인
+### 5. 검증된 작업 교훈 관리 (선택적 가상 데이터 파일럿)
+- 사용자가 교훈 기록과 별도 로컬 저장 위치를 승인한 경우만 [continuous-learning.mjs](scripts/continuous-learning.mjs)를 검토한다. [학습 승인·조회 계약](references/continuous-learning.md)을 따른다. 사람의 공부/복습은 Learning PRO, 현재 세션의 실패 진단과 재시도 판단은 Debugging/Efficiency, 일반 체크포인트는 기존 project-memory의 역할이다.
+- 성공·실패·사용자 수정에 대한 가상 근거를 후보에 연결하고, 실제 승인자의 별도 검토를 거친 경우만 같은 프로젝트·키·버전·환경·근거에서 조언을 조회한다. 후보를 자동 승인하거나 규칙/코드/스킬/권한을 자동 수정하지 않는다.
+- 충돌은 명시적 대체 승인으로 해결하고, 승인 철회나 과거 복원은 이력 보존 및 재검토를 요구한다. 현재 권한, 사용자 결정, 안전 정책과 실제 증거가 과거 교훈보다 우선한다. 해시는 사실·최신성·승인자의 신원을 인증하지 않는다. 실제 회사 자료 또는 비밀은 입력하지 않는다.
+
+### 6. 저장 및 확인
 - 사용자가 지속 저장을 요청하고 신뢰할 수 있는 로컬 저장 위치를 승인한 경우에만 [project-memory.mjs](scripts/project-memory.mjs)를 선택적으로 사용한다. [저장·복원 계약](references/project-memory.md)에 따라 동일 프로젝트와 독립 보관한 최신 해시를 확인하고 신규 스냅샷을 추가한다. 복원은 읽기 전용이며 원문·현재 Git 상태·권한·실패 근거를 다시 확인한다. 자동 대화 수집/동기화/외부 전송을 하지 않는다. 로컬 평문 저장이므로 기밀·개인정보·토큰·승인되지 않은 회사 자료를 넣지 않는다.
 - 사용자가 요청한 승인 위치에만 생성/수정한다.
 - 기존 문서의 중복·충돌·권한을 확인하고 가능한 최소 변경을 적용한다.

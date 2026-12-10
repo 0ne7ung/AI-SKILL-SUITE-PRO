@@ -408,12 +408,13 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.5.0-memory.1",
+      "draft_version": "0.5.0-learning.1",
       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
       "additional_helpers": [
-        "project-memory.mjs"
+        "project-memory.mjs",
+        "continuous-learning.mjs"
       ],
-      "local_tool_status": "LINUX_SYNTHETIC_PROJECT_MEMORY_PASS"
+      "local_tool_status": "LINUX_SYNTHETIC_PROJECT_MEMORY_CONTINUOUS_LEARNING_PASS"
     },
     {
       "id": "gmp-manufacturing-pro",
@@ -621,7 +622,8 @@
     "Phase05B: routing guidance and content audit, not runtime activation guarantee. All installable flags remain false.",
     "Phase05C first implementation: 3 local Python helpers tested on synthetic files. Actual model/host/Windows and full scope upstream parity NOT_RUN; installable remains false.",
     "Phase05C-2: actual limited scratch LibreOffice calculation and CSV left-join aggregate audit, 21 new real regression tests; original workbook full recalc and materialized join NOT_RUN. 16 installable flags remain false.",
-    "Phase05D-1: 37 local Node tests passed for optional checkpoint, compaction/delegation advice, read reuse and usage normalization helpers; native host integration and usage savings NOT_RUN. No changes to installable flags."
+    "Phase05D-1: 37 local Node tests passed for optional checkpoint, compaction/delegation advice, read reuse and usage normalization helpers; native host integration and usage savings NOT_RUN. No changes to installable flags.",
+    "Phase05G-3: optional reviewed synthetic lessons within Documentation PRO; reused unmodified project-memory persistence; native activation and actual learning effects NOT_RUN; all 16 installable flags remain false."
   ],
   "project_profile_template": "templates/PROJECT_PROFILE.md",
   "profile_loading": "explicit-local-context-only",
