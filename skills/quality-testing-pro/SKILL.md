@@ -2,7 +2,7 @@
 name: quality-testing-pro
 description: "업무 산출물·수치·원문 대조 및 소프트웨어 테스트·TDD·회귀·코드 리뷰·목표 환경 검증을 담당한다. Use for verification, quality review, testing, regression and acceptance evidence. 가벼운 설명에는 전체 검증을 강제하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-gate.1"
 ---
 
 # Quality & Testing PRO
@@ -60,6 +60,8 @@ metadata:
 - UNSUPPORTED: 현재 호스트 또는 환경에서 필요한 기능이 지원되지 않는다.
 로컬과 목표 환경의 결과를 구분한다.
 미실행 필수 검사를 통과로 집계하지 않는다.
+- 복잡한 가상 소프트웨어 작업에서 위험도별 필수 검사, 증거 최신성·범위 및 중대 오류와 완료/릴리스 주장을 함께 검토할 경우 [quality-gate.mjs](scripts/quality-gate.mjs)를 선택적으로 사용한다. [품질 게이트 계약](references/quality-gate.md)에 따라 검토자가 독립 보관한 정책/증거 해시와 현재 대상 파일, 환경 설명 및 평가 시각을 제공한다. 실행 추적 원장은 Planning PRO, 실제 시험 및 증거의 의미 검토는 Quality Testing PRO의 기존 절차를 사용한다. 이 도구는 가상 자료의 읽기 전용 판정이며 실제 시험 실행·신원 인증·배포 승인을 수행하지 않는다.
+- 현재 파일이나 환경 설명과 범위 해시가 달라졌거나 유효기간이 지난 합격 기록은 재사용하지 않는다. 검증 범위 누락, 위험도 하향, 실제 로그와 입력 결과 불일치가 없는지 별도로 검토한다. 구조적 증거 충족을 실제 완료나 배포 허가로 표현하지 않는다. 단순 작업에 품질 게이트를 강제하지 않으며 실제 회사 자료는 입력하지 않는다.
 
 ## 실패·예외·중단
 - 테스트 실패를 숨기거나 우회하려고 테스트를 삭제·약화하지 않는다.
