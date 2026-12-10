@@ -1,0 +1,4 @@
+# Direct tested versions only; separate approved LibreOffice installation required.
+# Not a dependency lock or vulnerability/license approval.
+defusedxml==0.7.1
+openpyxl==3.1.5

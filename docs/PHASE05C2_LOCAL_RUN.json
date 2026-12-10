@@ -1,0 +1,58 @@
+{
+  "baseline": "03d0f1e1fad3fba719bef4fdeeba6013f6c064f7",
+  "status": "SPECIALIST_TOOLS_PARTIAL_NOT_RELEASED",
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "openpyxl": "3.1.5",
+    "defusedxml": "0.7.1",
+    "libreoffice": "25.2.3.2 520(Build:2)"
+  },
+  "new_tests": {
+    "pass": 21,
+    "fail": 0,
+    "engine_invocation_tests": 3,
+    "scope": "synthetic inputs and local CLI"
+  },
+  "prior_local_regression": {
+    "pass": 103,
+    "fail": 0
+  },
+  "total_program_tests": 124,
+  "tested_blob_sha": {
+    "skills/office-productivity-pro/scripts/recalculate-xlsx.py": "ae8577b52c522e9a4b009f1fab0d9b4d5bd3fefc",
+    "skills/data-analytics-pro/scripts/audit-csv-join.py": "dfdc25f23fc4d3d7e5cc5b758e9a7aa399045537",
+    "tests/test_phase05c2.py": "67a1badba26fe9f7df87e2c8ac8def030bae49a3"
+  },
+  "examples": {
+    "scratch": {
+      "formula_values": [
+        50,
+        25
+      ],
+      "source_unchanged": true,
+      "division_by_zero": "SCRATCH_RECALC_FAIL"
+    },
+    "left_join": {
+      "left_rows": 2,
+      "projected_rows": 3,
+      "left_sum": "150",
+      "projected_sum": "250",
+      "delta": "100",
+      "status": "REVIEW_REQUIRED",
+      "join_materialized": false
+    }
+  },
+  "not_run": [
+    "full latest repo clone audit",
+    "original workbook full recalculation",
+    "Microsoft Excel equivalence",
+    "PDF OCR",
+    "React browser",
+    "PostgreSQL server",
+    "Windows",
+    "model comparison",
+    "full dependency and security audit"
+  ],
+  "company_data_used": false
+}

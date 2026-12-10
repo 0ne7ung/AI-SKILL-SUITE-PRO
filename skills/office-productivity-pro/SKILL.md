@@ -2,7 +2,7 @@
 name: office-productivity-pro
 description: "Word·Excel·PDF·문서·보고서·메일·회의록·업무 양식 등 사무 산출물의 작성·편집·변환·검증을 지원한다. Use for DOCX, XLSX, PDF, reports, office documents, spreadsheets and professional communication. 소프트웨어 구현이나 단순 개념 질문에는 해당 전문 스킬 우선."
 metadata:
-  version: "0.5.0-tools.1"
+  version: "0.5.0-tools.2"
 ---
 
 # Office & Productivity PRO
@@ -57,6 +57,7 @@ metadata:
 - 파일이 열리는 것만으로 내용 및 화면 검증을 완료했다고 말하지 않는다.
 - 간단한 정수 합계 검산이나 구조화된 수식 캐시 검토에는 scripts/check-office.mjs를 선택적으로 활용한다. 실제 파일 파싱·재계산·렌더링 도구는 아니다.
 - 신뢰 가능한 로컬 파일의 구조 확인이 필요하면 [inspect-office.py](scripts/inspect-office.py)를 선택한다. 한 개의 완전한 일반 본문 run만 바꾸는 작업은 [replace-docx-text.py](scripts/replace-docx-text.py)를 사용할 수 있다. 사용 조건과 한계를 local-file-tools.md에서 먼저 확인하고 편집 결과를 다시 열어 화면까지 검증한다.
+- 승인된 LibreOffice 환경에서 단일 시트의 단순 수식을 독립 재계산해야 하면 [recalculate-xlsx.py](scripts/recalculate-xlsx.py)를 선택할 수 있다. scratch-recalculation.md의 제한과 권한을 먼저 확인한다. 계산된 숫자가 기대 결과와 일치하는지 별도 대조하며 원본 통합문서 전체 재계산 또는 Excel 동등성을 주장하지 않는다.
 - 최종 산출물 경로, 검증 범위, 미확인 사항을 명시한다.
 
 ## 실패·예외·중단
@@ -75,3 +76,4 @@ metadata:
 - [document-workflow.md](references/document-workflow.md): Word/PDF 편집과 페이지 검증
 - [spreadsheet-workflow.md](references/spreadsheet-workflow.md): 수식·캐시·재계산 및 검산
 - [local-file-tools.md](references/local-file-tools.md): 실제 DOCX/XLSX/PDF 구조 검사 및 제한 Word 편집
+- [scratch-recalculation.md](references/scratch-recalculation.md): 제한 수식의 실제 계산 엔진 연동 및 검증

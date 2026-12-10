@@ -2,7 +2,7 @@
 name: data-analytics-pro
 description: "CSV·스프레드시트·데이터베이스·통계 자료의 데이터 품질, 집계·지표·비교·탐색 분석·시각화·재현 가능한 계산을 지원한다. Use for data analytics, data cleaning, KPI, statistical analysis, visualization, reconciliation and exploratory analysis. DB 스키마 변경 또는 단순 산술에는 전문 스킬이나 직접 계산을 우선한다."
 metadata:
-  version: "0.5.0-tools.1"
+  version: "0.5.0-tools.2"
 ---
 
 # Data Analytics PRO
@@ -30,7 +30,7 @@ metadata:
 ### 2. 결합 및 계산
 - 조인 전 양쪽 키와 grain, 1:1/1:N/N:M의 기대 관계를 확인한다.
 - pandas merge를 사용할 경우 해당 버전의 validate, indicator와 null key 매칭 특성을 확인한다.
-- 조인 전후 행 수·미매칭·중복 증가·합계 차이를 기록한다.
+- 조인 전후 행 수·미매칭·중복 증가·합계 차이를 기록한다. 두 CSV를 정확한 문자열 키로 left join할 때는 [audit-csv-join.py](scripts/audit-csv-join.py)로 예상 행 수와 왼쪽 지표의 증감 및 cardinality 위반을 실제 입력에서 검산할 수 있다. csv-join-audit.md의 계약을 확인한다. 실제 결합 파일 생성 도구는 아니며 다중 키·many-to-many 등은 별도 처리한다.
 - 지표의 분자·분모·기간·집계 수준·단위·포함/제외 기준을 정의한다.
 - 전체 비율은 업무 목적에 맞게 분자 합/분모 합 또는 적합한 가중 방식 사용. 단순 평균 비율과 의미를 구분한다.
 - 분모 0 및 결측 정책을 명시한다. 반올림은 표시 단계에 적용하되 업무 규칙 우선.
@@ -67,3 +67,4 @@ metadata:
 - [data-quality.md](references/data-quality.md): grain·결측·조인 및 검증
 - [statistics-and-viz.md](references/statistics-and-viz.md): 지표·통계·시각화 검토
 - [csv-execution.md](references/csv-execution.md): 실제 CSV 인코딩·키·소수 집계의 실행 도구
+- [csv-join-audit.md](references/csv-join-audit.md): 실제 CSV의 결합 관계·행 수·지표 중복 검증
