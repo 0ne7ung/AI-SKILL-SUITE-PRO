@@ -402,8 +402,12 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.5.0-session.1",
-      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING"
+      "draft_version": "0.5.0-memory.1",
+      "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
+      "additional_helpers": [
+        "project-memory.mjs"
+      ],
+      "local_tool_status": "LINUX_SYNTHETIC_PROJECT_MEMORY_PASS"
     },
     {
       "id": "gmp-manufacturing-pro",
