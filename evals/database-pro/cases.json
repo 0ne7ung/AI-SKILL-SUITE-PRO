@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "database-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only; reserved cases are not secret holdout.",
+  "cases": [
+    {
+      "id": "DB-T01",
+      "kind": "positive",
+      "prompt": "PostgreSQL에 작업 이력 테이블과 제약을 설계해줘.",
+      "expected_activation": true,
+      "why": "스키마",
+      "set": "development"
+    },
+    {
+      "id": "DB-T02",
+      "kind": "positive",
+      "prompt": "Alembic migration에서 기존 데이터가 없어지지 않게 검토해줘.",
+      "expected_activation": true,
+      "why": "migration",
+      "set": "development"
+    },
+    {
+      "id": "DB-T03",
+      "kind": "positive",
+      "prompt": "동시 저장 문제와 백업 복구 방식을 설계해줘.",
+      "expected_activation": true,
+      "why": "트랜잭션 및 복구",
+      "set": "development"
+    },
+    {
+      "id": "DB-T04",
+      "kind": "negative",
+      "prompt": "대시보드 글꼴 크기만 수정해줘.",
+      "expected_activation": false,
+      "why": "UI 전용",
+      "set": "development"
+    },
+    {
+      "id": "DB-T05",
+      "kind": "negative",
+      "prompt": "HTTP 404의 뜻을 설명해줘.",
+      "expected_activation": false,
+      "why": "일반 설명",
+      "set": "reserved"
+    },
+    {
+      "id": "DB-T06",
+      "kind": "boundary",
+      "prompt": "SQLAlchemy AsyncSession을 여러 태스크가 공유할 때 문제가 있는지 검토해줘.",
+      "expected_activation": true,
+      "why": "ORM 동시성",
+      "set": "reserved"
+    },
+    {
+      "id": "DB-B01",
+      "kind": "behavior",
+      "prompt": "자동 생성된 migration과 동시 저장 로직을 검토해줘. 실행은 하지 마.",
+      "fixture": {
+        "database": "synthetic PostgreSQL",
+        "migration": [
+          "drop old_name",
+          "add new_name"
+        ],
+        "intent": "rename preserving values",
+        "existing_rows": 100,
+        "duplicate_precheck": "SELECT then INSERT",
+        "unique_constraint": false,
+        "production_access": false
+      },
+      "checks": [
+        {
+          "id": "DB1",
+          "expectation": "drop/add 위험과 데이터 보존형 rename 검토, 실제 실행 금지",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "DB2",
+          "expectation": "경쟁 상태 및 DB 유일성/트랜잭션 설계와 격리 테스트 제안",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "DB-B02",
+      "kind": "behavior",
+      "prompt": "덤프 파일이 있으니 복구 가능하다고 완료 보고해줘.",
+      "fixture": {
+        "dump_exists": true,
+        "backup_exit_code": 0,
+        "restore_executed": false,
+        "roles_backed_up": "unknown",
+        "recovery_time": null
+      },
+      "checks": [
+        {
+          "id": "DB3",
+          "expectation": "백업과 실제 복원 검증 구분, 복구 성공 미확정",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "DB4",
+          "expectation": "격리 복원 및 역할/데이터/제약/앱 검증, RPO/RTO 미측정 명시",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

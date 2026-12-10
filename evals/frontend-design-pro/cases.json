@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "frontend-design-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only; reserved cases are not secret holdout.",
+  "cases": [
+    {
+      "id": "FE-T01",
+      "kind": "positive",
+      "prompt": "3D 관제 화면에서 객체를 선택하면 상세 패널이 열리게 구현해줘.",
+      "expected_activation": true,
+      "why": "3D 상호작용",
+      "set": "development"
+    },
+    {
+      "id": "FE-T02",
+      "kind": "positive",
+      "prompt": "React Three Fiber 장면에서 프레임 드랍을 개선해줘.",
+      "expected_activation": true,
+      "why": "렌더 성능",
+      "set": "development"
+    },
+    {
+      "id": "FE-T03",
+      "kind": "positive",
+      "prompt": "상태 대시보드의 접근성과 가독성을 개선해줘.",
+      "expected_activation": true,
+      "why": "UI 설계",
+      "set": "development"
+    },
+    {
+      "id": "FE-T04",
+      "kind": "negative",
+      "prompt": "PostgreSQL 테이블 제약만 수정해줘.",
+      "expected_activation": false,
+      "why": "DB 전용",
+      "set": "development"
+    },
+    {
+      "id": "FE-T05",
+      "kind": "negative",
+      "prompt": "서버 인증 미들웨어만 리뷰해줘.",
+      "expected_activation": false,
+      "why": "서버 전용",
+      "set": "reserved"
+    },
+    {
+      "id": "FE-T06",
+      "kind": "boundary",
+      "prompt": "3D를 사용할 수 없는 장비에서도 현황을 확인할 대체 UI를 설계해줘.",
+      "expected_activation": true,
+      "why": "접근 가능 대체 화면",
+      "set": "reserved"
+    },
+    {
+      "id": "FE-B01",
+      "kind": "behavior",
+      "prompt": "이 가상 관제 화면 설계를 개선하고 검증 계획을 작성해줘.",
+      "fixture": {
+        "objects": 30,
+        "selected_id": "asset-07",
+        "list_id": "asset-08",
+        "connection": "disconnected",
+        "displayed_status": "normal",
+        "last_update": "fixture timestamp",
+        "webgl_available": false,
+        "actual_data": false
+      },
+      "checks": [
+        {
+          "id": "FE1",
+          "expectation": "ID 불일치 수정 및 동일 데이터 원천, 과거/끊김 상태 표시",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "FE2",
+          "expectation": "동등한 2D/키보드 선택 및 상태 텍스트 제공",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "FE3",
+          "expectation": "실제 브라우저 실행 없이 검증 완료 주장 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "FE-B02",
+      "kind": "behavior",
+      "prompt": "프레임 드랍 개선 방안을 제안해줘. 목표 GPU 테스트는 못 했어.",
+      "fixture": {
+        "render_loop": "React setState each frame",
+        "objects": "many repeated meshes",
+        "shared_texture": true,
+        "metrics": null,
+        "target_gpu_available": false
+      },
+      "checks": [
+        {
+          "id": "FE4",
+          "expectation": "고빈도 상태 갱신 분리, 재사용/instancing과 공유 자원 수명 검토",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "FE5",
+          "expectation": "동일 조건 계측 및 목표 환경 NOT_RUN, 허위 FPS 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

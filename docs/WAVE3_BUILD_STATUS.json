@@ -1,0 +1,90 @@
+{
+  "version": "0.4.0-wave3.1",
+  "baseline_commit": "5405bc4ceecebb21452b233b1d2c5c24cbf1f0c0",
+  "status": "DRAFT_STATIC_CHECKED_NOT_RELEASED",
+  "skills_written": [
+    "frontend-design-pro",
+    "database-pro"
+  ],
+  "skills_total_draft": 9,
+  "reference_files_added": 6,
+  "trigger_cases_added": 12,
+  "behavior_cases_added": 4,
+  "cumulative_cases": {
+    "trigger": 54,
+    "behavior": 18
+  },
+  "sources": {
+    "total": 16,
+    "body": 12,
+    "official_search_only": 4,
+    "ids": [
+      "W03-S01",
+      "W03-S02",
+      "W03-S03",
+      "W03-S04",
+      "W03-S05",
+      "W03-S06",
+      "W03-S07",
+      "W03-S08",
+      "W03-S09",
+      "W03-S10",
+      "W03-S11",
+      "W03-S12",
+      "W03-S13",
+      "W03-S14",
+      "W03-S15",
+      "W03-S16"
+    ]
+  },
+  "validation": {
+    "scope": "Two new skills in-memory restricted checks. Earlier seven files unchanged. Node CLI and full YAML not executed.",
+    "errors": [],
+    "negative_controls": [
+      {
+        "name": "wrong name",
+        "rejected": true
+      },
+      {
+        "name": "missing reference",
+        "rejected": true
+      },
+      {
+        "name": "unsafe reference",
+        "rejected": true
+      },
+      {
+        "name": "false positive expectation",
+        "rejected": true
+      },
+      {
+        "name": "missing case",
+        "rejected": true
+      },
+      {
+        "name": "duplicate check",
+        "rejected": true
+      },
+      {
+        "name": "missing critical",
+        "rejected": true
+      },
+      {
+        "name": "host field",
+        "rejected": true
+      }
+    ],
+    "node_cli_execution": "NOT_RUN",
+    "official_yaml_validation": "NOT_RUN",
+    "agent_evaluation": "NOT_RUN",
+    "windows_install": "NOT_RUN"
+  },
+  "remaining": [
+    "Three remaining skill drafts",
+    "GMP primary regulatory sources",
+    "full static and actual host evaluation",
+    "independent review",
+    "installer and recovery",
+    "license review"
+  ]
+}
