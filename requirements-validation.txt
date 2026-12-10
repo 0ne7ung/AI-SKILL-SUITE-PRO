@@ -1,0 +1,3 @@
+# Direct dependencies used in Phase05B local checks; not a complete transitive lock.
+PyYAML==6.0.3
+jsonschema==4.26.0

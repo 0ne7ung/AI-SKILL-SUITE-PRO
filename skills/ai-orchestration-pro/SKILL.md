@@ -1,6 +1,6 @@
 ---
 name: ai-orchestration-pro
-description: "실제 다른 AI에 업무를 전달하거나 독립 검토·역할 분담·협업을 수행을 업무·연구·개발에서 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
+description: "업무·연구·개발에서 실제 다른 AI에 업무를 전달하거나 독립 검토·역할 분담·협업을 수행하도록 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
 metadata:
   version: "0.5.0-audit.1"
 ---
