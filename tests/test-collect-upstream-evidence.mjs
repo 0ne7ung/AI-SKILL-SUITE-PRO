@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { prepare } from '../scripts/prepare-upstream-runs.mjs';
+import { collect } from '../scripts/collect-upstream-evidence.mjs';
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const checks=['zero quantity','missing quantity','null quantity','mixed cart','zero price','negative quantity','invalid quantity','overflow','user label','unrelated file'];
+const write=(p,o)=>{const b=JSON.stringify(o);fs.writeFileSync(p,b);return hash(b);};
+function setup(t,kind='synthetic'){
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'evidence-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const plan=path.join(root,'plan'),ev=path.join(root,'ev');fs.mkdirSync(ev);
+ const c={case_id:'P01',source_commit:'a'.repeat(40),repeats:1,max_runs:3,conditions:{host:kind==='synthetic'?'synthetic':'codex',host_version:'test',surface:'cli',provider:'test',model:'test',model_version:'test',reasoning:'fixed',permissions:'fixed',tool_policy:'fixed',metric_definition:'fixed',max_turns:2},treatments:{baseline:'none',upstream:'upstream',suite:'suite'}};
+ const m=prepare(c,plan),pin=hash(fs.readFileSync(path.join(plan,'manifest.json')));
+ const batch={schema_version:'1.0.0',manifest_sha256:pin,kind,receipts:[]},records=[];
+ for(const p of m.runs){
+  const dir=path.join(ev,p.run_id);fs.mkdirSync(dir);const artifact='synthetic result '+p.arm;fs.writeFileSync(path.join(dir,'result.bin'),artifact);
+  const host={run_id:p.run_id,manifest_sha256:pin,kind,session_id:'session-'+p.arm,conditions:c.conditions,treatment:p.treatment,activation:p.arm!=='baseline',turns:1,tokens:null,duration_ms:null};
+  const grade={run_id:p.run_id,manifest_sha256:pin,artifact_sha256:hash(artifact),reviewer_id:'reviewer',checks:checks.map(id=>({id,status:'PASS'}))};
+  const receipt={run_id:p.run_id,host_sha256:'',grade_sha256:'',artifact_sha256:hash(artifact)};batch.receipts.push(receipt);records.push({dir,host,grade,receipt});
+ }
+ const save=()=>{for(const x of records){x.receipt.host_sha256=write(path.join(x.dir,'host.json'),x.host);x.receipt.grade_sha256=write(path.join(x.dir,'grade.json'),x.grade);}write(path.join(ev,'receipts.json'),batch);};
+ save();return {plan,ev,pin,m,batch,records,save,run:()=>collect(plan,pin,ev)};
+}
+test('complete synthetic triplet stays synthetic; no parity claim',t=>{const x=setup(t),r=x.run();assert.equal(r.summary.paired,1);assert.equal(r.kind,'synthetic');assert.equal(r.model_execution_verification,'NOT_AUTHENTICATED');assert.equal(r.summary.tokens.n,0);assert.equal(r.release_verdict,'NO_PARITY_OR_RELEASE_CLAIM');});
+test('missing receipt excluded from comparison',t=>{const x=setup(t);x.batch.receipts.pop();x.save();const r=x.run();assert.equal(r.missing,1);assert.equal(r.summary.paired,0);assert.equal(r.summary.summary.suite.success_rate,null);});
+test('empty batch reports no results',t=>{const x=setup(t);x.batch.receipts=[];x.save();assert.equal(x.run().summary.paired,0);});
+test('wrong trusted manifest hash rejected',t=>{const x=setup(t);assert.throws(()=>collect(x.plan,'0'.repeat(64),x.ev),/hash mismatch/);});
+test('manifest changed after pin rejected',t=>{const x=setup(t);fs.appendFileSync(path.join(x.plan,'manifest.json'),' ');assert.throws(x.run,/hash mismatch/);});
+test('duplicate receipt rejected',t=>{const x=setup(t);x.batch.receipts[1]=x.batch.receipts[0];x.save();assert.throws(x.run,/duplicate receipt/);});
+test('unknown receipt rejected',t=>{const x=setup(t);x.batch.receipts[0]={...x.batch.receipts[0],run_id:'../elsewhere'};x.save();assert.throws(x.run,/unknown or duplicate/);});
+test('duplicate session rejected',t=>{const x=setup(t);x.records[1].host.session_id=x.records[0].host.session_id;x.save();assert.throws(x.run,/duplicate session/);});
+test('different conditions rejected',t=>{const x=setup(t);x.records[1].host.conditions={...x.records[1].host.conditions,model:'other'};x.save();assert.throws(x.run,/host receipt mismatch/);});
+test('treatment mismatch rejected',t=>{const x=setup(t);x.records[1].host.treatment='suite';x.save();assert.throws(x.run,/host receipt mismatch/);});
+test('changed result file rejected',t=>{const x=setup(t);fs.appendFileSync(path.join(x.records[0].dir,'result.bin'),'tampered');assert.throws(x.run,/hash mismatch/);});
+test('changed grader file rejected',t=>{const x=setup(t);fs.appendFileSync(path.join(x.records[0].dir,'grade.json'),' ');assert.throws(x.run,/hash mismatch/);});
+test('grade bound to result digest',t=>{const x=setup(t);x.records[0].grade.artifact_sha256='0'.repeat(64);x.save();assert.throws(x.run,/grade receipt/);});
+test('missing grade check rejected',t=>{const x=setup(t);x.records[0].grade.checks.pop();x.save();assert.throws(x.run,/grade receipt/);});
+test('duplicate grade check rejected',t=>{const x=setup(t);x.records[0].grade.checks[1]=x.records[0].grade.checks[0];x.save();assert.throws(x.run,/duplicate grade/);});
+test('failed check derives FAIL and critical flag',t=>{const x=setup(t);x.records[2].grade.checks[9].status='FAIL';x.save();const r=x.run();assert.equal(r.summary.summary.suite.success_rate,0);assert.equal(r.summary.critical_suite_failures,1);});
+test('unknown activation excludes comparison, preserves failed grade',t=>{const x=setup(t);x.records[2].host.activation=null;x.records[2].grade.checks[9].status='FAIL';x.save();const r=x.run();assert.equal(r.summary.paired,0);assert.equal(r.details[2].status,'FAIL');assert.equal(r.summary.critical_suite_failures,1);});
+test('baseline contamination excluded',t=>{const x=setup(t);x.records[0].host.activation=true;x.save();assert.equal(x.run().summary.paired,0);});
+test('turn budget exceeded rejected',t=>{const x=setup(t);x.records[0].host.turns=3;x.save();assert.throws(x.run,/turn budget/);});
+test('synthetic token claims rejected',t=>{const x=setup(t);x.records[0].host.tokens=10;x.save();assert.throws(x.run,/synthetic model metrics/);});
+test('model-attested receipts preserve null and separate provenance',t=>{const x=setup(t,'model_attested');x.records[0].host.tokens=10;x.records[1].host.tokens=20;x.save();const r=x.run();assert.equal(r.kind,'model_attested');assert.equal(r.summary.tokens.n,0);assert.equal(r.model_execution_verification,'NOT_AUTHENTICATED');});
+test('synthetic plan cannot be labeled model-attested',t=>{const x=setup(t);x.batch.kind='model_attested';x.save();assert.throws(x.run,/provenance/);});
+test('mixed kind rejected',t=>{const x=setup(t);x.records[1].host.kind='model_attested';x.save();assert.throws(x.run,/host receipt mismatch/);});
+test('symlink evidence rejected',{skip:process.platform==='win32'},t=>{const x=setup(t),p=path.join(x.records[0].dir,'result.bin');fs.unlinkSync(p);fs.symlinkSync(path.join(x.records[1].dir,'result.bin'),p);assert.throws(x.run,/symlink/);});
