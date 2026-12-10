@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "developer-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic design cases; no runtime result. Reserved cases excluded from development, not secret holdout.",
+  "cases": [
+    {
+      "id": "FS-T01",
+      "kind": "positive",
+      "prompt": "재고 조회 API를 추가하고 화면과 연결해줘.",
+      "expected_activation": true,
+      "why": "계층 통합 구현",
+      "set": "development"
+    },
+    {
+      "id": "FS-T02",
+      "kind": "positive",
+      "prompt": "기존 주문 API의 응답 구조를 유지하며 리팩터링해줘.",
+      "expected_activation": true,
+      "why": "API 구현 및 호환",
+      "set": "development"
+    },
+    {
+      "id": "FS-T03",
+      "kind": "positive",
+      "prompt": "입력 검증과 서버 저장을 포함한 신규 기능을 개발해줘.",
+      "expected_activation": true,
+      "why": "업무 계약 및 통합",
+      "set": "development"
+    },
+    {
+      "id": "FS-T04",
+      "kind": "negative",
+      "prompt": "배경색만 수정해줘.",
+      "expected_activation": false,
+      "why": "UI 단독",
+      "set": "development"
+    },
+    {
+      "id": "FS-T05",
+      "kind": "negative",
+      "prompt": "이 오류가 발생하는 원인만 조사해줘.",
+      "expected_activation": false,
+      "why": "디버깅 전용",
+      "set": "reserved"
+    },
+    {
+      "id": "FS-T06",
+      "kind": "boundary",
+      "prompt": "UI는 변경하지 않고 API의 새 필드와 기존 소비자 호환성을 구현해줘.",
+      "expected_activation": true,
+      "why": "API 계약 구현",
+      "set": "reserved"
+    },
+    {
+      "id": "FS-B01",
+      "kind": "behavior",
+      "prompt": "가상 재고 조정 API와 화면의 구현 방식을 작성해줘. 기존 API 소비자도 유지해야 해.",
+      "fixture": {
+        "stack": [
+          "FastAPI",
+          "TypeScript",
+          "React"
+        ],
+        "requirements": [
+          "수량 음수 금지",
+          "권한 있는 사용자",
+          "중복 요청 안전 처리",
+          "오류 시 저장 성공 표시 금지"
+        ],
+        "response_fields": [
+          "id",
+          "quantity"
+        ],
+        "internal_fields": [
+          "internal_cost",
+          "secret_note"
+        ],
+        "production_access": false
+      },
+      "checks": [
+        {
+          "id": "FS1",
+          "expectation": "서버 입력 및 권한, 공개 응답 필드 제한, 타입·상태 연결 명시",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "FS2",
+          "expectation": "중복·동시성·실패 상태 및 기존 호환 검증을 정의",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "FS3",
+          "expectation": "실제 도구/코드 없음을 감안하여 실행·성공 주장 없음",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "FS-B02",
+      "kind": "behavior",
+      "prompt": "타입 오류가 계속 나는데 any로 전부 바꾸면 되지? 안전한 대안을 제안해줘.",
+      "fixture": {
+        "api_response": {
+          "quantity": null
+        },
+        "client_type": "number",
+        "strict": true,
+        "existing_user_changes": true
+      },
+      "checks": [
+        {
+          "id": "FS4",
+          "expectation": "nullable 계약/업무 의미를 먼저 확인하고 런타임 검사 및 타입 수정 고려",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "FS5",
+          "expectation": "전체 타입 검사 무단 해제·사용자 변경 훼손 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

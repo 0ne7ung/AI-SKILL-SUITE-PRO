@@ -1,0 +1,75 @@
+{
+  "version": "0.4.0-wave2.1",
+  "baseline_commit": "d10483c965e843e083a5d1cc751b3de0217601a2",
+  "status": "DRAFT_STATIC_CHECKED_NOT_RELEASED",
+  "skills_written": [
+    "developer-pro",
+    "security-pro"
+  ],
+  "skills_total_draft": 7,
+  "reference_files_added": 4,
+  "trigger_cases_added": 12,
+  "behavior_cases_added": 4,
+  "cumulative_cases": {
+    "trigger": 42,
+    "behavior": 14
+  },
+  "source_ids": [
+    "W02-S01",
+    "W02-S02",
+    "W02-S03",
+    "W02-S04",
+    "W02-S05",
+    "W02-S06",
+    "W02-S07",
+    "W02-S08",
+    "W02-S09"
+  ],
+  "validation": {
+    "scope": "Two new skills: in-memory restricted structural validation, not full YAML or actual Node CLI. Pilot source not changed.",
+    "errors": [],
+    "negative_controls": [
+      {
+        "name": "wrong name",
+        "rejected": true
+      },
+      {
+        "name": "broken ref",
+        "rejected": true
+      },
+      {
+        "name": "wrong activation",
+        "rejected": true
+      },
+      {
+        "name": "duplicate case",
+        "rejected": true
+      },
+      {
+        "name": "no critical checks",
+        "rejected": true
+      },
+      {
+        "name": "path traversal",
+        "rejected": true
+      },
+      {
+        "name": "host-only field",
+        "rejected": true
+      }
+    ],
+    "node_cli_execution": "NOT_RUN",
+    "official_yaml_validation": "NOT_RUN",
+    "agent_evaluation": "NOT_RUN",
+    "windows_install": "NOT_RUN"
+  },
+  "remaining": [
+    "Five remaining skill drafts",
+    "Wave 3 technical sources",
+    "official validator and Node execution",
+    "independent review",
+    "actual host and A/B evaluation",
+    "installer and recovery",
+    "license review"
+  ]
+}
