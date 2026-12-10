@@ -1,0 +1,135 @@
+{
+  "version": "0.4.0-pilot.1",
+  "baseline_commit": "bb21bfcb1114c9e571baeb9c9dfb76fbb3e61959",
+  "status": "DRAFT_STATIC_CHECKED_NOT_RELEASED",
+  "skills": [
+    {
+      "id": "ai-efficiency-pro",
+      "source_ids": [
+        "R01-F01",
+        "R10-F01",
+        "R10-F02",
+        "R10-F03",
+        "R04-F01"
+      ],
+      "entry": "skills/ai-efficiency-pro/SKILL.md",
+      "lines": 73,
+      "host_status": {
+        "codex": "NOT_RUN",
+        "omp": "NOT_RUN",
+        "antigravity": "NOT_RUN",
+        "copilot": "NOT_RUN"
+      }
+    },
+    {
+      "id": "ai-orchestration-pro",
+      "source_ids": [
+        "R09-F01",
+        "R09-F02",
+        "R09-F03",
+        "R09-F04",
+        "R09-F10"
+      ],
+      "entry": "skills/ai-orchestration-pro/SKILL.md",
+      "lines": 83,
+      "host_status": {
+        "codex": "NOT_RUN",
+        "omp": "NOT_RUN",
+        "antigravity": "NOT_RUN",
+        "copilot": "NOT_RUN"
+      }
+    },
+    {
+      "id": "planning-pro",
+      "source_ids": [
+        "R02-F04",
+        "R05-F01"
+      ],
+      "entry": "skills/planning-pro/SKILL.md",
+      "lines": 77,
+      "host_status": {
+        "codex": "NOT_RUN",
+        "omp": "NOT_RUN",
+        "antigravity": "NOT_RUN",
+        "copilot": "NOT_RUN"
+      }
+    },
+    {
+      "id": "debugging-pro",
+      "source_ids": [
+        "R02-F01",
+        "R02-F03",
+        "R01-F02"
+      ],
+      "entry": "skills/debugging-pro/SKILL.md",
+      "lines": 74,
+      "host_status": {
+        "codex": "NOT_RUN",
+        "omp": "NOT_RUN",
+        "antigravity": "NOT_RUN",
+        "copilot": "NOT_RUN"
+      }
+    },
+    {
+      "id": "quality-testing-pro",
+      "source_ids": [
+        "R01-F02",
+        "R02-F02",
+        "R02-F03",
+        "R04-F02"
+      ],
+      "entry": "skills/quality-testing-pro/SKILL.md",
+      "lines": 77,
+      "host_status": {
+        "codex": "NOT_RUN",
+        "omp": "NOT_RUN",
+        "antigravity": "NOT_RUN",
+        "copilot": "NOT_RUN"
+      }
+    }
+  ],
+  "counts": {
+    "skill_files": 5,
+    "reference_files": 5,
+    "trigger_cases": 30,
+    "behavior_cases": 10
+  },
+  "validation": {
+    "scope": "In-memory restricted structural validation in JavaScript, not official YAML parser or CLI runtime",
+    "errors": [],
+    "negative_controls": [
+      {
+        "name": "bad name",
+        "rejected": true
+      },
+      {
+        "name": "missing ref",
+        "rejected": true
+      },
+      {
+        "name": "missing case",
+        "rejected": true
+      },
+      {
+        "name": "host-only field",
+        "rejected": true
+      },
+      {
+        "name": "wrong trigger",
+        "rejected": true
+      }
+    ],
+    "node_cli_execution": "NOT_RUN",
+    "agent_evaluation": "NOT_RUN",
+    "windows_install": "NOT_RUN"
+  },
+  "remaining": [
+    "Independent review",
+    "official skills validator",
+    "actual host discovery and invocation",
+    "A/B behavior evaluation",
+    "remaining 7 skills",
+    "installer and recovery",
+    "license release review"
+  ]
+}

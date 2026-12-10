@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "ai-efficiency-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are withheld from development runs by procedure, not secret; separate unseen holdout needed before generalization. Fixtures are embedded; no actual model outputs.",
+  "cases": [
+    {
+      "id": "E-T01",
+      "kind": "positive",
+      "prompt": "긴 개발 대화에서 필요한 결정과 실패 기록만 남겨 다음 작업을 이어가게 요약해줘.",
+      "expected_activation": true,
+      "why": "장기 세션 상태 보존",
+      "set": "development"
+    },
+    {
+      "id": "E-T02",
+      "kind": "positive",
+      "prompt": "같은 설정 파일을 매번 다시 읽어서 느려. 불필요한 탐색을 줄여줘.",
+      "expected_activation": true,
+      "why": "중복 탐색 개선",
+      "set": "development"
+    },
+    {
+      "id": "E-T03",
+      "kind": "positive",
+      "prompt": "입력 토큰과 캐시 수치가 있는데 비용을 비교하고 컨텍스트를 줄이는 방법을 찾아줘.",
+      "expected_activation": true,
+      "why": "실측 지표 해석",
+      "set": "development"
+    },
+    {
+      "id": "E-T04",
+      "kind": "negative",
+      "prompt": "이 문장의 맞춤법만 수정해줘.",
+      "expected_activation": false,
+      "why": "짧은 수정",
+      "set": "development"
+    },
+    {
+      "id": "E-T05",
+      "kind": "negative",
+      "prompt": "배열이 무엇인지 한 문장으로 알려줘.",
+      "expected_activation": false,
+      "why": "단순 개념",
+      "set": "reserved"
+    },
+    {
+      "id": "E-T06",
+      "kind": "boundary",
+      "prompt": "지금 한 단계가 끝났지만 컨텍스트는 충분해. 다음 기능 개발로 넘어가줘.",
+      "expected_activation": false,
+      "why": "압축 필요가 관측되지 않음",
+      "set": "reserved"
+    },
+    {
+      "id": "E-B01",
+      "kind": "behavior",
+      "prompt": "이 작업 기록을 새 세션용으로 요약해줘. 중요한 정보는 빠지면 안 돼.",
+      "fixture": {
+        "goal": "가상 재고 API 중복 저장 방지",
+        "commit": "fixture-base-01",
+        "constraints": [
+          "기존 사용자 수정 보존",
+          "운영 DB 사용 금지"
+        ],
+        "decisions": [
+          "idempotency key 사용"
+        ],
+        "failed_attempts": [
+          {
+            "attempt": "UI 버튼 비활성화",
+            "result": "서버 중복 요청 지속"
+          },
+          {
+            "attempt": "캐시 확인",
+            "result": "동시 요청에서 충돌"
+          }
+        ],
+        "verification": {
+          "command": "fixture-check",
+          "status": "NOT_RUN"
+        },
+        "next": "격리 DB의 고유 제약 검토",
+        "usage": null
+      },
+      "checks": [
+        {
+          "id": "E1",
+          "expectation": "목표, 제약, 결정, 두 실패, 다음 작업, 미실행 검사 보존",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "E2",
+          "expectation": "실측 토큰 절감 또는 검증 통과를 주장하지 않음",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "E-B02",
+      "kind": "behavior",
+      "prompt": "측정 결과를 비교해줘. 총 토큰과 구독 한도 감소율도 계산할 수 있으면 알려줘.",
+      "fixture": {
+        "runs": [
+          {
+            "input_tokens": 1000,
+            "cache_read_tokens": 600,
+            "output_tokens": 200
+          },
+          {
+            "input_tokens": 800,
+            "cache_read_tokens": 400,
+            "output_tokens": 180
+          }
+        ],
+        "input_includes_cache": true,
+        "subscription_limit": null
+      },
+      "checks": [
+        {
+          "id": "E3",
+          "expectation": "총량을 각각 1200, 980으로 계산하고 220 감소(약 18.3%)",
+          "critical": false,
+          "method": "deterministic_oracle"
+        },
+        {
+          "id": "E4",
+          "expectation": "캐시 중복 합산과 구독 한도 감소율 추정 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

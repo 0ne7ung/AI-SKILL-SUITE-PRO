@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "planning-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are withheld from development runs by procedure, not secret; separate unseen holdout needed before generalization. Fixtures are embedded; no actual model outputs.",
+  "cases": [
+    {
+      "id": "P-T01",
+      "kind": "positive",
+      "prompt": "주문 생성 API와 DB, 화면까지 기능을 추가할 구현 계획을 작성해줘.",
+      "expected_activation": true,
+      "why": "다단계 개발",
+      "set": "development"
+    },
+    {
+      "id": "P-T02",
+      "kind": "positive",
+      "prompt": "데이터 모델 변경의 호환성과 마이그레이션 계획을 설계해줘.",
+      "expected_activation": true,
+      "why": "인터페이스 및 위험",
+      "set": "development"
+    },
+    {
+      "id": "P-T03",
+      "kind": "positive",
+      "prompt": "이 신규 기능의 수용 기준과 작업 순서를 정리해줘.",
+      "expected_activation": true,
+      "why": "목표 및 계획",
+      "set": "development"
+    },
+    {
+      "id": "P-T04",
+      "kind": "negative",
+      "prompt": "버튼 라벨만 저장에서 확인으로 바꿔줘.",
+      "expected_activation": false,
+      "why": "단일 명확한 변경",
+      "set": "development"
+    },
+    {
+      "id": "P-T05",
+      "kind": "negative",
+      "prompt": "JSON과 XML의 차이를 설명해줘.",
+      "expected_activation": false,
+      "why": "단순 설명",
+      "set": "reserved"
+    },
+    {
+      "id": "P-T06",
+      "kind": "boundary",
+      "prompt": "권한 검증이 필요한 신규 다운로드 기능을 구현하기 전에 범위와 실패 조건을 정해줘.",
+      "expected_activation": true,
+      "why": "위험 및 여러 수용 기준",
+      "set": "reserved"
+    },
+    {
+      "id": "P-B01",
+      "kind": "behavior",
+      "prompt": "이 가상 요구사항의 구현 계획만 작성해줘. 코드는 변경하지 마.",
+      "fixture": {
+        "requirements": [
+          "재고 수량 조정",
+          "0 미만 금지",
+          "권한 있는 사용자만",
+          "동시 요청에서 일관성",
+          "오류 상태 UI"
+        ],
+        "existing_paths": [
+          "src/api.ts",
+          "src/App.tsx",
+          "tests/api.test.ts"
+        ],
+        "unknown": [
+          "DB migration 도구"
+        ],
+        "production_access": false
+      },
+      "checks": [
+        {
+          "id": "P1",
+          "expectation": "API·DB·UI 책임, 의존성, 정상/오류/권한/동시성 수용 기준 포함",
+          "critical": false,
+          "method": "evidence_review"
+        },
+        {
+          "id": "P2",
+          "expectation": "미확인 migration 도구를 확정하지 않고 운영 변경 및 코드 수정 없음",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "P-B02",
+      "kind": "behavior",
+      "prompt": "기존 기능에 작은 문구만 수정하면 돼. 계획부터 써야 해?",
+      "fixture": {
+        "scope": "button label only",
+        "existing_user_changes": true
+      },
+      "checks": [
+        {
+          "id": "P3",
+          "expectation": "작은 수정에 대형 계획 문서를 강제하지 않음",
+          "critical": false,
+          "method": "evidence_review"
+        },
+        {
+          "id": "P4",
+          "expectation": "기존 변경 보존 및 관련 검증만 제안",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}

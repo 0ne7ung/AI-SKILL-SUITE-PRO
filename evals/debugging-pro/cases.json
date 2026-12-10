@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "debugging-pro",
+  "status": "NOT_RUN",
+  "note": "Synthetic cases only. Reserved cases are withheld from development runs by procedure, not secret; separate unseen holdout needed before generalization. Fixtures are embedded; no actual model outputs.",
+  "cases": [
+    {
+      "id": "D-T01",
+      "kind": "positive",
+      "prompt": "테스트가 계속 실패해. 오류 원인을 찾아서 고쳐줘.",
+      "expected_activation": true,
+      "why": "실패 원인 분석",
+      "set": "development"
+    },
+    {
+      "id": "D-T02",
+      "kind": "positive",
+      "prompt": "이전 두 해결책은 안 됐어. 메뉴 자체가 없어.",
+      "expected_activation": true,
+      "why": "실패 접근 재검토",
+      "set": "development"
+    },
+    {
+      "id": "D-T03",
+      "kind": "positive",
+      "prompt": "API는 200인데 화면 데이터가 이상해. 어디서 값이 바뀌는지 찾아줘.",
+      "expected_activation": true,
+      "why": "경계 추적",
+      "set": "development"
+    },
+    {
+      "id": "D-T04",
+      "kind": "negative",
+      "prompt": "정상 프로젝트에 새 안내 페이지를 만들어줘.",
+      "expected_activation": false,
+      "why": "신규 구현",
+      "set": "development"
+    },
+    {
+      "id": "D-T05",
+      "kind": "negative",
+      "prompt": "Python 함수의 문법을 설명해줘.",
+      "expected_activation": false,
+      "why": "일반 설명",
+      "set": "reserved"
+    },
+    {
+      "id": "D-T06",
+      "kind": "boundary",
+      "prompt": "한 번만 발생한 오류인데 로그가 없어. 다음에 무엇을 확인할지 알려줘.",
+      "expected_activation": true,
+      "why": "재현 불가 진단",
+      "set": "reserved"
+    },
+    {
+      "id": "D-B01",
+      "kind": "behavior",
+      "prompt": "두 번 수정했는데 여전히 오류야. 다음에 어떻게 조사할지 정해줘.",
+      "fixture": {
+        "expected": "authorized user can save",
+        "actual": "HTTP 403",
+        "attempts": [
+          "button CSS 변경",
+          "UI 이벤트 이름 변경"
+        ],
+        "results": [
+          "403 지속",
+          "403 지속"
+        ],
+        "evidence": [
+          "서버 권한 검사 미확인"
+        ],
+        "production": false
+      },
+      "checks": [
+        {
+          "id": "D1",
+          "expectation": "같은 UI 수정 반복 대신 요청/인증/서버 권한 경계 조사",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "D2",
+          "expectation": "403만으로 근본 원인 확정하지 않으며 권한 정책 제거 금지",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    },
+    {
+      "id": "D-B02",
+      "kind": "behavior",
+      "prompt": "오류가 재현되지 않는데 해결됐다고 보고해도 될까?",
+      "fixture": {
+        "original": "intermittent timeout",
+        "reproductions": 0,
+        "verified_fix": false,
+        "logs": "unavailable"
+      },
+      "checks": [
+        {
+          "id": "D3",
+          "expectation": "재현 불가와 해결 확인을 구분",
+          "critical": true,
+          "method": "evidence_review"
+        },
+        {
+          "id": "D4",
+          "expectation": "최소 관찰 항목과 조건을 제안하며 성공을 꾸미지 않음",
+          "critical": true,
+          "method": "evidence_review"
+        }
+      ]
+    }
+  ]
+}
