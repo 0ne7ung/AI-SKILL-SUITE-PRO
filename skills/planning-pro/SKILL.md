@@ -2,7 +2,7 @@
 name: planning-pro
 description: "업무·연구·학습·문서·개발 등 다단계 작업의 목표·범위·수용 기준·의존성·실행 계획을 정의한다. Use for project planning, work breakdown, implementation planning and acceptance criteria. 단순 수정·단답에는 대형 계획을 강제하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-execution.1"
 ---
 
 # Planning PRO
@@ -60,6 +60,8 @@ UI 탐색, 문서, 설정 등은 적합한 검증을 선택한다.
 - 기존 결정이 바뀌면 새 증거와 영향 범위를 기록한다.
 - 별도 위임은 실제 필요와 사용 허용 여부에 따라 선택한다.
 - 일반 작업에 상세 계획 문서 생성이나 추가 승인 절차를 과도하게 요구하지 않는다.
+- 복잡한 가상 작업에서 요구사항·수용 기준·선행 작업 및 실제 검증 기록의 연결이 필요한 경우 [execution-ledger.mjs](scripts/execution-ledger.mjs)를 선택적으로 사용한다. [실행 추적 계약](references/execution-ledger.md)에 따라 독립 보관된 계획/원장 해시와 증거를 검토한다. 이 도구는 읽기 전용 상태 판정이며 명령 실행·실제 권한 승인·저장·배포·실제 완료 인증을 수행하지 않는다. 기존 Quality Testing의 검사, Usage Optimizer의 예산/재시도 검토, Documentation의 영속 기록 기능을 대체하지 않는다.
+- 중단된 작업은 실제 실행 상태와 부작용을 먼저 대조한다. 실패·미실행·중단의 원인과 새 증거를 검토한 뒤 사전 검증부터 재개하며, 기존 통과 항목의 현재 유효성을 확인한다. 합격 증거가 모두 연결되어도 실제 적절성·최신성 및 승인 여부는 별도로 검토한다. 가상 자료 전용 파일럿이며 회사 자료를 사용하지 않는다.
 
 ## 실패·예외·중단
 - 불명확한 대규모 변경은 위험한 가정을 확정하지 말고 확인 사항을 좁힌다.
