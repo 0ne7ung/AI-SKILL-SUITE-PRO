@@ -2,7 +2,7 @@
 name: debugging-pro
 description: "소프트웨어·문서·스프레드시트·데이터 불일치, 앱 연결·권한·환경 오류 및 반복 실패의 원인을 분석한다. Use for troubleshooting, debugging, root cause analysis, formula errors and failed workflows. 정상 신규 작업에는 불필요한 진단을 강제하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-tools.1"
 ---
 
 # Debugging PRO
@@ -44,7 +44,7 @@ metadata:
 - 실패 횟수 자체가 구조적 결함을 입증하지 않는다.
 
 ### 4. 최소 수정
-- 재현 테스트를 먼저 작성할 수 있으면 실제 실패를 확인한다.
+- 재현 테스트를 먼저 작성할 수 있으면 실제 실패를 확인한다. 업무 로직·결함 수정은 reproduction-and-regression.md의 RED/GREEN 및 변경 보호 절차를 적용한다. 탐색적 UI·문서·설정에는 목적에 맞는 대체 검증을 사용한다.
 - 재현이 불가능하면 검증 가능한 근거를 더 확보하거나 수정 위험을 보고한다.
 - 확인된 원인을 해결하는 최소 변경만 적용한다. 재현 가능한 버그라면 수정 전 실패 이유가 원래 증상과 일치하는지 확인하고 수정 후 동일 테스트와 관련 회귀를 실행한다. 검사를 약화하지 않는다.
 - 관련 없는 리팩터링·의존성 교체·코드 삭제는 하지 않는다.
@@ -73,3 +73,4 @@ metadata:
 
 ## 필요할 때 읽을 자료
 - [failure-ledger.md](references/failure-ledger.md): 상세 절차, 예시, 예외. 필요한 부분만 읽는다.
+- [reproduction-and-regression.md](references/reproduction-and-regression.md): 실패 테스트·최소 수정·회귀 검사 실전 절차

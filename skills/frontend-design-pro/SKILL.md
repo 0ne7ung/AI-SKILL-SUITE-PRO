@@ -2,7 +2,7 @@
 name: frontend-design-pro
 description: "웹사이트·웹앱·모바일 대응 UI/UX, 랜딩 페이지, 포트폴리오, SaaS, 대시보드, 디자인 시스템, 접근성, 프론트엔드 구현 및 성능을 지원한다. Use for web design, UI/UX, design inspiration, frontend, responsive layouts, React or 3D when relevant. API/DB 전용 작업, 단순 원인 조사에는 전문 스킬을 우선한다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-tools.1"
 ---
 
 # Frontend & Design PRO
@@ -61,7 +61,7 @@ metadata:
 - WebGL 불가/컨텍스트 손실/자산 로드 실패 시 상태 정보를 잃지 않는 대체 UI를 계획한다.
 
 ### 4. 성능 및 시각 품질
-- 대상 환경에서 개선 전 기준을 측정하고 병목에 맞게 변경한다.
+- 대상 환경에서 개선 전 기준을 측정하고 병목에 맞게 변경한다. React 프로젝트라면 필요한 경우 react-performance-review.md의 네트워크·번들·렌더 검증표를 사용한다. Next.js 전용 API는 Vite에 적용하지 않는다.
 - 일반 웹 UI는 초기 로딩·입력 지연·필요한 렌더링 지표를 측정한다. frame time 분포·draw calls·GPU 자원 추세는 3D 또는 관련 성능 이슈에서만 측정한다.
 - 3D 프로젝트에 한해 DPR, 그림자, 조명, 텍스처, 후처리, 지오메트리 복잡도를 실제 병목에 맞게 조정한다.
 - 필요한 경우 무거운 모듈 지연 로딩과 자산 캐시를 검토하되 실패/대기 상태를 제공한다.
@@ -94,3 +94,4 @@ metadata:
 - [dashboard-design.md](references/dashboard-design.md): 관제 UI 상태 모델 및 접근성
 - [r3f-performance.md](references/r3f-performance.md): 3D 자원·렌더 루프·성능 계측
 - [frontend-verification.md](references/frontend-verification.md): 화면·데이터·실기 검증
+- [react-performance-review.md](references/react-performance-review.md): React/Vite 성능 문제 우선순위 및 증거

@@ -2,7 +2,7 @@
 name: data-analytics-pro
 description: "CSV·스프레드시트·데이터베이스·통계 자료의 데이터 품질, 집계·지표·비교·탐색 분석·시각화·재현 가능한 계산을 지원한다. Use for data analytics, data cleaning, KPI, statistical analysis, visualization, reconciliation and exploratory analysis. DB 스키마 변경 또는 단순 산술에는 전문 스킬이나 직접 계산을 우선한다."
 metadata:
-  version: "0.4.1-wave5.1"
+  version: "0.5.0-tools.1"
 ---
 
 # Data Analytics PRO
@@ -49,7 +49,7 @@ metadata:
 - 기간·단위·범례·축·정렬·표본을 표시하고 왜곡된 스케일을 피한다.
 - 색상만으로 의미를 전달하지 않는다. 중요한 숫자는 표/텍스트로도 제공한다.
 - 데이터 처리 과정과 실제 실행 코드/수식, 입력 버전, 결과를 재현할 수 있게 한다.
-- 작은 JSON 테이블의 정수 집계와 키/결측 검사는 scripts/profile-data.mjs로 보조 가능. 실제 CSV/XLSX 읽기, 통계 추론 및 대용량 처리는 별도 도구 사용.
+- 작은 JSON 테이블의 정수 집계는 기존 scripts/profile-data.mjs로 보조 가능. 실제 소규모 CSV의 고유 키 및 성공/전체 비율 검증에는 [profile-csv.py](scripts/profile-csv.py)를 선택한다. 분자<=분모인 성공 비율에 한정되며 일반 수율/증가율·조인·통계 추론·XLSX 분석에는 적합한 별도 도구를 사용한다.
 
 ## 실패·예외·중단
 - 원본 데이터가 불완전하면 계산 가능한 범위만 제시한다.
@@ -66,3 +66,4 @@ metadata:
 ## 필요할 때 읽을 자료
 - [data-quality.md](references/data-quality.md): grain·결측·조인 및 검증
 - [statistics-and-viz.md](references/statistics-and-viz.md): 지표·통계·시각화 검토
+- [csv-execution.md](references/csv-execution.md): 실제 CSV 인코딩·키·소수 집계의 실행 도구

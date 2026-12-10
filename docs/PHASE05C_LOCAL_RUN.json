@@ -1,0 +1,62 @@
+{
+  "baseline_commit": "b50a1b92dea20f1c5ecbd4c2efaa45814d95d977",
+  "status": "SPECIALIST_TOOLS_PARTIAL_NOT_RELEASED",
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "libreoffice": "25.2.3.2"
+  },
+  "tested_blob_sha": {
+    "skills/office-productivity-pro/scripts/inspect-office.py": "75af88974d0dac505b45bc023d85140544a404ca",
+    "skills/office-productivity-pro/scripts/replace-docx-text.py": "519fb9bdfbfee6ef79c69a90ae94b6fc87ccaf4e",
+    "skills/data-analytics-pro/scripts/profile-csv.py": "80039392f654a26170431792841297e2f9dbfad6",
+    "tests/test_phase05c.py": "e0b4089541026718aded59c03e82edb261b76c9f"
+  },
+  "new_file_tests": {
+    "first_run": {
+      "pass": 23,
+      "fail_or_error": 2
+    },
+    "fixed_run": {
+      "pass": 25,
+      "fail": 0
+    }
+  },
+  "prior_local_regression": {
+    "pass": 78,
+    "fail": 0
+  },
+  "total_program_tests": 103,
+  "docx_render": {
+    "scope": "one synthetic document pair, separate renderer",
+    "before_pages": 1,
+    "after_pages": 1,
+    "dimensions": [
+      1547,
+      2002
+    ],
+    "diff_bbox": [
+      317,
+      317,
+      431,
+      344
+    ],
+    "before_docx_sha256": "e36b99811e576b48017884fbeb9f79ee31f2aa26dfd865ed9c72a9cf41fc0f07",
+    "after_docx_sha256": "9b95cf61fc87ad18720e30ded62cad7c8969db7aeb85c835129a1ac83e614dc1",
+    "before_png_sha256": "38407fff5a63c16a5317c40648bdc808a35a91f31ef9883c2963732e43302443",
+    "after_png_sha256": "fe44e5229ff875a803108b41c9b394bb591fbcd49ed048422c497c8084adb68c",
+    "image_visual_inspection": "PASS_FOR_THIS_FIXTURE",
+    "raw_artifacts_committed": false
+  },
+  "remaining": {
+    "full_repo_local_audit": "NOT_RUN",
+    "model_evaluation": "NOT_RUN",
+    "office_recalculation": "NOT_RUN",
+    "pdf_ocr": "NOT_RUN",
+    "react_browser": "NOT_RUN",
+    "postgresql": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "full_license_and_security_audit": "NOT_RUN"
+  }
+}

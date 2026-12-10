@@ -1,0 +1,5 @@
+# Exact direct versions used in development smoke tests; not security-approved or a complete lock.
+# Review license, advisories, transitive dependencies and target OS before installation.
+defusedxml==0.7.1
+lxml==6.1.1
+pypdf==5.9.0

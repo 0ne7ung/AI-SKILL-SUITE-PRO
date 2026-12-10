@@ -2,7 +2,7 @@
 name: database-pro
 description: "관계형·비관계형 데이터 저장소의 데이터 모델, SQL·쿼리·인덱스, 동시성·무결성, 권한·백업·복구 및 마이그레이션을 지원한다. PostgreSQL·SQLAlchemy·Alembic은 해당 스택에 대한 전문 참조를 제공한다. Use for database design, SQL, transactions, migrations, query performance, backup and restore. DB와 무관한 작업에는 사용하지 않는다."
 metadata:
-  version: "0.5.0-audit.1"
+  version: "0.5.0-tools.1"
 ---
 
 # Database PRO
@@ -58,7 +58,7 @@ ORM 검증, DB 제약, 실제 복구 결과를 별도 검증한다.
 - SQL 매개변수 바인딩을 사용하고 실제 실행 계획과 대표 데이터를 확인한다.
 - 인덱스는 조회·정렬·조인·제약 요구와 쓰기 비용을 함께 고려한다.
 - N+1, 과도한 조회, 장기 트랜잭션, 연결 풀 포화, 잠금 대기를 확인한다.
-- PostgreSQL의 EXPLAIN ANALYZE처럼 실제 쿼리를 실행하는 진단은 부작용을 확인한다. 쓰기나 위험 쿼리는 승인된 격리 환경에서만 확인한다.
+- PostgreSQL의 EXPLAIN ANALYZE처럼 실제 쿼리를 실행하는 진단은 부작용을 확인한다. 쓰기나 위험 쿼리는 승인된 격리 환경에서만 확인한다. PostgreSQL 사용 시 postgres-review-matrix.md에서 실제 버전에 맞는 역할·경쟁·DDL·복구 확인 순서를 선택한다.
 - 앱 역할과 소유자/관리/마이그레이션/백업 역할을 구분한다.
 - 앱 superuser·전체 권한 부여로 오류를 해결하지 않는다.
 - 역할별 허용/거부 및 실제 데이터 부작용을 검증한다.
@@ -89,3 +89,4 @@ ORM 검증, DB 제약, 실제 복구 결과를 별도 검증한다.
 - [schema-and-concurrency.md](references/schema-and-concurrency.md): 스키마·제약·SQLAlchemy 및 경쟁 상태
 - [migration-and-recovery.md](references/migration-and-recovery.md): Alembic·백업·복원
 - [query-and-privileges.md](references/query-and-privileges.md): 실행 계획 및 최소 권한
+- [postgres-review-matrix.md](references/postgres-review-matrix.md): PostgreSQL 권한·트랜잭션·마이그레이션 검증
