@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { selectContext } from '../skills/ai-efficiency-pro/scripts/context-pack.mjs';
 import { save,readJournal } from '../skills/documentation-pro/scripts/project-memory.mjs';
-const cp=()=>({task_id:'T1',goal:'가상 업무',revision:'r1',data_class:'synthetic',next_action:'다음 작업',constraints:[{id:'C1',detail:'로컬만'}],decisions:[{id:'D1',detail:'기존 구조 유지'}],failed_attempts:[{id:'F1',detail:'이전 접근 실패'}],verification:[{id:'V1',detail:'Windows',status:'NOT_RUN'}],pending:[{id:'P1',detail:'검토'}],sources:[{id:'S1',detail:'SPEC.md'}]});
+const cp=()=>({project_id:'demo',access_boundary:'local',task_id:'T1',goal:'가상 업무',revision:'r1',data_class:'synthetic',next_action:'다음 작업',constraints:[{id:'C1',detail:'로컬만'}],decisions:[{id:'D1',detail:'기존 구조 유지'}],failed_attempts:[{id:'F1',detail:'이전 접근 실패'}],verification:[{id:'V1',detail:'Windows',status:'NOT_RUN'}],pending:[{id:'P1',detail:'검토'}],sources:[{id:'S1',detail:'SPEC.md'}]});
 const meta=()=>({source:'spec',revision:'r1',scope:'section-1',access_boundary:'local',sha256:'a'.repeat(64)});
 const candidate=(id,changes={})=>({id,project_id:'demo',required:false,priority:50,approved:true,is_current:true,previous:meta(),observed:meta(),excerpt:'가상 내용',...changes});
 const input=(changes={})=>({project_id:'demo',expected_revision:'r1',access_boundary:'local',budget_bytes:65536,checkpoint:cp(),candidates:[],...changes});

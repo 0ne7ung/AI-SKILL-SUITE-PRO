@@ -6,15 +6,22 @@ const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000;
 const count=v=>Number.isSafeInteger(v)&&v>=0;
 const flag=v=>typeof v==='boolean';
 const groups=['constraints','decisions','failed_attempts','verification','pending','sources'];
+const exact=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const dense=(a,max)=>Array.isArray(a)&&a.length<=max&&Array.from({length:a.length},(_,i)=>Object.hasOwn(a,i)).every(Boolean);
+const identity=['task_id','goal','revision','data_class','next_action'];
 export function checkpoint(x){
- need(x&&text(x.task_id)&&text(x.goal)&&text(x.next_action)&&text(x.revision),'missing checkpoint identity');
+ const scoped=x!==null&&typeof x==='object'&&(Object.hasOwn(x,'project_id')||Object.hasOwn(x,'access_boundary'));
+ const fields=[...identity,...(scoped?['project_id','access_boundary']:[]),...groups];
+ need(exact(x,fields),'invalid checkpoint fields');
+ need(['task_id','goal','next_action','revision'].every(k=>text(x[k])),'missing checkpoint identity');
  need(x.data_class==='synthetic'||x.data_class==='approved_local','unapproved data class');
+ if(scoped)need(typeof x.project_id==='string'&&/^[a-z0-9][a-z0-9-]{0,47}$/.test(x.project_id)&&text(x.access_boundary)&&x.access_boundary.length<=256,'invalid checkpoint binding');
  const ids=new Set();
- const record={task_id:x.task_id,goal:x.goal,revision:x.revision,data_class:x.data_class,next_action:x.next_action};
+ const record=Object.fromEntries(fields.filter(k=>!groups.includes(k)).map(k=>[k,x[k]]));
  for(const g of groups){
-  need(Array.isArray(x[g])&&x[g].length<=100,'invalid checkpoint group '+g);
+  need(dense(x[g],100),'invalid checkpoint group '+g);
   record[g]=x[g].map(e=>{
-   need(e&&text(e.id)&&text(e.detail)&&!ids.has(e.id),'invalid or duplicate checkpoint entry');ids.add(e.id);
+   need(exact(e,g==='verification'?['id','detail','status']:['id','detail'])&&text(e.id)&&e.id.length<=256&&text(e.detail)&&!ids.has(e.id),'invalid or duplicate checkpoint entry');ids.add(e.id);
    if(g==='verification')need(['PASS','FAIL','NOT_RUN','BLOCKED'].includes(e.status),'invalid verification status');
    return {id:e.id,detail:e.detail,...(g==='verification'?{status:e.status}:{})};
   });
@@ -23,7 +30,7 @@ export function checkpoint(x){
 }
 export function compareCheckpoint(before,after){
  const a=checkpoint(before),b=checkpoint(after),changes=[];
- for(const k of ['task_id','goal','revision','data_class','next_action'])if(a[k]!==b[k])changes.push(k);
+ for(const k of [...identity,'project_id','access_boundary'])if(a[k]!==b[k])changes.push(k);
  for(const g of groups){const m=new Map(b[g].map(e=>[e.id,e]));for(const e of a[g])if(JSON.stringify(m.get(e.id))!==JSON.stringify(e))changes.push(g+':'+e.id);}
  // Extra entries are not evidence of correctness; review them against the source.
  const added=groups.flatMap(g=>b[g].filter(e=>!a[g].some(f=>f.id===e.id)).map(e=>g+':'+e.id));
@@ -41,9 +48,9 @@ export function advise(x){
  if(x.request!=='none'){
   const n=x.request==='committee'?2:1;
   if(!x.approved||!x.data_approved||x.pending_write)collaboration='BLOCKED';
+  else if(n>x.max_agents-x.agents_used)collaboration='BUDGET_BLOCKED';
   else if(!x.host_available)collaboration='MANUAL_HANDOFF';
   else if(x.request!=='handoff'&&!x.read_only_enforced)collaboration='BLOCKED';
-  else if(n>x.max_agents-x.agents_used)collaboration='BUDGET_BLOCKED';
   else{agents=n;collaboration='RECOMMEND_'+x.request.toUpperCase();}
  }
  return {compaction,collaboration,proposed_additional_agents:agents,context_pressure:pressure,context_observed:x.context!==null,execution:'NOT_RUN'};

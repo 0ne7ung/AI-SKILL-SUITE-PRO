@@ -13,12 +13,15 @@ const exact=(v,ks)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.key
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const filename=n=>String(n).padStart(6,'0')+'.json';
 export function normalizeCheckpoint(x){
- need(exact(x,FIELDS),'unexpected or missing checkpoint fields');
+ const scoped=x!==null&&typeof x==='object'&&(Object.hasOwn(x,'project_id')||Object.hasOwn(x,'access_boundary'));
+ const fields=scoped?[...FIELDS.slice(0,5),'project_id','access_boundary',...GROUPS]:FIELDS;
+ need(exact(x,fields),'unexpected or missing checkpoint fields');
+ if(scoped)need(typeof x.project_id==='string'&&/^[a-z0-9][a-z0-9-]{0,47}$/.test(x.project_id)&&text(x.access_boundary,256),'invalid checkpoint binding');
  for(const k of ['task_id','goal','revision','next_action'])need(text(x[k]),'invalid '+k);
  need(['synthetic','approved_local'].includes(x.data_class),'unapproved data class');
- const seen=new Set(), out=Object.fromEntries(FIELDS.slice(0,5).map(k=>[k,x[k]]));
+ const seen=new Set(), out=Object.fromEntries(fields.filter(k=>!GROUPS.includes(k)).map(k=>[k,x[k]]));
  for(const g of GROUPS){
-  need(Array.isArray(x[g])&&x[g].length<=100,'invalid checkpoint group '+g);
+  need(Array.isArray(x[g])&&x[g].length<=100&&Array.from({length:x[g].length},(_,i)=>Object.hasOwn(x[g],i)).every(Boolean),'invalid checkpoint group '+g);
   out[g]=x[g].map(e=>{
    need(exact(e,g==='verification'?['id','detail','status']:['id','detail'])&&text(e.id,256)&&text(e.detail)&&!seen.has(e.id),'invalid or duplicate entry '+g);
    seen.add(e.id);
@@ -54,9 +57,11 @@ function inspect(dir,project){
  for(let i=0;i<files.length;i++){
   need(files[i]===filename(i+1),'journal sequence gap');
   const bytes=bounded(path.join(dir,files[i])),r=parse(bytes);
-  need(exact(r,['schema_version','project_id','sequence','previous_sha256','created_at','reason','checkpoint'])&&r.schema_version==='1.0.0'&&r.project_id===project&&r.sequence===i+1&&r.previous_sha256===previous&&text(r.reason,1000),'journal identity or chain mismatch');
+  need(exact(r,['schema_version','project_id','sequence','previous_sha256','created_at','reason','checkpoint'])&&['1.0.0','2.0.0'].includes(r.schema_version)&&r.project_id===project&&r.sequence===i+1&&r.previous_sha256===previous&&text(r.reason,1000),'journal identity or chain mismatch');
   need(typeof r.created_at==='string'&&Number.isFinite(Date.parse(r.created_at))&&new Date(r.created_at).toISOString()===r.created_at,'invalid journal timestamp');
   const cp=normalizeCheckpoint(r.checkpoint), hash=digest(bytes);
+  need(r.schema_version==='2.0.0'?cp.project_id===project:!Object.hasOwn(cp,'project_id'),'journal checkpoint binding mismatch');
+  need(r.schema_version!=='1.0.0'||records.at(-1)?.schema_version!=='2.0.0','journal checkpoint scope downgrade');
   records.push({...r,checkpoint:cp,sha256:hash});previous=hash;
  }
  return {records,head:previous,pending:pending.length};
@@ -69,11 +74,13 @@ export function save(root,project,expected,input){
  need(expected==='GENESIS'||sha(expected),'explicit expected head required');
  need(exact(input,['reason','checkpoint'])&&text(input.reason,1000),'invalid save input');
  const cp=normalizeCheckpoint(input.checkpoint),dir=projectDir(root,project);
+ need(!Object.hasOwn(cp,'project_id')||cp.project_id===project,'journal checkpoint project mismatch');
  // Reject oversize state before creating any project directory.
  need(Buffer.byteLength(JSON.stringify(cp),'utf8')<=LIMIT-4096,'checkpoint too large');
  if(expected==='GENESIS'){try{fs.mkdirSync(dir,{mode:0o700});}catch(e){if(e.code!=='EEXIST')throw e;}}
  const state=inspect(dir,project);checkHead(state,expected);need(state.records.length<MAX,'journal snapshot limit; approved archive required');
- const sequence=state.records.length+1, record={schema_version:'1.0.0',project_id:project,sequence,previous_sha256:state.head,created_at:new Date().toISOString(),reason:input.reason,checkpoint:cp};
+ need(Object.hasOwn(cp,'project_id')||state.records.at(-1)?.schema_version!=='2.0.0','journal checkpoint scope downgrade');
+ const sequence=state.records.length+1, record={schema_version:Object.hasOwn(cp,'project_id')?'2.0.0':'1.0.0',project_id:project,sequence,previous_sha256:state.head,created_at:new Date().toISOString(),reason:input.reason,checkpoint:cp};
  const bytes=Buffer.from(JSON.stringify(record)+'\n','utf8');need(bytes.length<=LIMIT,'snapshot too large');
  const pending=path.join(dir,'pending-'+randomUUID()+'.tmp'),dest=path.join(dir,filename(sequence));
  let fd,created=false,published=false,cleanup_pending=false;

@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {save,readJournal,normalizeCheckpoint} from '../skills/documentation-pro/scripts/project-memory.mjs';
+import {checkpoint} from '../skills/ai-efficiency-pro/scripts/session-guard.mjs';
+import {selectContext} from '../skills/ai-efficiency-pro/scripts/context-pack.mjs';
+const old=()=>({task_id:'T1',goal:'synthetic',revision:'r1',data_class:'synthetic',next_action:'review',constraints:[],decisions:[{id:'d',detail:'keep'}],failed_attempts:[],verification:[],pending:[],sources:[]});
+const scoped=()=>({...old(),project_id:'demo',access_boundary:'local'});
+const root=t=>{const d=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'g05g-memory-'));t.after(()=>fs.rmSync(d,{recursive:true,force:true}));return d;};
+const pack=c=>selectContext({project_id:'demo',access_boundary:'local',expected_revision:'r1',budget_bytes:65536,checkpoint:c,candidates:[]});
+test('existing v1 journal loads byte-identically and requires explicit migration',t=>{const d=root(t),s=save(d,'demo','GENESIS',{reason:'legacy',checkpoint:old()});const file=path.join(d,'project-demo','000001.json'),bytes=fs.readFileSync(file);const r=readJournal(d,'demo',s.sha256);assert.equal(r.snapshot.schema_version,'1.0.0');assert.deepEqual(r.snapshot.checkpoint,old());assert.throws(()=>pack(r.snapshot.checkpoint),/binding required/);const upgraded=checkpoint({...r.snapshot.checkpoint,project_id:'demo',access_boundary:'local'});const next=save(d,'demo',s.sha256,{reason:'explicit approved scope migration',checkpoint:upgraded});assert.deepEqual(fs.readFileSync(file),bytes);const loaded=readJournal(d,'demo',next.sha256);assert.equal(loaded.snapshot.schema_version,'2.0.0');assert.equal(pack(loaded.snapshot.checkpoint).status,'PACK_READY');assert.equal(loaded.snapshot.previous_sha256,s.sha256);});
+test('wrong project save is rejected before journal creation',t=>{const d=root(t);assert.throws(()=>save(d,'other','GENESIS',{reason:'wrong scope',checkpoint:scoped()}),/project mismatch/);assert.deepEqual(fs.readdirSync(d),[]);});
+test('scoped save/read/pack roundtrip preserves all fields',t=>{const d=root(t),c=checkpoint(scoped()),s=save(d,'demo','GENESIS',{reason:'scoped',checkpoint:c});const r=readJournal(d,'demo',s.sha256);assert.deepEqual(pack(r.snapshot.checkpoint).packet.checkpoint,c);assert.deepEqual(normalizeCheckpoint(c),c);});
+test('sparse or partially bound checkpoint rejected by memory',()=>{const a=scoped();a.sources=Array(1);assert.throws(()=>normalizeCheckpoint(a));const b=scoped();delete b.access_boundary;assert.throws(()=>normalizeCheckpoint(b));});
+test('scoped journal cannot silently downgrade to unbound checkpoint',t=>{const d=root(t),s=save(d,'demo','GENESIS',{reason:'scoped',checkpoint:scoped()});assert.throws(()=>save(d,'demo',s.sha256,{reason:'unbound',checkpoint:old()}),/scope downgrade/);assert.equal(readJournal(d,'demo',s.sha256).snapshot.schema_version,'2.0.0');});
