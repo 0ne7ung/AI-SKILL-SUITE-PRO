@@ -49,3 +49,22 @@ test('plan rejects an inventory missing the Context Pack dependency before stagi
  assert.throws(() => planOrStage(x.source, x.dest, x.inv, x.pin(), true), /dependency/);
  assert.equal(fs.existsSync(x.dest), false);
 });
+
+test('the current pilot inventory stages the checked-in skill versions', t => {
+ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'architecture/SKILL_MANIFEST_V2.json')));
+ const inventory = path.join(root, manifest.pilot_inventory.path);
+ const pin = manifest.pilot_inventory.sha256;
+ const parent = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'pilot-current-'));
+ t.after(() => fs.rmSync(parent, {recursive:true,force:true}));
+ const target = path.join(parent, 'suite-pilot-current');
+ const result = planOrStage(root, target, inventory, pin, true);
+ assert.deepEqual(result.skills, manifest.packs.pilot);
+ assert.equal(result.status, 'STAGED_DRAFT_ONLY');
+ assert.equal(verifyStage(target, inventory, pin).status, 'VERIFIED_DRAFT_ONLY');
+ for (const skill of result.skills) {
+  const entry = manifest.skills.find(s => s.id === skill);
+  for (const helper of entry.additional_helpers ?? []) {
+   assert.ok(fs.statSync(path.join(target, '.agents', 'skills', skill, 'scripts', helper)).isFile());
+  }
+ }
+});

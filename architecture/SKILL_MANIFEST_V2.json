@@ -4,6 +4,10 @@
   "status": "PHASE05H_LOCAL_INTEGRATION_NOT_RELEASED",
   "baseline_commit": "fe85c5fc120341cc47500b198a2e4e552a5a4e9f",
   "canonical_root": "skills",
+  "pilot_inventory": {
+    "path": "architecture/PILOT_INVENTORY_05H.json",
+    "sha256": "1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca"
+  },
   "project_install_root": ".agents/skills",
   "optional_policy": "templates/AGENTS.suite.md",
   "host_ids": [

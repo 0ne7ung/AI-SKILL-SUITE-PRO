@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "DRAFT_PILOT_ONLY",
+  "source_commit": "666b6cb0e6543f9405a7ecbb308a181b2b3ec093",
+  "skills": [
+    "ai-efficiency-pro",
+    "ai-orchestration-pro",
+    "planning-pro",
+    "debugging-pro",
+    "quality-testing-pro"
+  ],
+  "files": [
+    {
+      "path": "ai-efficiency-pro/SKILL.md",
+      "git_blob": "68676700b82e3c84715c9aa258220798174472cf",
+      "size": 8228
+    },
+    {
+      "path": "ai-efficiency-pro/references/context-and-metrics.md",
+      "git_blob": "31c3ea7ab43a9d0b024107b31c0fd56a878713b2",
+      "size": 1970
+    },
+    {
+      "path": "ai-efficiency-pro/references/context-pack.md",
+      "git_blob": "30b91c0a2bf6127ed17438b4116a1948941b7170",
+      "size": 5618
+    },
+    {
+      "path": "ai-efficiency-pro/references/session-guard-workflow.md",
+      "git_blob": "361e342c541599440f3d8829a1b9f62d1c716d1a",
+      "size": 5817
+    },
+    {
+      "path": "ai-efficiency-pro/references/structured-routing.md",
+      "git_blob": "da28712195cb40a40c85fbcb7b2d069e184aaf73",
+      "size": 3159
+    },
+    {
+      "path": "ai-efficiency-pro/references/usage-plan.md",
+      "git_blob": "05f1009c8adf1564d6d659eafb29b31530bb59af",
+      "size": 8535
+    },
+    {
+      "path": "ai-efficiency-pro/scripts/context-pack.mjs",
+      "git_blob": "70d846fd3404d923f54c72da3bfc28eeebd45a72",
+      "size": 5480
+    },
+    {
+      "path": "ai-efficiency-pro/scripts/route-plan.mjs",
+      "git_blob": "59b28fa8f60409ef62b2c831605a9efc622f2459",
+      "size": 4300
+    },
+    {
+      "path": "ai-efficiency-pro/scripts/session-guard.mjs",
+      "git_blob": "3664847bd028152e4d24f19783deead53a2452b5",
+      "size": 8063
+    },
+    {
+      "path": "ai-efficiency-pro/scripts/usage-plan.mjs",
+      "git_blob": "ab29ba3a30813797ba1f9737ad47a6da2dbef20b",
+      "size": 7679
+    },
+    {
+      "path": "ai-orchestration-pro/SKILL.md",
+      "git_blob": "bcd00a93809bfa6bd7a116f41e0551b5290f0086",
+      "size": 7557
+    },
+    {
+      "path": "ai-orchestration-pro/assets/review.synthetic.json",
+      "git_blob": "eec26808c0afa26bf73a9b9f9468b4922ca3dd46",
+      "size": 1827
+    },
+    {
+      "path": "ai-orchestration-pro/references/handoff-and-review.md",
+      "git_blob": "e2cd08662763e0f850b826f2c34a6bd6b12d298a",
+      "size": 1710
+    },
+    {
+      "path": "ai-orchestration-pro/references/host-integration.md",
+      "git_blob": "d855b713ccb490c4642aaeaa44eed6da46a38ffc",
+      "size": 2530
+    },
+    {
+      "path": "ai-orchestration-pro/references/review-exchange.md",
+      "git_blob": "2a04e155176802a0ab331b471244606d5d8e5ff7",
+      "size": 7354
+    },
+    {
+      "path": "ai-orchestration-pro/scripts/review-exchange.mjs",
+      "git_blob": "8f9c96d752e5c9e3eada3b03be4dd8cbac41cb91",
+      "size": 7129
+    },
+    {
+      "path": "debugging-pro/SKILL.md",
+      "git_blob": "00f1b3cb1621089558776f52cc0f9d8b43bf0719",
+      "size": 5662
+    },
+    {
+      "path": "debugging-pro/references/failure-ledger.md",
+      "git_blob": "e42d5c07fce969758f3dd60e8762a4daf48da01f",
+      "size": 1445
+    },
+    {
+      "path": "debugging-pro/references/reproduction-and-regression.md",
+      "git_blob": "268d75720695601f7a1bb2a6434640ffa94bdefc",
+      "size": 1529
+    },
+    {
+      "path": "planning-pro/SKILL.md",
+      "git_blob": "1ecd74b1f0f277b35f8449dec6ccacccefb7eb73",
+      "size": 6166
+    },
+    {
+      "path": "planning-pro/references/execution-ledger.md",
+      "git_blob": "97473d4730e51bd118d2bad018ebcaa669be19d1",
+      "size": 8153
+    },
+    {
+      "path": "planning-pro/references/plan-template.md",
+      "git_blob": "08fffc2dbd306042193ac0116fa526bcb66500b3",
+      "size": 1310
+    },
+    {
+      "path": "planning-pro/scripts/execution-ledger.mjs",
+      "git_blob": "7aeeb0978b810963c0dd78b5269578614afd5c56",
+      "size": 8003
+    },
+    {
+      "path": "quality-testing-pro/SKILL.md",
+      "git_blob": "389a6f9f43589304a184c54e9a94c6909e2988a1",
+      "size": 6773
+    },
+    {
+      "path": "quality-testing-pro/references/quality-gate.md",
+      "git_blob": "16321fcfc8c58b35f436a3b14068a1f1812c4acd",
+      "size": 8583
+    },
+    {
+      "path": "quality-testing-pro/references/verification-evidence.md",
+      "git_blob": "bf7293ac8cefe131ef8e078f55af490e93505aa8",
+      "size": 1361
+    },
+    {
+      "path": "quality-testing-pro/scripts/quality-gate.mjs",
+      "git_blob": "3406380345e2f53272ad393fdd86d366d7403991",
+      "size": 13608
+    }
+  ]
+}

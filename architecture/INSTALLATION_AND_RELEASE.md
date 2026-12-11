@@ -2,6 +2,23 @@
 
 정식 설치·업데이트·제거는 설계 전용이며 해당 스크립트는 미제작. Phase 05G-2b에서 신규 가상 프로젝트 전용 Node.js 배치 파일럿을 구현했다([개발·시험 범위](../docs/PHASE05G2B_INSTALLATION_PILOT.md)). 기존 프로젝트 적용, 업데이트/제거, Windows 실기 및 릴리스는 미완료. Phase 02 F20 및 R09-F05/R10-F01/R11-F01/R11-F02 기반. 프로젝트 범위 설치, 명시 승인, 가역성, 재현 가능한 배포를 목표로 한다.
 
+## Phase 05H 로컬 설치 파일럿
+
+가상 프로젝트에서 현재 다섯 pilot 스킬을 함께 배치할 때는 `architecture/PILOT_INVENTORY_05H.json`을 사용한다. 소스 커밋은 `666b6cb0e6543f9405a7ecbb308a181b2b3ec093`이며, 고정된 파일은 27개다. 기록된 SHA-256을 검토한 뒤 저장소 루트에서 아래 명령을 실행한다. 대상의 상위 디렉터리는 이미 존재해야 하고 대상 디렉터리는 새 경로여야 한다.
+
+```sh
+inventory=architecture/PILOT_INVENTORY_05H.json
+pin=1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca
+target=../suite-pilot-05h
+node scripts/stage-pilot.mjs plan . "$target" "$inventory" "$pin"
+node scripts/stage-pilot.mjs stage . "$target" "$inventory" "$pin" --apply-synthetic
+node scripts/stage-pilot.mjs verify "$target" "$inventory" "$pin"
+review="$target/.agents/skills/ai-orchestration-pro"
+node "$review/scripts/review-exchange.mjs" prepare "$review/assets/review.synthetic.json"
+```
+
+Review Exchange는 AI Efficiency의 Context Pack과 Usage Plan을 호출하고, Context Pack은 같은 디렉터리의 Session Guard로 범위를 확인한다. 이 인벤토리에는 Quality Gate v2와 위 의존성이 포함된다. Documentation은 별도 스킬이며, 독립 저널의 승인된 v2 체크포인트를 명시적으로 전달할 수 있다. 이전 `PILOT_INVENTORY_V1.json`은 기존 커밋 `02fe251`의 재현용이다. 배치 영수증의 `VERIFIED_DRAFT_ONLY`는 로컬 파일 설치와 해시 확인을 나타낸다. 호스트의 자동 인식·활성화는 별도 시험이다.
+
 ## 1. 인터페이스 (예정)
 install.ps1 -ProjectRoot <path> -Pack pilot|full [-WhatIf]
 update.ps1 -ProjectRoot <path> -PackageRoot <path> [-WhatIf]
