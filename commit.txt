@@ -1,0 +1,5 @@
+repository=0ne7ung/AI-SKILL-SUITE-PRO
+branch=phase05h-integration
+commit=b9c52deb0da0e8ac8a706ee4c0b803414b7c226b
+base=f795638cd90d2f2f52a191ed22c9189d32fd5f9e
+changed_paths=29

@@ -1,0 +1,81 @@
+log	exit_code	seconds	cwd	command
+baseline-final-diff.log	0	0.002	/workspace/work/AI-SKILL-SUITE-PRO	git diff --exit-code f795638cd90d2f2f52a191ed22c9189d32fd5f9e --
+baseline-final-status.log	0	0.003	/workspace/work/AI-SKILL-SUITE-PRO	git status --porcelain=v1 --untracked-files=all
+baseline-fresh-plan.log	0	0.054	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs plan . ../suite-pilot-baseline ../baseline-inventory.json 15accf2d07d4735aaf4b94fcae9e51066af09974c18020503b96707763c57299
+baseline-fresh-stage.log	0	0.042	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs stage . ../suite-pilot-baseline ../baseline-inventory.json 15accf2d07d4735aaf4b94fcae9e51066af09974c18020503b96707763c57299 --apply-synthetic
+baseline-fresh-verify.log	0	0.04	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs verify ../suite-pilot-baseline ../baseline-inventory.json 15accf2d07d4735aaf4b94fcae9e51066af09974c18020503b96707763c57299
+baseline-inventory.log	0	0.035	/workspace/work/AI-SKILL-SUITE-PRO	python3 /workspace/work/baseline_inventory.py
+baseline-manifest.log	0	0.052	/workspace/work/AI-SKILL-SUITE-PRO	python3 /workspace/work/check_manifest.py
+baseline-node-subset.log	0	1.1	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-route-plan.mjs tests/test-quality-gate.mjs tests/test-context-pack.mjs
+baseline-node.log	0	6.772	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-collect-upstream-evidence.mjs tests/test-context-pack.mjs tests/test-continuous-learning.mjs tests/test-execution-ledger.mjs tests/test-p02-grade.mjs tests/test-p02-pipeline.mjs tests/test-p03-grade.mjs tests/test-p03-pipeline.mjs tests/test-prepare-upstream-runs.mjs tests/test-probe-hosts.mjs tests/test-project-memory.mjs tests/test-quality-gate.mjs tests/test-review-exchange.mjs tests/test-route-plan.mjs tests/test-session-guard.mjs tests/test-stage-pilot.mjs tests/test-usage-plan.mjs
+baseline-phase05-evidence.log	0	0.075	/workspace/work/AI-SKILL-SUITE-PRO	node tests/phase05-evidence.mjs
+baseline-pilot-plan.log	1	0.195	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs plan . ../suite-pilot-baseline architecture/PILOT_INVENTORY_V1.json f358d409336f5dcfb62816da6ee2f3479891a8626807e66de51d1e34c7ff8979
+baseline-python.log	0	34.406	/workspace/work/AI-SKILL-SUITE-PRO	/workspace/work/venv/bin/python -m unittest discover -s tests -p 'test*.py' -v
+baseline-staged-prepare.log	0	0.031	/workspace/work/AI-SKILL-SUITE-PRO	node ../suite-pilot-baseline/.agents/skills/ai-orchestration-pro/scripts/review-exchange.mjs prepare ../suite-pilot-baseline/.agents/skills/ai-orchestration-pro/assets/review.synthetic.json
+baseline-suite.log	0	0.405	/workspace/work/AI-SKILL-SUITE-PRO	/workspace/work/venv/bin/python scripts/validate-suite.py .
+baseline-upstream-summary.log	0	0.097	/workspace/work/AI-SKILL-SUITE-PRO	node tests/upstream-summary.mjs
+baseline-validator-pilot.log	0	0.098	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-pilot.mjs .
+baseline-validator-wave2.log	0	0.21	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave2.mjs .
+baseline-validator-wave3.log	0	0.107	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave3.mjs .
+baseline-validator-wave4.log	0	0.141	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave4.mjs .
+baseline-wave5-helpers.log	0	0.087	/workspace/work/AI-SKILL-SUITE-PRO	node tests/wave5-helpers.mjs
+h-applied-integrity.log	0	0.077	/workspace/work/AI-SKILL-SUITE-PRO	python3 ../verify_zip.py --applied
+h-apply-check.log	0	0.003	/workspace/work/AI-SKILL-SUITE-PRO	git apply --check --index ../Phase05G_candidate.patch
+h-apply-stat.log	0	0.005	/workspace/work/AI-SKILL-SUITE-PRO	git apply --stat ../Phase05G_candidate.patch
+h-apply.log	0	0.007	/workspace/work/AI-SKILL-SUITE-PRO	git apply --index ../Phase05G_candidate.patch
+h-bundle-create.log	0	0.019	/workspace/work/AI-SKILL-SUITE-PRO	git bundle create ../phase05h-delivery/Phase05H.bundle phase05h-integration '^f795638cd90d2f2f52a191ed22c9189d32fd5f9e'
+h-bundle-verify.log	0	0.006	/workspace/work/AI-SKILL-SUITE-PRO	git bundle verify ../phase05h-delivery/Phase05H.bundle
+h-candidate-119.log	0	1.739	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-route-plan.mjs tests/test-quality-gate.mjs tests/test-context-pack.mjs tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs
+h-candidate-25.log	0	1.108	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs
+h-candidate-commit.log	0	0.01	/workspace/work/AI-SKILL-SUITE-PRO	git -c user.name=Codex -c user.email=codex@localhost commit -m 'Apply verified Phase 05G candidate to the pinned baseline'
+h-candidate-node.log	1	6.417	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-collect-upstream-evidence.mjs tests/test-context-pack.mjs tests/test-continuous-learning.mjs tests/test-execution-ledger.mjs tests/test-p02-grade.mjs tests/test-p02-pipeline.mjs tests/test-p03-grade.mjs tests/test-p03-pipeline.mjs tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs tests/test-prepare-upstream-runs.mjs tests/test-probe-hosts.mjs tests/test-project-memory.mjs tests/test-quality-gate.mjs tests/test-review-exchange.mjs tests/test-route-plan.mjs tests/test-session-guard.mjs tests/test-stage-pilot.mjs tests/test-usage-plan.mjs
+h-check-pilot.log	0	0.066	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-pilot.mjs .
+h-check-suite.log	0	0.156	/workspace/work/AI-SKILL-SUITE-PRO	python scripts/validate-suite.py .
+h-check-wave2.log	0	0.041	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave2.mjs .
+h-check-wave3.log	0	0.11	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave3.mjs .
+h-check-wave4.log	0	0.11	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave4.mjs .
+h-example-fingerprint.log	0	0.035	/workspace/work/AI-SKILL-SUITE-PRO	node skills/ai-orchestration-pro/scripts/review-exchange.mjs fingerprint skills/ai-orchestration-pro/assets/review.synthetic.json
+h-extra-green-final.log	0	0.313	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap '--test-name-pattern=missing the Context Pack|bound nonzero|ambiguous top-level|explicitly migrated journal' tests/test-stage-pilot.mjs tests/test-quality-gate.mjs tests/test-continuous-learning.mjs
+h-extra-green.log	1	0.223	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap '--test-name-pattern=missing the Context Pack|bound nonzero|ambiguous top-level|explicitly migrated journal' tests/test-stage-pilot.mjs tests/test-quality-gate.mjs tests/test-continuous-learning.mjs
+h-extra-red.log	1	0.25	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap '--test-name-pattern=missing the Context Pack|bound nonzero|ambiguous top-level|explicitly migrated journal' tests/test-stage-pilot.mjs tests/test-quality-gate.mjs tests/test-continuous-learning.mjs
+h-final-candidate25.log	0	1.059	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs
+h-final-changes.log	0	0.002	/workspace/work/AI-SKILL-SUITE-PRO	git diff --name-status f795638cd90d2f2f52a191ed22c9189d32fd5f9e HEAD
+h-final-consistency.log	0	0.118	/workspace/work/AI-SKILL-SUITE-PRO	python ../verify_final.py
+h-final-cross-skill.log	0	0.463	/workspace/work/AI-SKILL-SUITE-PRO	python ../pilot_smoke.py ../suite-pilot-05h ../phase05h-smoke
+h-final-diff.log	0	0.029	/workspace/work/AI-SKILL-SUITE-PRO	git diff --check f795638cd90d2f2f52a191ed22c9189d32fd5f9e HEAD
+h-final-head.log	0	0.002	/workspace/work/AI-SKILL-SUITE-PRO	git rev-parse HEAD
+h-final-node.log	0	8.735	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-collect-upstream-evidence.mjs tests/test-context-pack.mjs tests/test-continuous-learning.mjs tests/test-execution-ledger.mjs tests/test-p02-grade.mjs tests/test-p02-pipeline.mjs tests/test-p03-grade.mjs tests/test-p03-pipeline.mjs tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs tests/test-prepare-upstream-runs.mjs tests/test-probe-hosts.mjs tests/test-project-memory.mjs tests/test-quality-gate.mjs tests/test-review-exchange.mjs tests/test-route-plan.mjs tests/test-session-guard.mjs tests/test-stage-pilot.mjs tests/test-usage-plan.mjs
+h-final-patch-check.log	0	0.005	/workspace/work/AI-SKILL-SUITE-PRO	git -C ../phase05h-patch-check apply --check --index ../phase05h-delivery/Phase05H.patch
+h-final-patch-reapply.log	0	0.01	/workspace/work/AI-SKILL-SUITE-PRO	git -C ../phase05h-patch-check apply --index ../phase05h-delivery/Phase05H.patch
+h-final-patch-tree.log	0	0.003	/workspace/work/AI-SKILL-SUITE-PRO	git -C ../phase05h-patch-check diff --cached --exit-code phase05h-integration --
+h-final-phase05-evidence.log	0	0.172	/workspace/work/AI-SKILL-SUITE-PRO	node tests/phase05-evidence.mjs
+h-final-plan.log	0	0.042	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs plan . ../suite-pilot-05h architecture/PILOT_INVENTORY_05H.json 1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca
+h-final-python.log	0	33.95	/workspace/work/AI-SKILL-SUITE-PRO	python -m unittest discover -s tests -p 'test*.py' -v
+h-final-selected.log	0	1.914	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-route-plan.mjs tests/test-quality-gate.mjs tests/test-context-pack.mjs tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs
+h-final-stage.log	0	0.056	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs stage . ../suite-pilot-05h architecture/PILOT_INVENTORY_05H.json 1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca --apply-synthetic
+h-final-staged-review.log	0	0.036	/workspace/work/AI-SKILL-SUITE-PRO	node ../suite-pilot-05h/.agents/skills/ai-orchestration-pro/scripts/review-exchange.mjs prepare ../suite-pilot-05h/.agents/skills/ai-orchestration-pro/assets/review.synthetic.json
+h-final-status.log	0	0.003	/workspace/work/AI-SKILL-SUITE-PRO	git status --short --branch
+h-final-suite.log	0	0.806	/workspace/work/AI-SKILL-SUITE-PRO	python scripts/validate-suite.py .
+h-final-test-session-guard.log	0	0.134	/workspace/work/AI-SKILL-SUITE-PRO	node tests/test-session-guard.mjs
+h-final-upstream-summary.log	0	0.324	/workspace/work/AI-SKILL-SUITE-PRO	node tests/upstream-summary.mjs
+h-final-validator-pilot.log	0	0.248	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-pilot.mjs .
+h-final-validator-wave2.log	0	0.3	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave2.mjs .
+h-final-validator-wave3.log	0	0.409	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave3.mjs .
+h-final-validator-wave4.log	0	0.193	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/validate-wave4.mjs .
+h-final-verify.log	0	0.038	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs verify ../suite-pilot-05h architecture/PILOT_INVENTORY_05H.json 1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca
+h-final-wave5-helpers.log	0	0.319	/workspace/work/AI-SKILL-SUITE-PRO	node tests/wave5-helpers.mjs
+h-initial-status.log	0	0.004	/workspace/work/AI-SKILL-SUITE-PRO	git status --short --branch
+h-integration-source.log	0	0.012	/workspace/work/AI-SKILL-SUITE-PRO	git -c user.name=Codex -c user.email=codex@localhost commit -m 'Migrate scoped checkpoint consumers and validate bound quality evidence'
+h-inventory.log	0	0.033	/workspace/work/AI-SKILL-SUITE-PRO	python3 ../pin_inventory.py HEAD
+h-local-branch.log	0	0.004	/workspace/work/AI-SKILL-SUITE-PRO	git switch -c phase05h-integration
+h-original-example.log	1	0.149	/workspace/work/AI-SKILL-SUITE-PRO	node skills/ai-orchestration-pro/scripts/review-exchange.mjs prepare skills/ai-orchestration-pro/assets/review.synthetic.json
+h-original-integrity.log	0	0.072	/workspace/work/AI-SKILL-SUITE-PRO	python3 ../verify_zip.py
+h-pin-commit.log	0	0.01	/workspace/work/AI-SKILL-SUITE-PRO	git -c user.name=Codex -c user.email=codex@localhost commit -m 'Pin the integrated five-skill pilot and verify its installed files'
+h-repaired-node.log	0	5.696	/workspace/work/AI-SKILL-SUITE-PRO	node --test --test-reporter=tap tests/test-collect-upstream-evidence.mjs tests/test-context-pack.mjs tests/test-continuous-learning.mjs tests/test-execution-ledger.mjs tests/test-p02-grade.mjs tests/test-p02-pipeline.mjs tests/test-p03-grade.mjs tests/test-p03-pipeline.mjs tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs tests/test-prepare-upstream-runs.mjs tests/test-probe-hosts.mjs tests/test-project-memory.mjs tests/test-quality-gate.mjs tests/test-review-exchange.mjs tests/test-route-plan.mjs tests/test-session-guard.mjs tests/test-stage-pilot.mjs tests/test-usage-plan.mjs
+h-verify-worktree.log	0	0.024	/workspace/work/AI-SKILL-SUITE-PRO	git worktree add --detach ../phase05h-patch-check f795638cd90d2f2f52a191ed22c9189d32fd5f9e
+node22.log	0	4.15	/workspace/work/AI-SKILL-SUITE-PRO	npm install --prefix /workspace/work/node22 --cache /workspace/work/npm-cache --no-audit --no-fund node@22.16.0
+pilot-pinned-checkout.log	0	0.025	/workspace/work/AI-SKILL-SUITE-PRO	git worktree add --detach ../pilot-source-02fe251 02fe251c166ead8c8690195857b6048f0c5044a4
+pilot-pinned-plan.log	0	0.032	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs plan ../pilot-source-02fe251 ../suite-pilot-original architecture/PILOT_INVENTORY_V1.json f358d409336f5dcfb62816da6ee2f3479891a8626807e66de51d1e34c7ff8979
+pilot-pinned-stage.log	0	0.04	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs stage ../pilot-source-02fe251 ../suite-pilot-original architecture/PILOT_INVENTORY_V1.json f358d409336f5dcfb62816da6ee2f3479891a8626807e66de51d1e34c7ff8979 --apply-synthetic
+pilot-pinned-verify.log	0	0.031	/workspace/work/AI-SKILL-SUITE-PRO	node scripts/stage-pilot.mjs verify ../suite-pilot-original architecture/PILOT_INVENTORY_V1.json f358d409336f5dcfb62816da6ee2f3479891a8626807e66de51d1e34c7ff8979
+python-deps.log	0	1.477	/workspace/work/AI-SKILL-SUITE-PRO	/workspace/work/venv/bin/python -m pip install --no-cache-dir -r requirements-validation.txt -r requirements-file-tools-test.txt -r requirements-scratch-calc.txt

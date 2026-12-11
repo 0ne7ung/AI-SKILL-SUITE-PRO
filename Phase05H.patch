@@ -1,0 +1,1168 @@
+diff --git a/architecture/INSTALLATION_AND_RELEASE.md b/architecture/INSTALLATION_AND_RELEASE.md
+index 3847b05484c1e3ec0a44fba809b427e5a0ce6b09..3dac2f9387bf4380a7c39a8e6a3128e4266115de 100644
+--- a/architecture/INSTALLATION_AND_RELEASE.md
++++ b/architecture/INSTALLATION_AND_RELEASE.md
+@@ -2,6 +2,23 @@
+ 
+ 정식 설치·업데이트·제거는 설계 전용이며 해당 스크립트는 미제작. Phase 05G-2b에서 신규 가상 프로젝트 전용 Node.js 배치 파일럿을 구현했다([개발·시험 범위](../docs/PHASE05G2B_INSTALLATION_PILOT.md)). 기존 프로젝트 적용, 업데이트/제거, Windows 실기 및 릴리스는 미완료. Phase 02 F20 및 R09-F05/R10-F01/R11-F01/R11-F02 기반. 프로젝트 범위 설치, 명시 승인, 가역성, 재현 가능한 배포를 목표로 한다.
+ 
++## Phase 05H 로컬 설치 파일럿
++
++가상 프로젝트에서 현재 다섯 pilot 스킬을 함께 배치할 때는 `architecture/PILOT_INVENTORY_05H.json`을 사용한다. 소스 커밋은 `666b6cb0e6543f9405a7ecbb308a181b2b3ec093`이며, 고정된 파일은 27개다. 기록된 SHA-256을 검토한 뒤 저장소 루트에서 아래 명령을 실행한다. 대상의 상위 디렉터리는 이미 존재해야 하고 대상 디렉터리는 새 경로여야 한다.
++
++```sh
++inventory=architecture/PILOT_INVENTORY_05H.json
++pin=1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca
++target=../suite-pilot-05h
++node scripts/stage-pilot.mjs plan . "$target" "$inventory" "$pin"
++node scripts/stage-pilot.mjs stage . "$target" "$inventory" "$pin" --apply-synthetic
++node scripts/stage-pilot.mjs verify "$target" "$inventory" "$pin"
++review="$target/.agents/skills/ai-orchestration-pro"
++node "$review/scripts/review-exchange.mjs" prepare "$review/assets/review.synthetic.json"
++```
++
++Review Exchange는 AI Efficiency의 Context Pack과 Usage Plan을 호출하고, Context Pack은 같은 디렉터리의 Session Guard로 범위를 확인한다. 이 인벤토리에는 Quality Gate v2와 위 의존성이 포함된다. Documentation은 별도 스킬이며, 독립 저널의 승인된 v2 체크포인트를 명시적으로 전달할 수 있다. 이전 `PILOT_INVENTORY_V1.json`은 기존 커밋 `02fe251`의 재현용이다. 배치 영수증의 `VERIFIED_DRAFT_ONLY`는 로컬 파일 설치와 해시 확인을 나타낸다. 호스트의 자동 인식·활성화는 별도 시험이다.
++
+ ## 1. 인터페이스 (예정)
+ install.ps1 -ProjectRoot <path> -Pack pilot|full [-WhatIf]
+ update.ps1 -ProjectRoot <path> -PackageRoot <path> [-WhatIf]
+diff --git a/architecture/PILOT_INVENTORY_05H.json b/architecture/PILOT_INVENTORY_05H.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..cfa2bc0c3d34739a5fa0663f20b93ff30d780d33
+--- /dev/null
++++ b/architecture/PILOT_INVENTORY_05H.json
+@@ -0,0 +1,149 @@
++{
++  "schema_version": "1.0.0",
++  "mode": "DRAFT_PILOT_ONLY",
++  "source_commit": "666b6cb0e6543f9405a7ecbb308a181b2b3ec093",
++  "skills": [
++    "ai-efficiency-pro",
++    "ai-orchestration-pro",
++    "planning-pro",
++    "debugging-pro",
++    "quality-testing-pro"
++  ],
++  "files": [
++    {
++      "path": "ai-efficiency-pro/SKILL.md",
++      "git_blob": "68676700b82e3c84715c9aa258220798174472cf",
++      "size": 8228
++    },
++    {
++      "path": "ai-efficiency-pro/references/context-and-metrics.md",
++      "git_blob": "31c3ea7ab43a9d0b024107b31c0fd56a878713b2",
++      "size": 1970
++    },
++    {
++      "path": "ai-efficiency-pro/references/context-pack.md",
++      "git_blob": "30b91c0a2bf6127ed17438b4116a1948941b7170",
++      "size": 5618
++    },
++    {
++      "path": "ai-efficiency-pro/references/session-guard-workflow.md",
++      "git_blob": "361e342c541599440f3d8829a1b9f62d1c716d1a",
++      "size": 5817
++    },
++    {
++      "path": "ai-efficiency-pro/references/structured-routing.md",
++      "git_blob": "da28712195cb40a40c85fbcb7b2d069e184aaf73",
++      "size": 3159
++    },
++    {
++      "path": "ai-efficiency-pro/references/usage-plan.md",
++      "git_blob": "05f1009c8adf1564d6d659eafb29b31530bb59af",
++      "size": 8535
++    },
++    {
++      "path": "ai-efficiency-pro/scripts/context-pack.mjs",
++      "git_blob": "70d846fd3404d923f54c72da3bfc28eeebd45a72",
++      "size": 5480
++    },
++    {
++      "path": "ai-efficiency-pro/scripts/route-plan.mjs",
++      "git_blob": "59b28fa8f60409ef62b2c831605a9efc622f2459",
++      "size": 4300
++    },
++    {
++      "path": "ai-efficiency-pro/scripts/session-guard.mjs",
++      "git_blob": "3664847bd028152e4d24f19783deead53a2452b5",
++      "size": 8063
++    },
++    {
++      "path": "ai-efficiency-pro/scripts/usage-plan.mjs",
++      "git_blob": "ab29ba3a30813797ba1f9737ad47a6da2dbef20b",
++      "size": 7679
++    },
++    {
++      "path": "ai-orchestration-pro/SKILL.md",
++      "git_blob": "bcd00a93809bfa6bd7a116f41e0551b5290f0086",
++      "size": 7557
++    },
++    {
++      "path": "ai-orchestration-pro/assets/review.synthetic.json",
++      "git_blob": "eec26808c0afa26bf73a9b9f9468b4922ca3dd46",
++      "size": 1827
++    },
++    {
++      "path": "ai-orchestration-pro/references/handoff-and-review.md",
++      "git_blob": "e2cd08662763e0f850b826f2c34a6bd6b12d298a",
++      "size": 1710
++    },
++    {
++      "path": "ai-orchestration-pro/references/host-integration.md",
++      "git_blob": "d855b713ccb490c4642aaeaa44eed6da46a38ffc",
++      "size": 2530
++    },
++    {
++      "path": "ai-orchestration-pro/references/review-exchange.md",
++      "git_blob": "2a04e155176802a0ab331b471244606d5d8e5ff7",
++      "size": 7354
++    },
++    {
++      "path": "ai-orchestration-pro/scripts/review-exchange.mjs",
++      "git_blob": "8f9c96d752e5c9e3eada3b03be4dd8cbac41cb91",
++      "size": 7129
++    },
++    {
++      "path": "debugging-pro/SKILL.md",
++      "git_blob": "00f1b3cb1621089558776f52cc0f9d8b43bf0719",
++      "size": 5662
++    },
++    {
++      "path": "debugging-pro/references/failure-ledger.md",
++      "git_blob": "e42d5c07fce969758f3dd60e8762a4daf48da01f",
++      "size": 1445
++    },
++    {
++      "path": "debugging-pro/references/reproduction-and-regression.md",
++      "git_blob": "268d75720695601f7a1bb2a6434640ffa94bdefc",
++      "size": 1529
++    },
++    {
++      "path": "planning-pro/SKILL.md",
++      "git_blob": "1ecd74b1f0f277b35f8449dec6ccacccefb7eb73",
++      "size": 6166
++    },
++    {
++      "path": "planning-pro/references/execution-ledger.md",
++      "git_blob": "97473d4730e51bd118d2bad018ebcaa669be19d1",
++      "size": 8153
++    },
++    {
++      "path": "planning-pro/references/plan-template.md",
++      "git_blob": "08fffc2dbd306042193ac0116fa526bcb66500b3",
++      "size": 1310
++    },
++    {
++      "path": "planning-pro/scripts/execution-ledger.mjs",
++      "git_blob": "7aeeb0978b810963c0dd78b5269578614afd5c56",
++      "size": 8003
++    },
++    {
++      "path": "quality-testing-pro/SKILL.md",
++      "git_blob": "389a6f9f43589304a184c54e9a94c6909e2988a1",
++      "size": 6773
++    },
++    {
++      "path": "quality-testing-pro/references/quality-gate.md",
++      "git_blob": "16321fcfc8c58b35f436a3b14068a1f1812c4acd",
++      "size": 8583
++    },
++    {
++      "path": "quality-testing-pro/references/verification-evidence.md",
++      "git_blob": "bf7293ac8cefe131ef8e078f55af490e93505aa8",
++      "size": 1361
++    },
++    {
++      "path": "quality-testing-pro/scripts/quality-gate.mjs",
++      "git_blob": "3406380345e2f53272ad393fdd86d366d7403991",
++      "size": 13608
++    }
++  ]
++}
+diff --git a/architecture/SKILL_MANIFEST_V2.json b/architecture/SKILL_MANIFEST_V2.json
+index c1b4c03e304a9d79b78362965f2971c2acaece9a..f4ef590c7cad9def45a35bbe44db606e7f14827b 100644
+--- a/architecture/SKILL_MANIFEST_V2.json
++++ b/architecture/SKILL_MANIFEST_V2.json
+@@ -1,9 +1,13 @@
+ {
+   "schema_version": "1.0.0",
+   "design_version": "0.3.1-universal",
+-  "status": "SESSION_GUARD_PARTIAL_NOT_RELEASED",
++  "status": "PHASE05H_LOCAL_INTEGRATION_NOT_RELEASED",
+   "baseline_commit": "fe85c5fc120341cc47500b198a2e4e552a5a4e9f",
+   "canonical_root": "skills",
++  "pilot_inventory": {
++    "path": "architecture/PILOT_INVENTORY_05H.json",
++    "sha256": "1089189279014433ede07d9ccc420b6a7d535cfcf9744ab0db91246481fc46ca"
++  },
+   "project_install_root": ".agents/skills",
+   "optional_policy": "templates/AGENTS.suite.md",
+   "host_ids": [
+@@ -139,7 +143,7 @@
+       "additional_sources_required": false,
+       "draft_status": "DRAFT_WRITTEN",
+       "layer": "core",
+-      "draft_version": "0.5.0-usage.1",
++      "draft_version": "0.5.0-usage.2",
+       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
+       "additional_helpers": [
+         "session-guard.mjs",
+@@ -173,7 +177,7 @@
+       "additional_sources_required": false,
+       "draft_status": "DRAFT_WRITTEN",
+       "layer": "core",
+-      "draft_version": "0.5.0-collab.1",
++      "draft_version": "0.5.0-collab.2",
+       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
+       "additional_helpers": [
+         "review-exchange.mjs"
+@@ -337,7 +341,7 @@
+       "additional_sources_required": false,
+       "draft_status": "DRAFT_WRITTEN",
+       "layer": "specialist",
+-      "draft_version": "0.5.0-gate.1",
++      "draft_version": "0.5.0-gate.2",
+       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
+       "additional_helpers": [
+         "quality-gate.mjs"
+@@ -416,7 +420,7 @@
+       "additional_sources_required": false,
+       "draft_status": "DRAFT_WRITTEN",
+       "layer": "core",
+-      "draft_version": "0.5.0-learning.1",
++      "draft_version": "0.5.0-learning.2",
+       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
+       "additional_helpers": [
+         "project-memory.mjs",
+@@ -633,7 +637,8 @@
+     "Phase05D-1: 37 local Node tests passed for optional checkpoint, compaction/delegation advice, read reuse and usage normalization helpers; native host integration and usage savings NOT_RUN. No changes to installable flags.",
+     "Phase05G-3: optional reviewed synthetic lessons within Documentation PRO; reused unmodified project-memory persistence; native activation and actual learning effects NOT_RUN; all 16 installable flags remain false.",
+     "Phase05G-4: optional synthetic read-only execution ledger in Planning PRO, pinned plan/ledger/artifact checks and dependency/state tracking; not a runtime, storage engine or release certification. All 16 installable flags false; host activation NOT_RUN.",
+-    "Phase05G-5: optional synthetic read-only risk-aware quality gate in Quality Testing PRO; checks pinned policies/evidence, current file hashes, freshness, declared results and findings; no runtime authentication or release certification. All 16 installable flags false; host activation NOT_RUN."
++    "Phase05G-5: optional synthetic read-only risk-aware quality gate in Quality Testing PRO; checks pinned policies/evidence, current file hashes, freshness, declared results and findings; no runtime authentication or release certification. All 16 installable flags false; host activation NOT_RUN.",
++    "Phase05H: Quality Gate policy/evidence v2, scoped Context Pack and Project Memory v1/v2. The five-skill pilot inventory is documented in architecture/INSTALLATION_AND_RELEASE.md."
+   ],
+   "project_profile_template": "templates/PROJECT_PROFILE.md",
+   "profile_loading": "explicit-local-context-only",
+diff --git a/docs/PHASE05G_GPT_LOCAL_CANDIDATE.md b/docs/PHASE05G_GPT_LOCAL_CANDIDATE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..79bd4a541a7c7f17cd1b9ac97de217eab884a5a4
+--- /dev/null
++++ b/docs/PHASE05G_GPT_LOCAL_CANDIDATE.md
+@@ -0,0 +1,24 @@
++# Phase 05G — 독립 감사 개선 후보 (GPT, 2026-12-11)
++
++기준: `0ne7ung/ai-skill-suite-pro` / `f795638cd90d2f2f52a191ed22c9189d32fd5f9e`. 로컬 후보이며 정식 출시·운영 승인·원격 커밋이 아니다. 이전 감사에서 발견한 P1/P2 문제를 가상 데이터와 제한된 코드 범위에서 수정했다.
++
++## 구현과 계약 변경
++
++- Quality Gate 정책 및 증거 인덱스는 `schema_version: "2.0.0"`만 허용한다. 기존 v1 증거는 자동 승격하지 않는다. 정책은 기존 필드 외에 `author`(검토 대상 작성자 라벨), `target_environments`(승인된 목표 환경 자원 ID의 고유 배열, 목표 검사 없으면 빈 배열 가능)를 요구한다. 각 검사에는 `finding_ids`(해결을 시험할 결함 ID 고유 배열, 없으면 `[]`)가 추가된다.
++- 아티팩트는 기존 `OUTPUT_SHA.bin` 이름 및 독립 SHA-256 핀을 유지하되 UTF-8 JSON을 사용한다. 공통 필드: `format`, `policy_sha256`, `check_id`, `observed_at`, `subjects`. 시험이면 `format: "node-tap-v1"`, `exit_code`(실제 실행 종료코드), `stdout`(Node 22 flat TAP 원문). 리뷰이면 `format: "review-record-v1"`, `verdict`, `reviewer`. 정확한 필드만 허용하며 원문 로그의 시험 결과·개별 결과 줄·계획·요약을 수신 선언값과 대조한다. 검토 기록은 구조적 진술일 뿐 리뷰 자체의 증명은 아니다. 기존 receipt의 필드는 유지한다. 동일 원문 시험 로그는 중복 합격에 사용하지 않는다(줄바꿈 정규화). 바인딩 오류, 지원하지 않는 로그, 중복 시험, 자기 검토 등은 `INSUFFICIENT`로 차단하고 알려진 실패는 `FAIL`로 보존한다. 취소·todo·중첩 suite·pytest 등 미지원 형식은 합격시키지 않는다.
++- 목표 환경 ID는 승인 목록에 있어야 하고 비목표 환경이 적어도 하나 존재해야 하며 비목표 환경 설명 파일과 해시가 달라야 한다. 완료 검토자와 릴리스 검토자 라벨은 달라야 하고 작성자와 같은 라벨은 불충분하다. 실제 신원·환경의 진위·검토 독립성은 외부 증거와 사람이 확인해야 한다.
++- 발견 사항의 `resolution_checks`는 현재 PASS이면서 핀 고정 정책의 `finding_ids`에 해당 ID가 연결된 검사여야 한다. HIGH/CRITICAL은 적어도 한 개의 시험 범주가 필수다. 연결된 검사의 실제 적절성, 누락된 발견 사항 및 데이터의 진위는 독립 검토 대상이다. `actual_completion=NOT_CERTIFIED`, `release_ready=false` 유지.
++- Session Guard와 Context Pack은 Session Guard의 공통 체크포인트 검증을 사용한다. entry ID는 256자 이하, 정확한 필드와 조밀한 배열을 요구한다. Session Guard의 기존 unbound 체크포인트는 검증/비교용으로 유지하되 Context Pack은 `project_id`와 `access_boundary`가 모두 포함되고 외부 요청 값과 일치할 때만 선택한다. 비교는 범위 변경을 정보 보존 성공으로 판단하지 않는다. 수동 협업 추천도 요청된 추가 에이전트 예산을 먼저 확인하며 실제 전달은 하지 않는다.
++- Project Memory는 과거 unbound v1 저널을 읽을 수 있다. scoped 체크포인트를 저장하면 새 snapshot은 v2로 기록하고 저널 프로젝트와 체크포인트 프로젝트가 다르면 거부한다. v1 -> v2 전환은 현재 프로젝트, 독립 보관 head, revision, 접근 경계를 사람이 확인하고 승인한 다음 새 snapshot을 append하는 방식이다. 기존 원본을 덮어쓰지 않는다. v2 이후 unbound v1로의 다운그레이드는 금지한다. 독립적으로 설치될 수 있는 Documentation PRO는 타 스킬 import 대신 동일한 검증 계약을 유지하며 통합 시험으로 확인했다.
++
++## 마이그레이션 예시 (가상 자료만)
++
++1. 기존 Quality Gate 정책·증거·원문 로그를 별도로 보존한다. v2 정책에 위 필드를 명시하고 독립 승인자에게 새 정책 핀을 받는다. 실제 시험을 실행해 종료코드와 stdout을 수집한다. 각 검사별 아티팩트를 해당 정책, 검사, 관찰 시각, 대상 해시와 연결한 뒤 증거 핀을 승인받는다. 단순히 구버전 선언값으로 가짜 TAP를 생성하지 않는다.
++2. 기존 Project Memory를 독립 head pin으로 읽어 프로젝트와 현재 revision 및 권한을 검토한다. 확인된 checkpoint에 `project_id`와 `access_boundary`를 명시한다. `checkpoint()` 검증 후 같은 저널의 새 snapshot으로 저장한다. 과거 원본이나 핀은 변경하지 않는다. 현재 head가 달라졌으면 다시 대조한다.
++3. 기존 references/quality-gate.md, context-pack.md, session-guard-workflow.md, Project Memory 설명, SKILL.md, 예제 입력, 매니페스트·배포 파일럿 및 소비자를 v2 계약과 일치시킨다. 이 후보에서는 해당 전체 저장소 문서·설치 파일을 변경하지 않았다. 독립 파일럿에서 Session Guard와 Context Pack의 동시 포함도 확인한다.
++
++## 실행 결과와 제한
++
++Linux / Node v22.16.0. `node --test tests/test-route-plan.mjs tests/test-quality-gate.mjs tests/test-context-pack.mjs tests/test-phase05g-hardening.mjs tests/test-phase05g-memory.mjs`: 119 tests, pass 119, fail 0, skipped 0, cancelled 0. 기존 테스트 94개(라우팅+품질 68, Context Pack 26) 및 신규 25개(품질/세션/컨텍스트 20, 저널 5). 기존 품질 및 컨텍스트 fixture는 새 입력 계약에 맞춰 수정했으며 검사 목적은 유지했다. 신규 시험은 실제 Node subprocess의 성공/실패 원문도 검증한다. 이전 감사 probe는 수정 전 증거로 보존하고 신규 수용 시험으로 대체한다. 최초 16개 신규 시험의 red/green 로그는 중간 작업 증거이며 v2 계약 미구현으로 인한 실패도 포함하므로 모든 실패가 기존 결함을 직접 재현한 것으로 해석하지 않는다.
++
++전체 저장소 checkout, 전체 Node/Python 회귀, 설치·호스트 활성화, Windows/macOS, 실제 효율 측정, 실제 GMP 적용, 독립 재감사는 NOT_RUN. Node TAP 외의 시험 포맷 및 실제 신원/권한 자동 확인은 UNSUPPORTED. 로그/검토 기록의 위조 방지, 독립 핀 승인, 환경 진실성, 정책 범위의 적절성은 외부 검토가 필요하다. 사내 자료 사용 금지. 본 후보를 자동 출시 승인에 이용하지 않는다.
+diff --git a/scripts/stage-pilot.mjs b/scripts/stage-pilot.mjs
+index b07566dd7a36d7344b8dbb72b2be67cbdbfd8318..219cbcfdd22487e90423764087791bf64342a669 100644
+--- a/scripts/stage-pilot.mjs
++++ b/scripts/stage-pilot.mjs
+@@ -23,7 +23,7 @@ export function readInventory(file,pin){
+  const seen=new Set();let total=0;
+  for(const f of m.files){need(exact(f,['path','git_blob','size'])&&validPath(f.path)&&!seen.has(f.path.toLowerCase())&&hex(f.git_blob,40)&&Number.isSafeInteger(f.size)&&f.size>=0&&f.size<=LIMIT,'invalid or duplicate inventory file');seen.add(f.path.toLowerCase());total+=f.size;}
+  need(total<=TOTAL&&PILOT.every(s=>seen.has(s+'/skill.md')),'incomplete or oversized inventory');
+- for(const p of ['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs'])need(seen.has(p),'missing collaboration dependency');
++ for(const p of ['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/session-guard.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs'])need(seen.has(p),'missing collaboration dependency');
+  return {...m,files:m.files.map(f=>({path:f.path,git_blob:f.git_blob,size:f.size}))};
+ }
+ function safeRead(root,rel){const a=rel.split('/');let p=root;for(const part of a.slice(0,-1))p=realDir(path.join(p,part));return bytes(path.join(p,a.at(-1)));}
+diff --git a/skills/ai-efficiency-pro/SKILL.md b/skills/ai-efficiency-pro/SKILL.md
+index 41477d6302d09b544db418a2a90740e3f813c21a..68676700b82e3c84715c9aa258220798174472cf 100644
+--- a/skills/ai-efficiency-pro/SKILL.md
++++ b/skills/ai-efficiency-pro/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ai-efficiency-pro
+ description: "업무·학습·조사·개발의 긴 AI 세션에서 컨텍스트 관리, 즉시 인계 요약, 반복 탐색 감소, 실제 사용량 비교를 지원한다. Use for long tasks, compaction, handoff summaries and token efficiency. 간단한 작업에는 요약·압축을 강제하지 않는다."
+ metadata:
+-  version: "0.5.0-usage.1"
++  version: "0.5.0-usage.2"
+ ---
+ 
+ # AI Efficiency PRO
+@@ -42,7 +42,7 @@ metadata:
+ - 읽기 범위를 줄이는 것과 실제 컨텍스트를 압축하는 것을 구분한다.
+ 
+ ### 3. 손실 방지 체크
+-- 긴 작업에서 승인된 현재 체크포인트와 출처별 발췌가 준비되어 있고 선택의 실익이 있을 때만 [context-pack.mjs](scripts/context-pack.mjs)를 사용한다. [컨텍스트 선택 계약](references/context-pack.md)에 따라 필수 상태 전체를 보존하고, 동일 출처·버전·범위·접근 경계·해시·발췌만 중복 제거한다. 변경/미확인/미승인 자료는 재사용하지 않는다. 필수 항목의 충돌·예산 부족은 중단하고 보조 항목의 제외 이유는 검토한다. 바이트 예산은 실제 토큰이 아니며, 전체 출력이 아닌 packet의 압축 없는 JSON 직렬화 크기만 제한한다. 원문 최신성·권한·프로젝트 연결은 호출자가 확인하며 자동 압축이나 전송을 하지 않는다.
++- 긴 작업에서 승인된 현재 체크포인트와 출처별 발췌가 준비되어 있고 선택의 실익이 있을 때만 [context-pack.mjs](scripts/context-pack.mjs)를 사용한다. [컨텍스트 선택 계약](references/context-pack.md)에 따라 Session Guard로 체크포인트 내부의 project_id, access_boundary와 요청의 범위 및 revision을 확인한다. 필수 상태 전체를 보존하고, 동일 출처·버전·범위·접근 경계·해시·발췌만 중복 제거한다. 변경/미확인/미승인 자료는 재사용하지 않는다. 필수 항목의 충돌·예산 부족은 중단하고 보조 항목의 제외 이유는 검토한다. 바이트 예산은 실제 토큰이 아니며, 전체 출력이 아닌 packet의 압축 없는 JSON 직렬화 크기만 제한한다. 원문 최신성·권한·프로젝트 연결은 호출자가 확인하며 자동 압축이나 전송을 하지 않는다.
+ 보존 대상:
+ - 사용자의 정확한 목표·필수 제약·제외 범위
+ - 변경된 산출물·원문 버전·미완료 상태(개발 시 기준 커밋 포함)
+diff --git a/skills/ai-efficiency-pro/references/context-pack.md b/skills/ai-efficiency-pro/references/context-pack.md
+index fc6ad3afa7a58619e1059a9201f686404ae28f29..30b91c0a2bf6127ed17438b4116a1948941b7170 100644
+--- a/skills/ai-efficiency-pro/references/context-pack.md
++++ b/skills/ai-efficiency-pro/references/context-pack.md
+@@ -15,7 +15,9 @@ Node.js 22 기준, 기존 AI Efficiency PRO의 선택적 보조 도구. 새로
+ - checkpoint: 기존 Documentation PRO의 project-memory.mjs가 반환한 snapshot.checkpoint 또는 동일 계약의 승인된 현재 체크포인트. project ID와 head pin은 별도로 검증해야 한다.
+ - candidates: 최대 100개의 승인된 로컬 발췌 후보.
+ 
+-checkpoint는 task_id, goal, revision, data_class, next_action, constraints, decisions, failed_attempts, verification, pending, sources를 정확히 포함한다. 각 그룹 최대 100개, 항목 id 전역 고유, id 최대 256자, detail 최대 4000자. verification은 PASS/FAIL/NOT_RUN/BLOCKED 그대로 유지. 이 도구는 체크포인트 전체를 필수 정보로 취급하고 임의 축약/변경하지 않는다. data_class는 synthetic 또는 approved_local이다. 승인 라벨만으로 실제 승인이 입증되지 않는다.
++체크포인트는 같은 디렉터리의 session-guard.mjs로 검증한다. 내부 project_id 및 access_boundary는 요청의 두 값과 각각 일치해야 하며 revision은 expected_revision과 일치해야 한다. 결합 값이 없는 v1 스냅샷은 독립 보관한 head, 프로젝트, 접근 경계 및 현재 revision을 확인한 후 명시적으로 이관한다.
++
++checkpoint는 project_id, access_boundary, task_id, goal, revision, data_class, next_action, constraints, decisions, failed_attempts, verification, pending, sources를 정확히 포함한다. 각 그룹 최대 100개, 항목 id 전역 고유, id 최대 256자, detail 최대 4000자. verification은 PASS/FAIL/NOT_RUN/BLOCKED 그대로 유지. 이 도구는 체크포인트 전체를 필수 정보로 취급하고 임의 축약/변경하지 않는다. data_class는 synthetic 또는 approved_local이다. 승인 라벨만으로 실제 승인이 입증되지 않는다.
+ 
+ 후보는 정확히 다음 필드를 가진다(아래는 가상 예시; 원문 해시는 실사용 시 실제 관측값이어야 함).
+ 
+diff --git a/skills/ai-efficiency-pro/references/session-guard-workflow.md b/skills/ai-efficiency-pro/references/session-guard-workflow.md
+index bb5cbe5af9236417cb14d17df0c49cb52cc1bcf7..361e342c541599440f3d8829a1b9f62d1c716d1a 100644
+--- a/skills/ai-efficiency-pro/references/session-guard-workflow.md
++++ b/skills/ai-efficiency-pro/references/session-guard-workflow.md
+@@ -11,13 +11,13 @@ node scripts/session-guard.mjs usage input.json
+ node scripts/session-guard.mjs codex input.json
+ 
+ ### checkpoint / compare
+-checkpoint 필수 필드: task_id, goal, revision, data_class(synthetic 또는 approved_local), next_action. 배열 constraints, decisions, failed_attempts, verification, pending, sources는 빈 배열도 허용하며 각각 {id,detail} 형식. verification에는 status(PASS/FAIL/NOT_RUN/BLOCKED) 추가. 전 그룹에서 ID 고유. 입력 승인 라벨은 사실 여부를 인증하지 않으며 비밀 탐지기도 아니다. 추가 필드는 출력에서 제외된다. 필요한 의미가 배열에 이미 포함되는지 확인한다.
+-compare 입력: {before: checkpoint, after: checkpoint}. 동일 시점의 정보 보존 검사이며 ID 및 기록 문자열/상태 정확 일치를 검사한다. 바뀌거나 누락된 항목 및 추가 항목을 표시. 합법적인 진행 후 갱신과 구분한다. 동일해도 원문 진실성이나 요약 의미 보존 전체를 보장하지 않는다.
++checkpoint 필수 필드: task_id, goal, revision, data_class(synthetic 또는 approved_local), next_action. 배열 constraints, decisions, failed_attempts, verification, pending, sources는 빈 배열도 허용하며 각각 {id,detail} 형식. verification에는 status(PASS/FAIL/NOT_RUN/BLOCKED) 추가. 전 그룹에서 ID 고유. 입력 승인 라벨은 사실 여부를 인증하지 않으며 비밀 탐지기도 아니다. 그룹은 빈 슬롯 없이 최대 100개이며 항목 ID는 최대 256자다. 정의 밖의 필드는 오류다. project_id와 access_boundary는 둘 다 생략하거나 함께 지정한다. Context Pack에서 사용할 때는 두 필드가 모두 필요하다.
++compare 입력: {before: checkpoint, after: checkpoint}. 동일 시점의 정보 보존 검사이며 ID 및 기록 문자열/상태 정확 일치를 검사한다. 프로젝트 또는 접근 경계 변경은 retained=false로 기록한다. 바뀌거나 누락된 항목 및 추가 항목을 표시. 합법적인 진행 후 갱신과 구분한다. 동일해도 원문 진실성이나 요약 의미 보존 전체를 보장하지 않는다.
+ 
+ ### advise
+ 입력: complexity(small/normal/complex), request(none/review/committee/handoff), approved, host_available, data_approved, read_only_enforced, pending_write, phase_boundary, native_compaction, already_compacted, checkpoint_ready(각 boolean), max_agents, agents_used(사용자가 정한 추가 에이전트 수 상한 및 이미 사용한 수). context는 null 또는 {used,window,threshold}로 실제 관측한 토큰과 명시한 비율 임계값을 전달한다. 임의 추정한 임계값을 기본값으로 강제하지 않는다. 미관측은 null.
+ - 압축은 작은 작업, 이미 압축된 상태에서 추천하지 않는다. 단계 경계 또는 관측된 압력이 있으면 checkpoint 및 진행 중인 쓰기 확인 후 내장 기능이나 수동 요약을 추천한다.
+-- 추가 AI는 명시된 요청, 승인, 데이터 권한과 실제 호스트 가용성, 필요한 읽기 전용 제약, 남은 예산 확인 후 추천한다. 모델 비용/구독 한도를 조회하거나 차단하는 실행기가 아니다. 수동 인계는 별도 실제 전달 승인 및 수신자 접근 범위 확인이 필요하다. 두 작업 추천이 동시에 나오는 경우 먼저 상태 보존/미완료 작업을 정리하고 중복 작업 금지. 실행 결과 NOT_RUN.
++- 추가 AI는 명시된 요청, 승인, 데이터 권한과 실제 호스트 가용성, 필요한 읽기 전용 제약, 남은 예산 확인 후 추천한다. 모델 비용/구독 한도를 조회하거나 차단하는 실행기가 아니다. 남은 예산은 수동 인계에도 적용한다. review/handoff는 1명, committee는 2명이 필요하며 부족하면 BUDGET_BLOCKED를 반환한다. 수동 인계는 별도 실제 전달 승인 및 수신자 접근 범위 확인이 필요하다. 두 작업 추천이 동시에 나오는 경우 먼저 상태 보존/미완료 작업을 정리하고 중복 작업 금지. 실행 결과 NOT_RUN.
+ 
+ ### reuse
+ 입력 {previous,current,approved,is_current}; previous/current 각각 {source,revision,scope,access_boundary,sha256}. SHA256은 실제 원본에서 호출자가 확인한 소문자 64자리. 동일 범위/버전/경계/해시와 유효 승인 및 현재성 확인 시에만 재사용 추천. 도구가 파일 해시를 계산하거나 접근 권한을 인증하지 않는다. 오래된 출처/새 질문/다른 권한은 재확인.
+diff --git a/skills/ai-efficiency-pro/scripts/context-pack.mjs b/skills/ai-efficiency-pro/scripts/context-pack.mjs
+index e11d08d315761604cceb7e3a65cbe8785e11be02..70d846fd3404d923f54c72da3bfc28eeebd45a72 100644
+--- a/skills/ai-efficiency-pro/scripts/context-pack.mjs
++++ b/skills/ai-efficiency-pro/scripts/context-pack.mjs
+@@ -3,7 +3,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ import { createHash } from 'node:crypto';
+-const GROUPS=['constraints','decisions','failed_attempts','verification','pending','sources'];
++import {checkpoint as validateCheckpoint} from './session-guard.mjs';
+ const META=['source','revision','scope','access_boundary','sha256'];
+ const exact=(x,ks)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
+ const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+@@ -12,29 +12,13 @@ const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(x);
+ const sha=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+ const digest=x=>createHash('sha256').update(x).digest('hex');
+ const size=x=>Buffer.byteLength(JSON.stringify(x),'utf8');
+-function core(x){
+- const fields=['task_id','goal','revision','data_class','next_action',...GROUPS];
+- need(exact(x,fields),'invalid checkpoint fields');
+- for(const k of ['task_id','goal','revision','next_action'])need(text(x[k],4000),'invalid checkpoint identity');
+- need(['synthetic','approved_local'].includes(x.data_class),'invalid data class');
+- const seen=new Set(), out=Object.fromEntries(fields.slice(0,5).map(k=>[k,x[k]]));
+- for(const g of GROUPS){
+-  need(Array.isArray(x[g])&&x[g].length<=100,'invalid checkpoint group');
+-  out[g]=x[g].map(e=>{
+-   need(exact(e,g==='verification'?['id','detail','status']:['id','detail'])&&text(e.id,256)&&text(e.detail,4000)&&!seen.has(e.id),'invalid or duplicate checkpoint entry');seen.add(e.id);
+-   if(g==='verification')need(['PASS','FAIL','NOT_RUN','BLOCKED'].includes(e.status),'invalid verification status');
+-   return {id:e.id,detail:e.detail,...(g==='verification'?{status:e.status}:{})};
+-  });
+- }
+- return out;
+-}
+ function metadata(m){return exact(m,META)&&META.slice(0,4).every(k=>text(m[k],256))&&sha(m.sha256);}
+ export function selectContext(x){
+  need(exact(x,['project_id','expected_revision','access_boundary','budget_bytes','checkpoint','candidates']),'invalid input fields');
+  need(typeof x.project_id==='string'&&/^[a-z0-9][a-z0-9-]{0,47}$/.test(x.project_id)&&text(x.expected_revision,4000)&&text(x.access_boundary,256),'invalid context identity');
+  need(Number.isSafeInteger(x.budget_bytes)&&x.budget_bytes>=1&&x.budget_bytes<=1024*1024,'invalid byte budget');
+- const cp=core(x.checkpoint);need(cp.revision===x.expected_revision,'checkpoint revision mismatch');
+- need(Array.isArray(x.candidates)&&x.candidates.length<=100,'invalid candidates');
++ const cp=validateCheckpoint(x.checkpoint);need(Object.hasOwn(cp,'project_id')&&Object.hasOwn(cp,'access_boundary'),'checkpoint binding required');need(cp.project_id===x.project_id,'checkpoint project mismatch');need(cp.access_boundary===x.access_boundary,'checkpoint boundary mismatch');need(cp.revision===x.expected_revision,'checkpoint revision mismatch');
++ need(Array.isArray(x.candidates)&&x.candidates.length<=100&&Array.from({length:x.candidates.length},(_,i)=>Object.hasOwn(x.candidates,i)).every(Boolean),'invalid candidates');
+  const ids=new Set(), rows=[];
+  for(const c of x.candidates){
+   need(exact(c,['id','project_id','required','priority','approved','is_current','previous','observed','excerpt'])&&id(c.id)&&!ids.has(c.id)&&typeof c.project_id==='string'&&/^[a-z0-9][a-z0-9-]{0,47}$/.test(c.project_id)&&typeof c.required==='boolean'&&typeof c.approved==='boolean'&&typeof c.is_current==='boolean'&&Number.isSafeInteger(c.priority)&&c.priority>=0&&c.priority<=100&&metadata(c.previous)&&(c.observed===null||metadata(c.observed))&&text(c.excerpt,32768),'invalid or duplicate candidate');
+diff --git a/skills/ai-efficiency-pro/scripts/session-guard.mjs b/skills/ai-efficiency-pro/scripts/session-guard.mjs
+index 48771ef9699d4b49ee9589aafa4f0cc13285342c..3664847bd028152e4d24f19783deead53a2452b5 100644
+--- a/skills/ai-efficiency-pro/scripts/session-guard.mjs
++++ b/skills/ai-efficiency-pro/scripts/session-guard.mjs
+@@ -6,15 +6,22 @@ const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000;
+ const count=v=>Number.isSafeInteger(v)&&v>=0;
+ const flag=v=>typeof v==='boolean';
+ const groups=['constraints','decisions','failed_attempts','verification','pending','sources'];
++const exact=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
++const dense=(a,max)=>Array.isArray(a)&&a.length<=max&&Array.from({length:a.length},(_,i)=>Object.hasOwn(a,i)).every(Boolean);
++const identity=['task_id','goal','revision','data_class','next_action'];
+ export function checkpoint(x){
+- need(x&&text(x.task_id)&&text(x.goal)&&text(x.next_action)&&text(x.revision),'missing checkpoint identity');
++ const scoped=x!==null&&typeof x==='object'&&(Object.hasOwn(x,'project_id')||Object.hasOwn(x,'access_boundary'));
++ const fields=[...identity,...(scoped?['project_id','access_boundary']:[]),...groups];
++ need(exact(x,fields),'invalid checkpoint fields');
++ need(['task_id','goal','next_action','revision'].every(k=>text(x[k])),'missing checkpoint identity');
+  need(x.data_class==='synthetic'||x.data_class==='approved_local','unapproved data class');
++ if(scoped)need(typeof x.project_id==='string'&&/^[a-z0-9][a-z0-9-]{0,47}$/.test(x.project_id)&&text(x.access_boundary)&&x.access_boundary.length<=256,'invalid checkpoint binding');
+  const ids=new Set();
+- const record={task_id:x.task_id,goal:x.goal,revision:x.revision,data_class:x.data_class,next_action:x.next_action};
++ const record=Object.fromEntries(fields.filter(k=>!groups.includes(k)).map(k=>[k,x[k]]));
+  for(const g of groups){
+-  need(Array.isArray(x[g])&&x[g].length<=100,'invalid checkpoint group '+g);
++  need(dense(x[g],100),'invalid checkpoint group '+g);
+   record[g]=x[g].map(e=>{
+-   need(e&&text(e.id)&&text(e.detail)&&!ids.has(e.id),'invalid or duplicate checkpoint entry');ids.add(e.id);
++   need(exact(e,g==='verification'?['id','detail','status']:['id','detail'])&&text(e.id)&&e.id.length<=256&&text(e.detail)&&!ids.has(e.id),'invalid or duplicate checkpoint entry');ids.add(e.id);
+    if(g==='verification')need(['PASS','FAIL','NOT_RUN','BLOCKED'].includes(e.status),'invalid verification status');
+    return {id:e.id,detail:e.detail,...(g==='verification'?{status:e.status}:{})};
+   });
+@@ -23,7 +30,7 @@ export function checkpoint(x){
+ }
+ export function compareCheckpoint(before,after){
+  const a=checkpoint(before),b=checkpoint(after),changes=[];
+- for(const k of ['task_id','goal','revision','data_class','next_action'])if(a[k]!==b[k])changes.push(k);
++ for(const k of [...identity,'project_id','access_boundary'])if(a[k]!==b[k])changes.push(k);
+  for(const g of groups){const m=new Map(b[g].map(e=>[e.id,e]));for(const e of a[g])if(JSON.stringify(m.get(e.id))!==JSON.stringify(e))changes.push(g+':'+e.id);}
+  // Extra entries are not evidence of correctness; review them against the source.
+  const added=groups.flatMap(g=>b[g].filter(e=>!a[g].some(f=>f.id===e.id)).map(e=>g+':'+e.id));
+@@ -41,9 +48,9 @@ export function advise(x){
+  if(x.request!=='none'){
+   const n=x.request==='committee'?2:1;
+   if(!x.approved||!x.data_approved||x.pending_write)collaboration='BLOCKED';
++  else if(n>x.max_agents-x.agents_used)collaboration='BUDGET_BLOCKED';
+   else if(!x.host_available)collaboration='MANUAL_HANDOFF';
+   else if(x.request!=='handoff'&&!x.read_only_enforced)collaboration='BLOCKED';
+-  else if(n>x.max_agents-x.agents_used)collaboration='BUDGET_BLOCKED';
+   else{agents=n;collaboration='RECOMMEND_'+x.request.toUpperCase();}
+  }
+  return {compaction,collaboration,proposed_additional_agents:agents,context_pressure:pressure,context_observed:x.context!==null,execution:'NOT_RUN'};
+diff --git a/skills/ai-orchestration-pro/SKILL.md b/skills/ai-orchestration-pro/SKILL.md
+index a2c6fae9f1f846ffe53c5a3e3bf5ffd30c282233..bcd00a93809bfa6bd7a116f41e0551b5290f0086 100644
+--- a/skills/ai-orchestration-pro/SKILL.md
++++ b/skills/ai-orchestration-pro/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ai-orchestration-pro
+ description: "업무·연구·개발에서 실제 다른 AI에 업무를 전달하거나 독립 검토·역할 분담·협업을 수행하도록 지원한다. Use for handoff, advisor, committee, multi-agent coordination and explicit second opinion. Paseo는 지원되는 호스트의 한 예이며 도구 없이는 수동 인계로 전환한다. 일반 질문과 작은 작업에는 추가 AI를 호출하지 않는다."
+ metadata:
+-  version: "0.5.0-collab.1"
++  version: "0.5.0-collab.2"
+ ---
+ 
+ # AI Orchestration PRO
+@@ -62,7 +62,7 @@ Paseo가 실제로 제공되는 경우 아래 공식 흐름을 사용한다. 다
+ - 현재 호스트의 공식 프로필과 실제 provider/model을 확인하고 사용자가 정한 추가 호출 한도를 지킨다. 권한 확인이 불가능한 읽기 전용 검토는 외부 위임 대신 현재 에이전트 또는 승인된 수동 인계로 전환한다.
+ 
+ ### 4. 결과 통합
+-- 단일 advisor의 가상 자료 수동 리뷰를 사용자가 승인한 경우에만 선택적으로 [review-exchange.mjs](scripts/review-exchange.mjs)를 활용할 수 있다. [수동 리뷰 교환 계약](references/review-exchange.md)에 따라 기존 Efficiency의 context-pack과 usage-plan이 같은 프로젝트/작업/접근 경계에서 연결되는지 확인하고, 별도 보관한 요청 해시와 응답 항목을 대조한다. 두 스킬의 상대 경로 배치가 확인되지 않으면 수동 절차로 전환한다. 이 파일럿은 synthetic만 허용하고 실제 회사 자료, approved_local, 자동 모델 호출, 권한 강제, 쓰기 및 자동 반영은 지원하지 않는다. 응답의 PASS는 리뷰어 진술일 뿐 작업 완료 증거가 아니다.
++- 단일 advisor의 가상 자료 수동 리뷰를 사용자가 승인한 경우에만 선택적으로 [review-exchange.mjs](scripts/review-exchange.mjs)를 활용할 수 있다. [수동 리뷰 교환 계약](references/review-exchange.md)에 따라 기존 Efficiency의 context-pack, 그 의존성인 session-guard, usage-plan이 함께 설치되어 있고 체크포인트와 사용 원장이 같은 프로젝트/작업/접근 경계에서 연결되는지 확인하고, 별도 보관한 요청 해시와 응답 항목을 대조한다. 두 스킬의 상대 경로 배치가 확인되지 않으면 수동 절차로 전환한다. 이 파일럿은 synthetic만 허용하고 실제 회사 자료, approved_local, 자동 모델 호출, 권한 강제, 쓰기 및 자동 반영은 지원하지 않는다. 응답의 PASS는 리뷰어 진술일 뿐 작업 완료 증거가 아니다.
+ - advisor/committee 응답이 실제 도착하면 원본 근거와 현재 diff를 대조한다.
+ - 의견의 일치가 사실을 보장하지 않는다. 검증 가능성과 비용·위험으로 판단한다.
+ - 구현 인계는 생성/전달 상태와 완료 상태를 분리한다.
+diff --git a/skills/ai-orchestration-pro/assets/review.synthetic.json b/skills/ai-orchestration-pro/assets/review.synthetic.json
+index a682217d4054744330ab24a7b487109bcd317bd9..eec26808c0afa26bf73a9b9f9468b4922ca3dd46 100644
+--- a/skills/ai-orchestration-pro/assets/review.synthetic.json
++++ b/skills/ai-orchestration-pro/assets/review.synthetic.json
+@@ -7,14 +7,14 @@
+   "data_approved": true,
+   "context_input": {
+     "project_id":"demo","expected_revision":"r1","access_boundary":"local","budget_bytes":65536,
+-    "checkpoint": {"task_id":"T1","goal":"가상 검토","revision":"r1","data_class":"synthetic","next_action":"다음 작업","constraints":[{"id":"C1","detail":"local only"}],"decisions":[{"id":"D1","detail":"preserve"}],"failed_attempts":[{"id":"F1","detail":"failed method"}],"verification":[{"id":"V1","detail":"Windows","status":"NOT_RUN"}],"pending":[],"sources":[]},
++    "checkpoint": {"project_id":"demo","access_boundary":"local","task_id":"T1","goal":"가상 검토","revision":"r1","data_class":"synthetic","next_action":"다음 작업","constraints":[{"id":"C1","detail":"local only"}],"decisions":[{"id":"D1","detail":"preserve"}],"failed_attempts":[{"id":"F1","detail":"failed method"}],"verification":[{"id":"V1","detail":"Windows","status":"NOT_RUN"}],"pending":[],"sources":[]},
+     "candidates": []
+   },
+   "usage_input": {
+     "project_id":"demo","task_id":"T1","access_boundary":"local",
+     "budget":{"max_attempts":2,"max_agents":1,"max_tokens":null,"token_scope":null},"attempts":[],
+     "request": {
+-      "identity":{"operation":"review-1","revision":"r1","input_sha256":"58c54693c289b107de1c6cfb3ab606c07d30d0132cc174b750a26a18a83cfbac","method_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","environment_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","effect":"read_only"},
++      "identity":{"operation":"review-1","revision":"r1","input_sha256":"3aeb2a62f677a6dd1f688dee5adc1fe82111fb16b9fd40ccd431aede3dbd55da","method_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","environment_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","effect":"read_only"},
+       "usage_scope":{"provider":"synthetic-B","model":"model-B","host":"manual","host_version":"test","metric_definition":"test","scope":"demo"},
+       "planned_agents":1,"planned_tokens":null,"approved":true,"reuse_approved":false,"result_current":false,"current_result_sha256":null,"evidence_sha256":null,"retry_reviewed":false,"write_reconciled":false
+     }
+diff --git a/skills/ai-orchestration-pro/references/review-exchange.md b/skills/ai-orchestration-pro/references/review-exchange.md
+index 0899c5c231d355353657d9ac30619f9f1ff9b81a..2a04e155176802a0ab331b471244606d5d8e5ff7 100644
+--- a/skills/ai-orchestration-pro/references/review-exchange.md
++++ b/skills/ai-orchestration-pro/references/review-exchange.md
+@@ -1,6 +1,6 @@
+ # AI Collaboration PRO — 수동 독립 리뷰 교환 계약
+ 
+-Node.js 22 기준, 하나의 추가 advisor만 사용하는 가상 자료 파일럿. 실제 모델 호출, Paseo 프로필 조회, 네트워크, 자동 위임, 소스 수정, 병합, 백그라운드 실행 없음. ai-efficiency-pro/scripts/context-pack.mjs와 usage-plan.mjs를 상대 경로에서 import하므로 두 스킬이 나란히 배치되어 있어야 한다. 미설치/경로 불일치 시 기존 수동 인계 절차로 전환한다. Documentation의 project-memory에서 복원한 체크포인트를 명시적으로 제공할 수 있으나 journal 조회는 이 도구의 책임이 아니다.
++Node.js 22 기준, 하나의 추가 advisor만 사용하는 가상 자료 파일럿. 실제 모델 호출, Paseo 프로필 조회, 네트워크, 자동 위임, 소스 수정, 병합, 백그라운드 실행 없음. ai-efficiency-pro/scripts/context-pack.mjs와 usage-plan.mjs를 상대 경로에서 import하므로 두 스킬이 나란히 배치되어 있어야 한다. context-pack.mjs와 같은 디렉터리에 session-guard.mjs도 필요하다. 미설치/경로 불일치 시 기존 수동 인계 절차로 전환한다. Documentation의 project-memory에서 복원한 체크포인트를 명시적으로 제공할 수 있으나 journal 조회는 이 도구의 책임이 아니다.
+ 
+ ## 실행 (저장소 루트)
+ 
+@@ -11,7 +11,7 @@ Node.js 22 기준, 하나의 추가 advisor만 사용하는 가상 자료 파일
+ 
+ ## 입력 계약
+ 
+-정확히 request_id(1~128 영문/숫자/밑줄/하이픈), author(provider, model, session_id), reviewer(provider, model, profile), criteria(1~12개 고유 id 및 question), transfer_approved, data_approved, context_input, usage_input. 참여자 및 프로필은 호출자가 확인한 라벨이며 실제 공급자 인증 또는 프로필 조회 결과가 아니다. 추가 호출 및 자료 전송 승인 모두 필요하다. context_input은 기존 context-pack 계약, usage_input은 usage-plan 계약을 그대로 사용한다.
++정확히 request_id(1~128 영문/숫자/밑줄/하이픈), author(provider, model, session_id), reviewer(provider, model, profile), criteria(1~12개 고유 id 및 question), transfer_approved, data_approved, context_input, usage_input. 참여자 및 프로필은 호출자가 확인한 라벨이며 실제 공급자 인증 또는 프로필 조회 결과가 아니다. 추가 호출 및 자료 전송 승인 모두 필요하다. context_input.checkpoint의 project_id·access_boundary는 context_input의 값과, revision은 expected_revision과 일치해야 한다. 기존 예제를 이관하면 fingerprint를 다시 실행하여 usage_input.request.identity.input_sha256을 갱신한다. context_input은 context-pack 계약, usage_input은 usage-plan 계약을 그대로 사용한다.
+ 
+ 1. 실제로 필요한 검토 질문을 선정한다. 입력 원문 및 자료 승인, project/revision/currentness를 확인한다. synthetic이 아니거나 명시 승인이 없으면 BLOCKED. PACK_READY만 허용한다. 보조 자료 보류(PACK_PARTIAL)도 검토 후 재준비한다.
+ 2. fingerprint의 input_sha256을 usage_input.request.identity.input_sha256으로 사용한다. 입력 해시는 request_id, author, reviewer, criteria, context_packet의 JSON.stringify UTF-8 SHA-256. 변경 시 재계산하고 기존 시도 이력을 보존한다. method_sha256과 environment_sha256은 실제 검토 방법과 환경의 확인된 해시로 별도 관리한다.
+diff --git a/skills/documentation-pro/SKILL.md b/skills/documentation-pro/SKILL.md
+index eed148301dbe8444d3d3189c0bc4c91206957fb9..be2babef01ca5c6fbd1bfa6988239c7d0ba13d9c 100644
+--- a/skills/documentation-pro/SKILL.md
++++ b/skills/documentation-pro/SKILL.md
+@@ -2,7 +2,7 @@
+ name: documentation-pro
+ description: "업무·연구·학습·개발의 기술 문서, 지식 정리, 의사결정 기록, 버전 관리, 장기 인계 및 프로젝트 기억을 지원한다. Use for documentation, knowledge management, decision logs, onboarding, handoff and project continuity. 단순 수정이나 일회성 답변에는 별도 기록 체계를 강제하지 않는다."
+ metadata:
+-  version: "0.5.0-learning.1"
++  version: "0.5.0-learning.2"
+ ---
+ 
+ # Documentation & Memory PRO
+@@ -56,7 +56,7 @@ metadata:
+ - 충돌은 명시적 대체 승인으로 해결하고, 승인 철회나 과거 복원은 이력 보존 및 재검토를 요구한다. 현재 권한, 사용자 결정, 안전 정책과 실제 증거가 과거 교훈보다 우선한다. 해시는 사실·최신성·승인자의 신원을 인증하지 않는다. 실제 회사 자료 또는 비밀은 입력하지 않는다.
+ 
+ ### 6. 저장 및 확인
+-- 사용자가 지속 저장을 요청하고 신뢰할 수 있는 로컬 저장 위치를 승인한 경우에만 [project-memory.mjs](scripts/project-memory.mjs)를 선택적으로 사용한다. [저장·복원 계약](references/project-memory.md)에 따라 동일 프로젝트와 독립 보관한 최신 해시를 확인하고 신규 스냅샷을 추가한다. 복원은 읽기 전용이며 원문·현재 Git 상태·권한·실패 근거를 다시 확인한다. 자동 대화 수집/동기화/외부 전송을 하지 않는다. 로컬 평문 저장이므로 기밀·개인정보·토큰·승인되지 않은 회사 자료를 넣지 않는다.
++- 사용자가 지속 저장을 요청하고 신뢰할 수 있는 로컬 저장 위치를 승인한 경우에만 [project-memory.mjs](scripts/project-memory.mjs)를 선택적으로 사용한다. [저장·복원 계약](references/project-memory.md)에 따라 동일 프로젝트와 독립 보관한 최신 해시를 확인하고 신규 스냅샷을 추가한다. v1을 Context Pack에 전달할 때는 접근 경계와 revision을 확인한 뒤 승인된 범위를 담은 v2 스냅샷을 추가한다. 복원은 읽기 전용이며 원문·현재 Git 상태·권한·실패 근거를 다시 확인한다. 자동 대화 수집/동기화/외부 전송을 하지 않는다. 로컬 평문 저장이므로 기밀·개인정보·토큰·승인되지 않은 회사 자료를 넣지 않는다.
+ - 사용자가 요청한 승인 위치에만 생성/수정한다.
+ - 기존 문서의 중복·충돌·권한을 확인하고 가능한 최소 변경을 적용한다.
+ - 저장 결과, 실제 경로/문서 ID/커밋 등을 확인하고 다시 읽어 필요한 내용을 대조한다.
+diff --git a/skills/documentation-pro/references/checkpoint-contract.md b/skills/documentation-pro/references/checkpoint-contract.md
+index be8abd363382a6c06a6eb7e8ed6dbb3550f5a7b1..08539c046e9a1f8a3bd645ec129404e8153d301b 100644
+--- a/skills/documentation-pro/references/checkpoint-contract.md
++++ b/skills/documentation-pro/references/checkpoint-contract.md
+@@ -1,5 +1,7 @@
+ # 작업 중단 및 인계 기록
+ 동일 시점의 인계는 Efficiency의 session-guard checkpoint/compare를 필요할 때 사용한다. 별도 스킬이 설치되어 있지 않으면 같은 구조의 수동 기록으로 전환한다. 기록 저장과 실제 전달은 다른 승인 단계다.
+ 목표/작업 ID/기준 revision/다음 행동 및 데이터 분류를 먼저 기록한다. constraints, decisions, failed_attempts, verification, pending, sources에 각 고유 ID와 필요한 근거를 남긴다. 검증은 PASS/FAIL/NOT_RUN/BLOCKED를 실제 증거와 연결한다. 비밀값/개인정보/회사 내부 원문을 이 기록에 임의 저장하지 않는다. 승인 라벨은 실제 권한 인증이 아니다.
++Context Pack 전달 시 체크포인트에 project_id와 access_boundary를 함께 기록하고 현재 요청과 일치하는지 확인한다. 비교 시 두 값의 변경도 보존 실패로 기록한다.
++
+ 압축 또는 인계 전후의 동일 시점 기록을 비교하고 중요 항목이 변하면 승인된 원문을 확인한다. 새로운 결정/검증 결과는 새로운 revision에 이유와 원문 근거를 남긴다. 누락이나 오류가 있어도 예전 상태와 맞추기 위해 허위로 수정하지 않는다.
+ 도구는 문자열 및 상태 비교에 불과하며 호스트 압축이나 원문 전체 재조회, 의미 보존, 지속 저장, 최신성 또는 수신자 접근 가능성을 인증하지 않는다.
+diff --git a/skills/documentation-pro/references/continuous-learning.md b/skills/documentation-pro/references/continuous-learning.md
+index bddf12eee0554b07da25274525fbc65a546d4341..8b363a9c40f8d29dee5c24e587ce01e61814cce1 100644
+--- a/skills/documentation-pro/references/continuous-learning.md
++++ b/skills/documentation-pro/references/continuous-learning.md
+@@ -2,6 +2,8 @@
+ 
+ 이 기능은 Documentation PRO의 선택적 Node.js 22 도구이며, 새로운 스킬이나 모델 학습·가중치 수정 기능이 아니다. 일반 프로젝트 체크포인트 저장과 실패 진단·현재 작업 예산은 기존 도구를 그대로 사용한다. 명시적으로 승인된 가상 시험 자료만 사용한다. 별도 로컬 저장 루트(기존 일반 project-memory 루트와 분리), 독립 보관된 최신 head SHA-256, 승인된 사용자 검토 절차가 필요하다. Git 추적/동기화 밖의 신뢰할 수 있는 로컬 디렉터리를 사용한다. 과거 교훈의 재사용은 현재 정책, 권한, 증거보다 우선하지 않는다.
+ 
++전용 학습 저널은 기존 v1으로 시작한다. 운영자가 해당 학습 체크포인트를 Project Memory 절차로 명시적으로 v2로 이관한 경우 이후 propose와 decide는 기존 프로젝트와 접근 경계를 그대로 보존한다. 과거 스냅샷의 조회에는 최신 head와 과거 순번을 사용한다.
++
+ ## 실행 계약
+ 
+ 스킬 디렉터리 기준 ROOT는 이미 존재하는 전용 디렉터리, PROJECT는 소문자/숫자/하이픈 1~48자(첫 글자는 소문자/숫자). HEAD는 첫 생성 GENESIS, 이후 마지막 저장 응답 sha256을 별도 신뢰 위치에 보존한 값. UNPINNED 불허. 성공한 변경마다 새 head를 저장한다. 동시 변경 또는 head 불일치 시 최신 기록을 승인된 경로에서 대조하고 재검토하며 맹목적으로 재시도하지 않는다.
+diff --git a/skills/documentation-pro/references/project-memory.md b/skills/documentation-pro/references/project-memory.md
+index 70ca66731b641f4ee88659dd69978164300d9295..430700bb9c5adb476f7db7ce648b176576ae56eb 100644
+--- a/skills/documentation-pro/references/project-memory.md
++++ b/skills/documentation-pro/references/project-memory.md
+@@ -18,6 +18,8 @@ EXPECTED_HEAD는 독립적인 신뢰 위치에 보존한 직전 저장 응답의
+ {
+   "reason": "가상 단계 완료",
+   "checkpoint": {
++    "project_id": "demo",
++    "access_boundary": "local",
+     "task_id": "T01",
+     "goal": "가상 프로젝트 개선",
+     "revision": "r1",
+@@ -34,6 +36,14 @@ EXPECTED_HEAD는 독립적인 신뢰 위치에 보존한 직전 저장 응답의
+ ~~~
+ 정확한 필드 집합을 요구한다. 그룹당 최대 100개, 항목 ID 전역 고유, ID 최대 256자, 상세/목표/작업 ID/revision/다음 행동 최대 4000자, reason 최대 1000자. 검증 상태 PASS/FAIL/NOT_RUN/BLOCKED, 데이터 분류 synthetic/approved_local. 라벨은 실제 승인이나 사실을 인증하지 않는다. 데이터 클래스가 맞더라도 기밀을 기록하지 않는다. 체크포인트마다 필요한 전체 현재 상태를 보존한다. 코드의 revision 문자열은 실제 Git 커밋을 조회하지 않는다.
+ 
++예시의 PROJECT는 demo다. project_id와 access_boundary를 함께 지정하면 v2(2.0.0)를 저장한다. 내부 프로젝트 ID는 저널의 PROJECT와 일치해야 한다. access_boundary는 공백만으로 구성할 수 없고 최대 256자다. v1(1.0.0)은 두 필드가 없는 기존 형식이다.
++
++### 기존 저널 이관
++
++1. 독립 보관한 최신 head로 load를 실행하고 프로젝트·현재 revision·접근 경계를 확인한다.
++2. 기존 checkpoint 전체를 보존한 채 두 필드를 명시한다. 승인된 사유와 기존 head를 사용해 같은 저널에 save한다.
++3. 새 head로 load하여 v2 및 두 값을 확인한 뒤 Context Pack에 전달한다. 이전 스냅샷과 해시는 그대로 보존한다. v2 이후 v1 추가는 거부한다. head 충돌 시 최신 기록을 다시 확인한다.
++
+ ## 저장과 복원
+ 프로젝트별 project-PROJECT 폴더 안에 000001.json부터 순차 스냅샷을 만든다. 이전 파일 원문 SHA-256과 순번 및 프로젝트 ID를 연결한다. 예상 head가 현재와 다르면 중단; 파일을 먼저 쓰고 fsync한 뒤 같은 디렉터리의 배타적 hard link로 공개한다. hard link 미지원 파일시스템에서는 실패하며 덮어쓰기 대체 경로 없음. 미공개 pending-*.tmp는 조회 결과에서 건수만 보고하고 자동 삭제하지 않는다. 손상된 스냅샷이나 순번 공백, 프로젝트 불일치는 실패 처리하며 이전 정상 스냅샷으로 조용히 자동 후퇴하지 않는다.
+ 
+diff --git a/skills/documentation-pro/scripts/continuous-learning.mjs b/skills/documentation-pro/scripts/continuous-learning.mjs
+index 9a9a38d5c4f2d88ab3e494bf671da7ebd1e4361f..13e91d38193cd0ee51a5582e25fb019385471af0 100644
+--- a/skills/documentation-pro/scripts/continuous-learning.mjs
++++ b/skills/documentation-pro/scripts/continuous-learning.mjs
+@@ -35,37 +35,42 @@ function recordsFrom(cp){
+   for(const link of [c.supersedes,c.restores])if(link!==null)need(ids.get(link)?.candidate.key===c.key,'invalid historical link');
+   if(r.status==='APPROVED'){need(!active.has(c.key),'conflicting approvals');active.add(c.key);}if(r.status==='PENDING'){need(!pending.has(c.key),'conflicting proposals');pending.add(c.key);}ids.set(c.id,r);records.push(r);
+  }
+- need(equal(cp,checkpoint(records)),'invalid learning checkpoint');return records;
++ // readJournal has already validated the version and project binding.
++ const binding = Object.hasOwn(cp, 'project_id')
++  ? {project_id: cp.project_id, access_boundary: cp.access_boundary}
++  : {};
++ need(equal(cp,{...checkpoint(records), ...binding}),'invalid learning checkpoint');
++ return {records, binding};
+ }
+ function load(root,project,head,sequence=null){
+  need(id(project)&&(head==='GENESIS'||sha(head)),'project and independently pinned head required');const base=path.resolve(root);need(fs.realpathSync(base)===base&&fs.lstatSync(base).isDirectory(),'trusted real root required');
+- if(head==='GENESIS'&&sequence===null){try{fs.lstatSync(path.join(base,'project-'+project));}catch(e){if(e.code==='ENOENT')return [];throw e;}}
+- const r=readJournal(base,project,head,sequence);return r.snapshot?recordsFrom(r.snapshot.checkpoint):[];
++ if(head==='GENESIS'&&sequence===null){try{fs.lstatSync(path.join(base,'project-'+project));}catch(e){if(e.code==='ENOENT')return {records:[],binding:{}};throw e;}}
++ const r=readJournal(base,project,head,sequence);return r.snapshot?recordsFrom(r.snapshot.checkpoint):{records:[],binding:{}};
+ }
+-function persist(root,project,head,records,reason){const r=save(root,project,head,{reason,checkpoint:checkpoint(records)});return {...r,status:'LEARNING_RECORD_SAVED',automatic_application:false,approval_authentication:'CALLER_REQUIRED'};}
++function persist(root,project,head,state,reason){const r=save(root,project,head,{reason,checkpoint:{...checkpoint(state.records), ...state.binding}});return {...r,status:'LEARNING_RECORD_SAVED',automatic_application:false,approval_authentication:'CALLER_REQUIRED'};}
+ const find=(rs,id)=>rs.find(r=>r.candidate.id===id);
+ const activeFor=(rs,key)=>rs.find(r=>r.candidate.key===key&&r.status==='APPROVED');
+ export function propose(root,project,head,input,evidenceFile){
+- const c=candidate(input);evidence(evidenceFile,project,c);const rs=load(root,project,head);need(rs.length<LIMIT&&!find(rs,c.id),'record limit or duplicate ID');need(!rs.some(r=>r.candidate.key===c.key&&r.status==='PENDING'),'pending conflict; resolve first');
++ const c=candidate(input);evidence(evidenceFile,project,c);const state=load(root,project,head),rs=state.records;need(rs.length<LIMIT&&!find(rs,c.id),'record limit or duplicate ID');need(!rs.some(r=>r.candidate.key===c.key&&r.status==='PENDING'),'pending conflict; resolve first');
+  const active=activeFor(rs,c.key);need(c.supersedes===(active?.candidate.id??null),'active conflict; explicit supersedes required');
+  if(c.restores!==null){const prior=find(rs,c.restores);need(prior&&['SUPERSEDED','REVOKED'].includes(prior.status)&&prior.candidate.key===c.key&&prior.candidate.kind===c.kind&&prior.candidate.lesson===c.lesson&&prior.candidate.evidence_sha256!==c.evidence_sha256,'restore requires historical approved lesson and fresh evidence');}
+  else need(!active||!equal({...active.candidate,id:c.id,supersedes:c.supersedes},c),'duplicate active lesson');
+- const candidate_sha256=fingerprint(c);rs.push({candidate:c,candidate_sha256,status:'PENDING',approval:null,resolution:null});return {...persist(root,project,head,rs,'propose '+c.id),candidate_sha256,record_status:'PENDING'};
++ const candidate_sha256=fingerprint(c);rs.push({candidate:c,candidate_sha256,status:'PENDING',approval:null,resolution:null});return {...persist(root,project,head,state,'propose '+c.id),candidate_sha256,record_status:'PENDING'};
+ }
+ export function decide(root,project,head,input,evidenceFile=null){
+- need(exact(input,['id','candidate_sha256','action','reviewer','reason'])&&id(input.id)&&sha(input.candidate_sha256)&&['APPROVE','REJECT','REVOKE'].includes(input.action),'invalid explicit decision');const stamp=review({reviewer:input.reviewer,reason:input.reason});const rs=load(root,project,head),r=find(rs,input.id);need(r&&r.candidate_sha256===input.candidate_sha256,'candidate pin mismatch');
++ need(exact(input,['id','candidate_sha256','action','reviewer','reason'])&&id(input.id)&&sha(input.candidate_sha256)&&['APPROVE','REJECT','REVOKE'].includes(input.action),'invalid explicit decision');const stamp=review({reviewer:input.reviewer,reason:input.reason});const state=load(root,project,head),rs=state.records,r=find(rs,input.id);need(r&&r.candidate_sha256===input.candidate_sha256,'candidate pin mismatch');
+  if(input.action==='APPROVE'){need(r.status==='PENDING','only pending may be approved');evidence(evidenceFile,project,r.candidate);const a=activeFor(rs,r.candidate.key);need(r.candidate.supersedes===(a?.candidate.id??null),'active conflict; reject and repropose');if(a){a.status='SUPERSEDED';a.resolution=stamp;}r.status='APPROVED';r.approval=stamp;}
+  else if(input.action==='REJECT'){need(r.status==='PENDING','only pending may be rejected');r.status='REJECTED';r.resolution=stamp;}
+  else {need(r.status==='APPROVED','only active may be revoked');r.status='REVOKED';r.resolution=stamp;}
+- return {...persist(root,project,head,rs,input.action+' '+r.candidate.id),record_status:r.status};
++ return {...persist(root,project,head,state,input.action+' '+r.candidate.id),record_status:r.status};
+ }
+ export function lookup(root,project,head,query,evidenceFile){
+- need(exact(query,['key','scope','evidence_sha256'])&&id(query.key)&&sha(query.evidence_sha256),'invalid lookup');const s=scope(query.scope),r=activeFor(load(root,project,head),query.key);
++ need(exact(query,['key','scope','evidence_sha256'])&&id(query.key)&&sha(query.evidence_sha256),'invalid lookup');const s=scope(query.scope),r=activeFor(load(root,project,head).records,query.key);
+  const base={project_id:project,head,automatic_application:false,model_calls:0,currentness:'CALLER_RECHECK_REQUIRED',approval_authentication:'CALLER_REQUIRED'};
+  if(!r||!equal(r.candidate.scope,s)||r.candidate.evidence_sha256!==query.evidence_sha256)return {...base,status:'NO_MATCH',lesson:null};
+  evidence(evidenceFile,project,r.candidate);return {...base,status:'ADVISORY_ONLY',lesson:r.candidate.lesson,kind:r.candidate.kind,candidate_id:r.candidate.id,approval:r.approval};
+ }
+-export function inspectLearning(root,project,head,sequence=null){return {status:'READ_ONLY',project_id:project,head,sequence,records:load(root,project,head,sequence),automatic_application:false,model_calls:0};}
++export function inspectLearning(root,project,head,sequence=null){return {status:'READ_ONLY',project_id:project,head,sequence,records:load(root,project,head,sequence).records,automatic_application:false,model_calls:0};}
+ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+  try{const [mode,root,project,head,arg,ev]=process.argv.slice(2);const n=process.argv.length;let out;
+   if(mode==='propose'&&n===8)out=propose(root,project,head,parse(read(arg)),ev);
+diff --git a/skills/documentation-pro/scripts/project-memory.mjs b/skills/documentation-pro/scripts/project-memory.mjs
+index ac1231c440b315dfdf7d4265967f700c8efafbab..a63610aafabe63732b3615c1d5dd1173709eedc2 100644
+--- a/skills/documentation-pro/scripts/project-memory.mjs
++++ b/skills/documentation-pro/scripts/project-memory.mjs
+@@ -13,12 +13,15 @@ const exact=(v,ks)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.key
+ const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+ const filename=n=>String(n).padStart(6,'0')+'.json';
+ export function normalizeCheckpoint(x){
+- need(exact(x,FIELDS),'unexpected or missing checkpoint fields');
++ const scoped=x!==null&&typeof x==='object'&&(Object.hasOwn(x,'project_id')||Object.hasOwn(x,'access_boundary'));
++ const fields=scoped?[...FIELDS.slice(0,5),'project_id','access_boundary',...GROUPS]:FIELDS;
++ need(exact(x,fields),'unexpected or missing checkpoint fields');
++ if(scoped)need(typeof x.project_id==='string'&&/^[a-z0-9][a-z0-9-]{0,47}$/.test(x.project_id)&&text(x.access_boundary,256),'invalid checkpoint binding');
+  for(const k of ['task_id','goal','revision','next_action'])need(text(x[k]),'invalid '+k);
+  need(['synthetic','approved_local'].includes(x.data_class),'unapproved data class');
+- const seen=new Set(), out=Object.fromEntries(FIELDS.slice(0,5).map(k=>[k,x[k]]));
++ const seen=new Set(), out=Object.fromEntries(fields.filter(k=>!GROUPS.includes(k)).map(k=>[k,x[k]]));
+  for(const g of GROUPS){
+-  need(Array.isArray(x[g])&&x[g].length<=100,'invalid checkpoint group '+g);
++  need(Array.isArray(x[g])&&x[g].length<=100&&Array.from({length:x[g].length},(_,i)=>Object.hasOwn(x[g],i)).every(Boolean),'invalid checkpoint group '+g);
+   out[g]=x[g].map(e=>{
+    need(exact(e,g==='verification'?['id','detail','status']:['id','detail'])&&text(e.id,256)&&text(e.detail)&&!seen.has(e.id),'invalid or duplicate entry '+g);
+    seen.add(e.id);
+@@ -54,9 +57,11 @@ function inspect(dir,project){
+  for(let i=0;i<files.length;i++){
+   need(files[i]===filename(i+1),'journal sequence gap');
+   const bytes=bounded(path.join(dir,files[i])),r=parse(bytes);
+-  need(exact(r,['schema_version','project_id','sequence','previous_sha256','created_at','reason','checkpoint'])&&r.schema_version==='1.0.0'&&r.project_id===project&&r.sequence===i+1&&r.previous_sha256===previous&&text(r.reason,1000),'journal identity or chain mismatch');
++  need(exact(r,['schema_version','project_id','sequence','previous_sha256','created_at','reason','checkpoint'])&&['1.0.0','2.0.0'].includes(r.schema_version)&&r.project_id===project&&r.sequence===i+1&&r.previous_sha256===previous&&text(r.reason,1000),'journal identity or chain mismatch');
+   need(typeof r.created_at==='string'&&Number.isFinite(Date.parse(r.created_at))&&new Date(r.created_at).toISOString()===r.created_at,'invalid journal timestamp');
+   const cp=normalizeCheckpoint(r.checkpoint), hash=digest(bytes);
++  need(r.schema_version==='2.0.0'?cp.project_id===project:!Object.hasOwn(cp,'project_id'),'journal checkpoint binding mismatch');
++  need(r.schema_version!=='1.0.0'||records.at(-1)?.schema_version!=='2.0.0','journal checkpoint scope downgrade');
+   records.push({...r,checkpoint:cp,sha256:hash});previous=hash;
+  }
+  return {records,head:previous,pending:pending.length};
+@@ -69,11 +74,13 @@ export function save(root,project,expected,input){
+  need(expected==='GENESIS'||sha(expected),'explicit expected head required');
+  need(exact(input,['reason','checkpoint'])&&text(input.reason,1000),'invalid save input');
+  const cp=normalizeCheckpoint(input.checkpoint),dir=projectDir(root,project);
++ need(!Object.hasOwn(cp,'project_id')||cp.project_id===project,'journal checkpoint project mismatch');
+  // Reject oversize state before creating any project directory.
+  need(Buffer.byteLength(JSON.stringify(cp),'utf8')<=LIMIT-4096,'checkpoint too large');
+  if(expected==='GENESIS'){try{fs.mkdirSync(dir,{mode:0o700});}catch(e){if(e.code!=='EEXIST')throw e;}}
+  const state=inspect(dir,project);checkHead(state,expected);need(state.records.length<MAX,'journal snapshot limit; approved archive required');
+- const sequence=state.records.length+1, record={schema_version:'1.0.0',project_id:project,sequence,previous_sha256:state.head,created_at:new Date().toISOString(),reason:input.reason,checkpoint:cp};
++ need(Object.hasOwn(cp,'project_id')||state.records.at(-1)?.schema_version!=='2.0.0','journal checkpoint scope downgrade');
++ const sequence=state.records.length+1, record={schema_version:Object.hasOwn(cp,'project_id')?'2.0.0':'1.0.0',project_id:project,sequence,previous_sha256:state.head,created_at:new Date().toISOString(),reason:input.reason,checkpoint:cp};
+  const bytes=Buffer.from(JSON.stringify(record)+'\n','utf8');need(bytes.length<=LIMIT,'snapshot too large');
+  const pending=path.join(dir,'pending-'+randomUUID()+'.tmp'),dest=path.join(dir,filename(sequence));
+  let fd,created=false,published=false,cleanup_pending=false;
+diff --git a/skills/quality-testing-pro/SKILL.md b/skills/quality-testing-pro/SKILL.md
+index dc77c1c2845b7c769930ba4aad4cb294b19cc484..389a6f9f43589304a184c54e9a94c6909e2988a1 100644
+--- a/skills/quality-testing-pro/SKILL.md
++++ b/skills/quality-testing-pro/SKILL.md
+@@ -2,7 +2,7 @@
+ name: quality-testing-pro
+ description: "업무 산출물·수치·원문 대조 및 소프트웨어 테스트·TDD·회귀·코드 리뷰·목표 환경 검증을 담당한다. Use for verification, quality review, testing, regression and acceptance evidence. 가벼운 설명에는 전체 검증을 강제하지 않는다."
+ metadata:
+-  version: "0.5.0-gate.1"
++  version: "0.5.0-gate.2"
+ ---
+ 
+ # Quality & Testing PRO
+@@ -60,7 +60,7 @@ metadata:
+ - UNSUPPORTED: 현재 호스트 또는 환경에서 필요한 기능이 지원되지 않는다.
+ 로컬과 목표 환경의 결과를 구분한다.
+ 미실행 필수 검사를 통과로 집계하지 않는다.
+-- 복잡한 가상 소프트웨어 작업에서 위험도별 필수 검사, 증거 최신성·범위 및 중대 오류와 완료/릴리스 주장을 함께 검토할 경우 [quality-gate.mjs](scripts/quality-gate.mjs)를 선택적으로 사용한다. [품질 게이트 계약](references/quality-gate.md)에 따라 검토자가 독립 보관한 정책/증거 해시와 현재 대상 파일, 환경 설명 및 평가 시각을 제공한다. 실행 추적 원장은 Planning PRO, 실제 시험 및 증거의 의미 검토는 Quality Testing PRO의 기존 절차를 사용한다. 이 도구는 가상 자료의 읽기 전용 판정이며 실제 시험 실행·신원 인증·배포 승인을 수행하지 않는다.
++- 복잡한 가상 소프트웨어 작업에서 위험도별 필수 검사, 증거 최신성·범위 및 중대 오류와 완료/릴리스 주장을 함께 검토할 경우 [quality-gate.mjs](scripts/quality-gate.mjs)를 선택적으로 사용한다. [품질 게이트 계약](references/quality-gate.md)에 따라 검토자가 독립 보관한 v2 정책·증거 해시, 검사에 연결된 Node TAP 또는 리뷰 기록과 현재 대상 파일, 환경 설명 및 평가 시각을 제공한다. 실행 추적 원장은 Planning PRO, 실제 시험 및 증거의 의미 검토는 Quality Testing PRO의 기존 절차를 사용한다. 이 도구는 가상 자료의 읽기 전용 판정이며 실제 시험 실행·신원 인증·배포 승인을 수행하지 않는다.
+ - 현재 파일이나 환경 설명과 범위 해시가 달라졌거나 유효기간이 지난 합격 기록은 재사용하지 않는다. 검증 범위 누락, 위험도 하향, 실제 로그와 입력 결과 불일치가 없는지 별도로 검토한다. 구조적 증거 충족을 실제 완료나 배포 허가로 표현하지 않는다. 단순 작업에 품질 게이트를 강제하지 않으며 실제 회사 자료는 입력하지 않는다.
+ 
+ ## 실패·예외·중단
+diff --git a/skills/quality-testing-pro/references/quality-gate.md b/skills/quality-testing-pro/references/quality-gate.md
+index b830e67de167d771db11816a9493f3670d30a9d9..16321fcfc8c58b35f436a3b14068a1f1812c4acd 100644
+--- a/skills/quality-testing-pro/references/quality-gate.md
++++ b/skills/quality-testing-pro/references/quality-gate.md
+@@ -12,15 +12,17 @@ POLICY와 EVIDENCE는 각각 최대 1 MiB UTF-8 JSON 일반 파일. SHA는 독
+ 
+ ~~~json
+ {
+-  "schema_version":"1.0.0",
++  "schema_version":"2.0.0",
+   "data_class":"synthetic",
+   "project_id":"demo",
+   "risk":"MEDIUM",
+   "release_requested":false,
++  "author":"author-one",
++  "target_environments":[],
+   "resources":[{"id":"app","path":"app.txt"},{"id":"local","path":"local-env.txt"}],
+   "checks":[
+-    {"id":"review-app","category":"review","phase":"completion","environment":"local","subjects":["app"],"max_age_hours":24},
+-    {"id":"test-app","category":"functional","phase":"completion","environment":"local","subjects":["app"],"max_age_hours":24}
++    {"id":"review-app","category":"review","phase":"completion","environment":"local","subjects":["app"],"max_age_hours":24,"finding_ids":[]},
++    {"id":"test-app","category":"functional","phase":"completion","environment":"local","subjects":["app"],"max_age_hours":24,"finding_ids":[]}
+   ]
+ }
+ ~~~
+@@ -36,10 +38,12 @@ POLICY와 EVIDENCE는 각각 최대 1 MiB UTF-8 JSON 일반 파일. SHA는 독
+ 
+ 모든 선언된 completion 검사는 필수. max_age_hours는 1부터 상한까지 정수. 범주별 복수 검사 가능. 위 정책은 파일럿 설계값이며 실제 산업·GMP 기준이 아니다. release_requested=true이면 target, security, recovery, release-review 범주 필요(이미 completion에 있는 범주 재사용 가능). release-review는 반드시 release 단계. 위험도 및 범위의 적절성과 독립 검토 요건은 별도 확인.
+ 
++author는 검토 대상 작성자 라벨이다. target 검사는 target_environments에 이름이 있는 환경에서 실행해야 한다. 정책에는 비목표 환경에서 수행하는 검사도 있어야 하며 각 목표 환경 설명 파일의 해시는 비목표 환경 설명 파일들과 달라야 한다. 각 검사는 해결을 검증하는 결함 ID를 finding_ids에 고유하게 선언한다. 해당 사항이 없으면 빈 배열을 사용한다.
++
+ ## 증거
+ 
+ ~~~json
+-{"schema_version":"1.0.0","policy_sha256":"POLICY_SHA","receipts":[],"findings":[]}
++{"schema_version":"2.0.0","policy_sha256":"POLICY_SHA","receipts":[],"findings":[]}
+ ~~~
+ 
+ policy_sha256은 실제 정책 핀. receipts 최대 64개, findings 최대 128개. 검사당 현재 기록 한 개만 허용하며 과거 이력 보관은 외부 승인 저장소 책임.
+@@ -54,7 +58,11 @@ policy_sha256은 실제 정책 핀. receipts 최대 64개, findings 최대 128
+ }
+ ~~~
+ 
+-SHA 예시 문자열은 실제 해시로 치환. subjects는 environment 및 subjects를 합친 정확한 키 집합이며 증거 시점의 해시. 원문 로그/검토 기록은 ARTIFACT_ROOT에 OUTPUT_SHA.bin 이름으로 보관. 파일당 1 MiB, 고유 파일 합계 32 MiB. 텍스트 필드는 양끝 공백·제어 문자 없는 1~1000자 문자열.
++SHA 예시 문자열은 실제 해시로 치환. subjects는 environment 및 subjects를 합친 정확한 키 집합이며 증거 시점의 해시. ARTIFACT_ROOT/OUTPUT_SHA.bin에는 아래 UTF-8 JSON 객체의 원본 바이트를 저장하고 파일 전체의 SHA-256을 영수증에 기록한다. 파일당 1 MiB, 고유 파일 합계 32 MiB. 텍스트 필드는 양끝 공백·제어 문자 없는 1~1000자 문자열.
++
++시험 아티팩트에는 format="node-tap-v1", policy_sha256, check_id, observed_at, subjects, exit_code, stdout을 넣는다. stdout은 Node.js 22에서 `node --test --test-reporter=tap`로 수집한 평면 TAP 원문이다. 비교에는 개별 결과 줄, 계획, 요약 및 프로세스 종료코드를 사용한다. 동일 TAP을 여러 검사에 사용하면 줄바꿈을 정규화한 뒤 관련 검사들을 차단한다. 취소·TODO·중첩 suite·다른 러너 형식은 합격 근거로 사용할 수 없다.
++
++리뷰 아티팩트에는 format="review-record-v1", policy_sha256, check_id, observed_at, subjects, verdict, reviewer를 넣는다. 정책 핀과 검사, 관찰 시각, 대상 해시는 영수증과 정확히 일치해야 한다. reviewer가 author와 같으면 독립 검토가 불충분하며 release-review에는 별도 리뷰어가 필요하다. 신원 및 실제 프로세스 실행은 독립적으로 확인한다.
+ 
+ functional/regression/target/security/recovery는 시험 수치 객체: exit_code 0~255, 나머지 0~1000000 정수, total=passed+failed+skipped. 비정상 종료 또는 실패 수 양수이면 FAIL, 0개 시험 또는 skipped 양수이면 INSUFFICIENT, 나머지 PASS. 취소·신호·todo 등 표현할 수 없는 상태는 별도 보고. review/release-review는 result={"verdict":"PASS","reviewer":"reviewer-id"} 또는 FAIL. reviewer는 신원 인증이 아니다. NOT_RUN/UNSUPPORTED는 observed_at/subjects/output_sha256/result=null 및 note에 사유. 미래 관찰 시각 오류. 대상/환경 해시 변경 또는 유효기간 초과 시 기존 PASS는 STALE; 정확히 상한 시간은 허용. FAIL은 오래되더라도 FAIL로 보존. 선언 범위 밖 변경은 자동 무효화하지 않는다. 누락=MISSING. 중복·알 수 없는 검사·잘못된 해시/정책 바인딩/범위는 오류.
+ 
+@@ -62,7 +70,7 @@ functional/regression/target/security/recovery는 시험 수치 객체: exit_cod
+ {"id":"issue-one","severity":"HIGH","status":"OPEN","description":"가상 중요 오류","resolution_checks":[]}
+ ~~~
+ 
+-severity LOW/MEDIUM/HIGH/CRITICAL, status OPEN이면 resolution_checks=[], RESOLVED이면 실제 해결을 검증하는 하나 이상의 고유 검사 ID. 연결 검사가 모두 현재 PASS일 때만 해결된 것으로 구조적 판정. 해결 증거가 만료되면 OPEN_OR_UNVERIFIED. HIGH/CRITICAL 미해결은 완료 차단. 릴리스 검토는 모든 심각도의 해결이 필요하다. 발견 사항의 완전성과 해결 검사의 적절성은 외부 검토 대상이다.
++severity LOW/MEDIUM/HIGH/CRITICAL, status OPEN이면 resolution_checks=[], RESOLVED이면 실제 해결을 검증하는 하나 이상의 고유 검사 ID. 모든 연결 검사는 현재 PASS여야 하며 각 검사의 정책 finding_ids에 해당 결함 ID가 있어야 한다. HIGH/CRITICAL 해결에는 적어도 하나의 시험 범주가 필요하다. 해결 증거가 만료되면 OPEN_OR_UNVERIFIED. HIGH/CRITICAL 미해결은 완료 차단. 릴리스 검토는 모든 심각도의 해결이 필요하다. 발견 사항의 완전성과 해결 검사의 적절성은 외부 검토 대상이다.
+ 
+ ## 결과
+ 
+@@ -70,4 +78,4 @@ completion=EVIDENCE_READY/BLOCKED. release_assessment=NOT_REQUESTED/BLOCKED/REVI
+ 
+ ## 제한
+ 
+-로그 원문은 해시만 확인하며 시험 수치·실행 명령을 원문에서 추출·대조하지 않는다. 입력 수치/리뷰 결과는 검토자 확인 주장이다. 동일 원문을 여러 검사에 참조할 수 있다. 실제 시험 실행·시각·신원 인증·증거의 의미 적절성·누락된 의존성 및 오류·위험도 정확성은 보장하지 않는다. 독립 핀·보관 권한·실제 시각·검증 범위·증거 진위는 검토자 책임. JSON.parse 중복 키 처리, 악의적 동시 변경·상위 경로 리디렉션·hard link 등의 완전한 방어 없음. 암호화/서명/백업/보존/자동 실행/실제 승인 없음. Windows/macOS·실제 호스트 미검증. 기존 설치 파일럿은 이전 고정 원본이며 신규 helper 설치를 검증하지 않는다.
++v1 정책과 증거는 거부한다. 기존 파일과 핀을 보존하고 새 v2 정책을 독립 승인한 뒤 실제 시험을 재실행한다. 실행 원문과 검토 기록을 새 정책에 결합하고 새 증거 핀을 승인받는다. 바인딩·결과 불일치나 미지원 형식은 INSUFFICIENT로 차단한다. 알려진 실패는 FAIL로 보존한다. 실제 시험 실행·시각·신원 인증·증거의 의미 적절성·누락된 의존성 및 오류·위험도 정확성은 보장하지 않는다. 독립 핀·보관 권한·실제 시각·검증 범위·증거 진위는 검토자 책임. JSON.parse 중복 키 처리, 악의적 동시 변경·상위 경로 리디렉션·hard link 등의 완전한 방어 없음. 암호화/서명/백업/보존/자동 실행/실제 승인 없음. Windows/macOS·실제 호스트 미검증. 05H의 합성 설치 파일럿에는 이 도구가 포함된다.
+diff --git a/skills/quality-testing-pro/scripts/quality-gate.mjs b/skills/quality-testing-pro/scripts/quality-gate.mjs
+index cdced6ef40d092f7185a4b3f41bfb961d739cd8c..3406380345e2f53272ad393fdd86d366d7403991 100644
+--- a/skills/quality-testing-pro/scripts/quality-gate.mjs
++++ b/skills/quality-testing-pro/scripts/quality-gate.mjs
+@@ -3,13 +3,14 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import {createHash} from 'node:crypto';
+ import {pathToFileURL} from 'node:url';
++import {isDeepStrictEqual} from 'node:util';
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+ const id=s=>typeof s==='string'&&/^[a-z][a-z0-9-]{0,47}$/.test(s);
+ const text=s=>typeof s==='string'&&s.trim()===s&&s.length>0&&s.length<=1000&&!/[\x00-\x1f\x7f]/.test(s);
+ const exact=(o,ks)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===ks.length&&ks.every(k=>Object.hasOwn(o,k));
+ const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+-const list=(a,max,min=0)=>Array.isArray(a)&&a.length>=min&&a.length<=max;
++const list=(a,max,min=0)=>Array.isArray(a)&&a.length>=min&&a.length<=max&&Array.from({length:a.length},(_,i)=>Object.hasOwn(a,i)).every(Boolean);
+ const unique=a=>new Set(a).size===a.length;
+ const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ const profiles={LOW:[168,['review']],MEDIUM:[72,['review','functional']],HIGH:[24,['review','functional','regression','target']],CRITICAL:[8,['review','functional','regression','target','security','recovery']]};
+@@ -20,32 +21,93 @@ function read(p,limit=1024*1024){const st=fs.lstatSync(p);need(st.isFile()&&!st.
+ function pinned(p,pin){need(sha(pin),'independent SHA-256 pin required');const b=read(p);need(hash(b)===pin,'input hash mismatch');return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));}
+ function rootDir(p){const r=path.resolve(p);need(fs.realpathSync(r)===r&&fs.lstatSync(r).isDirectory(),'trusted real directory required');return r;}
+ function resourcePath(root,rel){need(typeof rel==='string'&&rel.length<=240&&rel.split('/').every(s=>/^[A-Za-z0-9_.-]+$/.test(s)&&s!=='.'&&s!=='..'),'unsafe resource path');let p=root;for(const s of rel.split('/')){p=path.join(p,s);need(!fs.lstatSync(p).isSymbolicLink(),'symlink resource');}return p;}
++// Narrow Node 22 flat TAP adapter. Nested suites and ambiguous/unsupported summaries fail closed.
++function parseTap(raw,exitCode){
++ if(typeof raw!=='string'||!integer(exitCode,0,255))return null;
++ const lines=raw.replace(/\r\n/g,'\n').trimEnd().split('\n');
++ if(lines[0]!=='TAP version 13'||lines.some(l=>/^\s*Bail out!/i.test(l)))return null;
++ const footer=lines.slice(-9), plan=/^1\.\.(\d+)$/.exec(footer[0]);
++ const names=['tests','suites','pass','fail','cancelled','skipped','todo'];
++ if(!plan||footer.length!==9||!/^# duration_ms \d+(?:\.\d+)?$/.test(footer[8]))return null;
++ const n=names.map((k,i)=>new RegExp('^# '+k+' (\\d+)$').exec(footer[i+1]));
++ if(n.some(m=>!m))return null;
++ const [total,suites,passed,failed,cancelled,skipped,todo]=n.map(m=>Number(m[1]));
++ if(![total,suites,passed,failed,cancelled,skipped,todo].every(v=>integer(v,0,1000000))||suites!==0||cancelled!==0||todo!==0||Number(plan[1])!==total||total!==passed+failed+skipped)return null;
++ const body=lines.slice(1,-9), results=[];
++ let diagnostic=false;
++ for(const l of body){
++  if(diagnostic){
++   if(l==='  ...') diagnostic=false;
++   else if(l && !l.startsWith('  ')) return null;
++   continue;
++  }
++  if(l==='  ---' && results.length){diagnostic=true;continue;}
++  if(/^# (?:tests|suites|pass|fail|cancelled|skipped|todo) \d+/.test(l))return null;
++  if(!l || l.startsWith('#'))continue;
++  const m=/^(not ok|ok) (\d+)(?: - .*)?$/.exec(l);
++  if(!m || Number(m[2])!==results.length+1)return null;
++  results.push(/ # SKIP(?: |$)/i.test(l)?'skip':/ # TODO(?: |$)/i.test(l)?'todo':m[1]==='ok'?'pass':'fail');
++ }
++ if(diagnostic||results.length!==total||results.filter(x=>x==='pass').length!==passed||results.filter(x=>x==='fail').length!==failed||results.filter(x=>x==='skip').length!==skipped)return null;
++ return {exit_code:exitCode,total,passed,failed,skipped};
++}
++function artifactResult(b,r,c,policyPin){
++ let a;try{a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));}catch{return null;}
++ const base=['format','policy_sha256','check_id','observed_at','subjects'];
++ const isTest=kinds[c.category]==='test';
++ if(!exact(a,[...base,...(isTest?['exit_code','stdout']:['verdict','reviewer'])])||a.format!==(isTest?'node-tap-v1':'review-record-v1')||a.policy_sha256!==policyPin||a.check_id!==c.id||a.observed_at!==r.observed_at||!isDeepStrictEqual(a.subjects,r.subjects))return null;
++ if(isTest){
++  const result=parseTap(a.stdout,a.exit_code);
++  return {result, raw_hash:result ? hash(a.stdout.replace(/\r\n/g,'\n').trimEnd()) : null,
++   failed:integer(a.exit_code,1,255)};
++ }
++ if(!['PASS','FAIL'].includes(a.verdict)||!text(a.reviewer))return null;
++ return {result:{verdict:a.verdict,reviewer:a.reviewer},raw_hash:null};
++}
+ export function assess(policyFile,policyPin,evidenceFile,evidencePin,resourceRoot,artifactRoot,asOf){
+  const now=time(asOf),p=pinned(policyFile,policyPin),e=pinned(evidenceFile,evidencePin);
+- need(exact(p,['schema_version','data_class','project_id','risk','release_requested','resources','checks'])&&p.schema_version==='1.0.0'&&p.data_class==='synthetic'&&id(p.project_id)&&typeof p.risk==='string'&&Object.hasOwn(profiles,p.risk)&&typeof p.release_requested==='boolean'&&list(p.resources,64,2)&&list(p.checks,64,1),'invalid policy');
++ need(exact(p,['schema_version','data_class','project_id','risk','release_requested','author','target_environments','resources','checks'])&&p.schema_version==='2.0.0'&&text(p.author)&&list(p.target_environments,64)&&unique(p.target_environments)&&p.data_class==='synthetic'&&id(p.project_id)&&typeof p.risk==='string'&&Object.hasOwn(profiles,p.risk)&&typeof p.release_requested==='boolean'&&list(p.resources,64,2)&&list(p.checks,64,1),'invalid policy');
+  const [ageLimit,required]=profiles[p.risk],rr=rootDir(resourceRoot),ar=rootDir(artifactRoot),current=new Map(),paths=new Set(),checks=new Map();let bytes=0;
+  for(const r of p.resources){need(exact(r,['id','path'])&&id(r.id)&&!current.has(r.id)&&!paths.has(r.path),'invalid or duplicate resource');const b=read(resourcePath(rr,r.path));bytes+=b.length;need(bytes<=32*1024*1024,'resource total limit');current.set(r.id,hash(b));paths.add(r.path);}
+- for(const c of p.checks){need(exact(c,['id','category','phase','environment','subjects','max_age_hours'])&&id(c.id)&&!checks.has(c.id)&&typeof c.category==='string'&&Object.hasOwn(kinds,c.category)&&['completion','release'].includes(c.phase)&&current.has(c.environment)&&list(c.subjects,64,1)&&unique(c.subjects)&&c.subjects.every(s=>current.has(s)&&s!==c.environment)&&integer(c.max_age_hours,1,ageLimit),'invalid check policy');need(c.category!=='release-review'||c.phase==='release','release review must be release phase');checks.set(c.id,c);}
++ for(const c of p.checks){need(exact(c,['id','category','phase','environment','subjects','max_age_hours','finding_ids'])&&list(c.finding_ids,128)&&unique(c.finding_ids)&&c.finding_ids.every(id)&&id(c.id)&&!checks.has(c.id)&&typeof c.category==='string'&&Object.hasOwn(kinds,c.category)&&['completion','release'].includes(c.phase)&&current.has(c.environment)&&list(c.subjects,64,1)&&unique(c.subjects)&&c.subjects.every(s=>current.has(s)&&s!==c.environment)&&integer(c.max_age_hours,1,ageLimit),'invalid check policy');need(c.category!=='release-review'||c.phase==='release','release review must be release phase');checks.set(c.id,c);}
++ need(p.target_environments.every(k=>current.has(k)),'invalid target environment');
++ for(const c of checks.values())if(c.category==='target')need(p.target_environments.includes(c.environment)&&[...checks.values()].some(o=>o.category!=='target'&&!p.target_environments.includes(o.environment))&&[...checks.values()].filter(o=>!p.target_environments.includes(o.environment)).every(o=>current.get(o.environment)!==current.get(c.environment)),'target environment must be distinct from non-target environment');
+  const covers=(cat,completion)=>p.checks.some(c=>c.category===cat&&(!completion||c.phase==='completion'));
+  need(required.every(c=>covers(c,true)),'risk profile missing mandatory category');need(!p.release_requested||releaseCats.every(c=>covers(c,false)),'release profile missing mandatory category');
+- need(exact(e,['schema_version','policy_sha256','receipts','findings'])&&e.schema_version==='1.0.0'&&e.policy_sha256===policyPin&&list(e.receipts,64)&&list(e.findings,128),'invalid evidence index or policy binding');
+- const records=new Map(),artifacts=new Set();bytes=0;
+- function verify(h){need(sha(h),'output SHA required');if(!artifacts.has(h)){const b=read(path.join(ar,h+'.bin'));bytes+=b.length;need(bytes<=32*1024*1024,'output total limit');need(hash(b)===h,'output hash mismatch');artifacts.add(h);}}
++ need(exact(e,['schema_version','policy_sha256','receipts','findings'])&&e.schema_version==='2.0.0'&&e.policy_sha256===policyPin&&list(e.receipts,64)&&list(e.findings,128),'invalid evidence index or policy binding');
++ const records=new Map(),artifacts=new Map(),rawOwners=new Map(),reviewers=new Map();bytes=0;
++ function verify(h){need(sha(h),'output SHA required');if(!artifacts.has(h)){const b=read(path.join(ar,h+'.bin'));bytes+=b.length;need(bytes<=32*1024*1024,'output total limit');need(hash(b)===h,'output hash mismatch');artifacts.set(h,b);}return artifacts.get(h);}
+  for(const r of e.receipts){need(exact(r,['check_id','status','observed_at','subjects','output_sha256','result','note'])&&checks.has(r.check_id)&&!records.has(r.check_id)&&['EXECUTED','NOT_RUN','UNSUPPORTED'].includes(r.status)&&text(r.note),'invalid or duplicate receipt');const c=checks.get(r.check_id);let status=r.status,reason=null;
+   if(r.status==='EXECUTED'){
+-   const observed=time(r.observed_at);need(observed<=now,'future evidence');const keys=[c.environment,...c.subjects];need(exact(r.subjects,keys)&&Object.values(r.subjects).every(sha),'evidence scope mismatch');verify(r.output_sha256);
++   const observed=time(r.observed_at);need(observed<=now,'future evidence');const keys=[c.environment,...c.subjects];need(exact(r.subjects,keys)&&Object.values(r.subjects).every(sha),'evidence scope mismatch');const artifact=verify(r.output_sha256);
+    const v=r.result;if(kinds[c.category]==='test'){need(exact(v,['exit_code','total','passed','failed','skipped'])&&integer(v.exit_code,0,255)&&['total','passed','failed','skipped'].every(k=>integer(v[k],0,1000000))&&v.total===v.passed+v.failed+v.skipped,'invalid test counts');status=v.exit_code!==0||v.failed>0?'FAIL':v.total===0||v.skipped>0?'INSUFFICIENT':'PASS';}
+    else {need(exact(v,['verdict','reviewer'])&&['PASS','FAIL'].includes(v.verdict)&&text(v.reviewer),'invalid review result');status=v.verdict;}
++   const observedResult=artifactResult(artifact,r,c,policyPin);
++   if(!observedResult?.result){
++    if(observedResult?.failed)status='FAIL';
++    else if(status!=='FAIL')status='INSUFFICIENT';
++    reason='UNSUPPORTED_OR_UNBOUND_ARTIFACT';
++   }
++   else {
++    const actual=observedResult.result;
++    if(observedResult.raw_hash!==null){
++     if(rawOwners.has(observedResult.raw_hash)){if(status!=='FAIL')status='INSUFFICIENT';reason='DUPLICATE_TEST_OUTPUT';const owner=records.get(rawOwners.get(observedResult.raw_hash));if(owner&&owner.status!=='FAIL'){owner.status='INSUFFICIENT';owner.reason='DUPLICATE_TEST_OUTPUT';}}
++     else rawOwners.set(observedResult.raw_hash,c.id);
++     if(actual.exit_code!==0||actual.failed>0)status='FAIL';
++    }else{if(actual.verdict==='FAIL')status='FAIL';reviewers.set(c.id,actual.reviewer);if(actual.reviewer===p.author){if(status!=='FAIL')status='INSUFFICIENT';reason='AUTHOR_SELF_REVIEW';}}
++    if(!isDeepStrictEqual(actual,v)){if(status!=='FAIL')status='INSUFFICIENT';reason='ARTIFACT_RESULT_MISMATCH';}
++   }
+    const stale=keys.some(k=>r.subjects[k]!==current.get(k))||now-observed>c.max_age_hours*3600000;
+    if(stale){reason='SCOPE_CHANGED_OR_EXPIRED';if(status==='PASS')status='STALE';}
+   }else need(r.observed_at===null&&r.subjects===null&&r.output_sha256===null&&r.result===null,'unexecuted receipt cannot claim results');
+   records.set(r.check_id,{id:r.check_id,category:c.category,phase:c.phase,status,reason,output_sha256:r.output_sha256});
+  }
++ for(const [k,reviewer] of reviewers)if(checks.get(k).category==='release-review'&&[...reviewers].some(([other,v])=>checks.get(other).category==='review'&&v===reviewer)){const r=records.get(k);if(r.status!=='FAIL'){r.status='INSUFFICIENT';r.reason='RELEASE_REVIEWER_NOT_DISTINCT';}}
+  const rows=[...checks.values()].map(c=>records.get(c.id)??{id:c.id,category:c.category,phase:c.phase,status:'MISSING',reason:null,output_sha256:null});
+  const byId=new Map(rows.map(r=>[r.id,r])),findingIds=new Set(),findings=[];
+- for(const f of e.findings){need(exact(f,['id','severity','status','description','resolution_checks'])&&id(f.id)&&!findingIds.has(f.id)&&['LOW','MEDIUM','HIGH','CRITICAL'].includes(f.severity)&&['OPEN','RESOLVED'].includes(f.status)&&text(f.description)&&list(f.resolution_checks,64)&&unique(f.resolution_checks)&&f.resolution_checks.every(k=>checks.has(k)),'invalid finding');findingIds.add(f.id);need(f.status==='OPEN'?f.resolution_checks.length===0:f.resolution_checks.length>0,'invalid finding resolution');const resolved=f.status==='RESOLVED'&&f.resolution_checks.every(k=>byId.get(k).status==='PASS');findings.push({id:f.id,severity:f.severity,status:resolved?'RESOLVED':'OPEN_OR_UNVERIFIED',blocking:!resolved&&['HIGH','CRITICAL'].includes(f.severity)});}
++ for(const f of e.findings){need(exact(f,['id','severity','status','description','resolution_checks'])&&id(f.id)&&!findingIds.has(f.id)&&['LOW','MEDIUM','HIGH','CRITICAL'].includes(f.severity)&&['OPEN','RESOLVED'].includes(f.status)&&text(f.description)&&list(f.resolution_checks,64)&&unique(f.resolution_checks)&&f.resolution_checks.every(k=>checks.has(k)),'invalid finding');findingIds.add(f.id);need(f.status==='OPEN'?f.resolution_checks.length===0:f.resolution_checks.length>0,'invalid finding resolution');const resolved=f.status==='RESOLVED'&&f.resolution_checks.every(k=>byId.get(k).status==='PASS'&&checks.get(k).finding_ids.includes(f.id))&&(!['HIGH','CRITICAL'].includes(f.severity)||f.resolution_checks.some(k=>kinds[checks.get(k).category]==='test'));findings.push({id:f.id,severity:f.severity,status:resolved?'RESOLVED':'OPEN_OR_UNVERIFIED',blocking:!resolved&&['HIGH','CRITICAL'].includes(f.severity)});}
+  const serious=findings.some(f=>f.blocking),completion=rows.filter(r=>r.phase==='completion').every(r=>r.status==='PASS')&&!serious;
+  const release=p.release_requested?(completion&&rows.every(r=>r.status==='PASS')&&findings.every(f=>f.status==='RESOLVED')?'REVIEW_REQUIRED':'BLOCKED'):'NOT_REQUESTED';
+- return {project_id:p.project_id,risk:p.risk,as_of:asOf,policy_sha256:policyPin,evidence_sha256:evidencePin,checks:rows,findings,completion:completion?'EVIDENCE_READY':'BLOCKED',release_assessment:release,actual_completion:'NOT_CERTIFIED',release_ready:false,output_count:artifacts.size,evidence_authenticity:'CALLER_REVIEW_REQUIRED',scope_adequacy:'CALLER_REVIEW_REQUIRED',execution:'NOT_RUN_BY_TOOL',model_calls:0};
++ return {project_id:p.project_id,risk:p.risk,as_of:asOf,policy_sha256:policyPin,evidence_sha256:evidencePin,checks:rows,findings,completion:completion?'EVIDENCE_READY':'BLOCKED',release_assessment:release,actual_completion:'NOT_CERTIFIED',release_ready:false,output_count:artifacts.size,evidence_authenticity:'CALLER_REVIEW_REQUIRED',scope_adequacy:'CALLER_REVIEW_REQUIRED',execution:'NOT_RUN_BY_TOOL',artifact_validation:'BOUND_NODE_TAP_OR_REVIEW_RECORD_ONLY',reviewer_identity:'CALLER_REVIEW_REQUIRED',model_calls:0};
+ }
+ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{need(process.argv.length===9,'usage: quality-gate.mjs POLICY POLICY_SHA EVIDENCE EVIDENCE_SHA RESOURCE_ROOT ARTIFACT_ROOT AS_OF');const r=assess(...process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.completion==='BLOCKED'||r.release_assessment==='BLOCKED')process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=1;}}
+diff --git a/tests/test-context-pack.mjs b/tests/test-context-pack.mjs
+index 5789b37ce936942c8962c2dc5ac9bc5825aa486e..2b315888b4acfddb3a90d43edfbe11ea83b210b5 100644
+--- a/tests/test-context-pack.mjs
++++ b/tests/test-context-pack.mjs
+@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
+ import { fileURLToPath } from 'node:url';
+ import { selectContext } from '../skills/ai-efficiency-pro/scripts/context-pack.mjs';
+ import { save,readJournal } from '../skills/documentation-pro/scripts/project-memory.mjs';
+-const cp=()=>({task_id:'T1',goal:'가상 업무',revision:'r1',data_class:'synthetic',next_action:'다음 작업',constraints:[{id:'C1',detail:'로컬만'}],decisions:[{id:'D1',detail:'기존 구조 유지'}],failed_attempts:[{id:'F1',detail:'이전 접근 실패'}],verification:[{id:'V1',detail:'Windows',status:'NOT_RUN'}],pending:[{id:'P1',detail:'검토'}],sources:[{id:'S1',detail:'SPEC.md'}]});
++const cp=()=>({project_id:'demo',access_boundary:'local',task_id:'T1',goal:'가상 업무',revision:'r1',data_class:'synthetic',next_action:'다음 작업',constraints:[{id:'C1',detail:'로컬만'}],decisions:[{id:'D1',detail:'기존 구조 유지'}],failed_attempts:[{id:'F1',detail:'이전 접근 실패'}],verification:[{id:'V1',detail:'Windows',status:'NOT_RUN'}],pending:[{id:'P1',detail:'검토'}],sources:[{id:'S1',detail:'SPEC.md'}]});
+ const meta=()=>({source:'spec',revision:'r1',scope:'section-1',access_boundary:'local',sha256:'a'.repeat(64)});
+ const candidate=(id,changes={})=>({id,project_id:'demo',required:false,priority:50,approved:true,is_current:true,previous:meta(),observed:meta(),excerpt:'가상 내용',...changes});
+ const input=(changes={})=>({project_id:'demo',expected_revision:'r1',access_boundary:'local',budget_bytes:65536,checkpoint:cp(),candidates:[],...changes});
+diff --git a/tests/test-continuous-learning.mjs b/tests/test-continuous-learning.mjs
+index 34d612182023e9f7ca39614948843289151bff24..aa7850995a6ca70c02ff3f5a02271ff211b4b681 100644
+--- a/tests/test-continuous-learning.mjs
++++ b/tests/test-continuous-learning.mjs
+@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
+ import {spawn,spawnSync} from 'node:child_process';
+ import {fileURLToPath} from 'node:url';
+ import {propose,decide,lookup,inspectLearning} from '../skills/documentation-pro/scripts/continuous-learning.mjs';
+-import {save} from '../skills/documentation-pro/scripts/project-memory.mjs';
++import {save,readJournal} from '../skills/documentation-pro/scripts/project-memory.mjs';
+ const script=fileURLToPath(new URL('../skills/documentation-pro/scripts/continuous-learning.mjs',import.meta.url));
+ const digest=b=>createHash('sha256').update(b).digest('hex');
+ function setup(t){const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'learn-')),root=path.join(dir,'store');fs.mkdirSync(root);t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));let n=0;
+@@ -44,3 +44,23 @@ test('symlink evidence rejected',{skip:process.platform==='win32'},t=>{const x=s
+ test('oversized evidence rejected',t=>{const x=setup(t),v=x.make();fs.writeFileSync(v.file,Buffer.alloc(65537));assert.throws(()=>x.p(v),/regular input/);});
+ test('CLI explicit proposal approval lookup and historical preview',t=>{const x=setup(t),v=x.make(),f=path.join(x.dir,'input.json'),run=(...args)=>spawnSync(process.execPath,[script,...args],{encoding:'utf8'});fs.writeFileSync(f,JSON.stringify(v.c));let a=run('propose',x.root,'demo','GENESIS',f,v.file);assert.equal(a.status,0,a.stderr);const r=JSON.parse(a.stdout);fs.writeFileSync(f,JSON.stringify({id:v.c.id,candidate_sha256:r.candidate_sha256,action:'APPROVE',reviewer:'owner',reason:'reviewed'}));assert.equal(run('decide',x.root,'demo',r.sha256,f).status,1);a=run('decide',x.root,'demo',r.sha256,f,v.file);assert.equal(a.status,0,a.stderr);const b=JSON.parse(a.stdout);fs.writeFileSync(f,JSON.stringify({key:v.c.key,scope:v.c.scope,evidence_sha256:v.c.evidence_sha256}));a=run('lookup',x.root,'demo',b.sha256,f,v.file);assert.equal(JSON.parse(a.stdout).status,'ADVISORY_ONLY');assert.equal(run('restore-preview',x.root,'demo',b.sha256,'1').status,0);});
+ test('two concurrent proposals at same head publish at most one',async t=>{const x=setup(t),v=x.make(),w=x.make({id:'lesson-2'});const run=z=>new Promise((resolve,reject)=>{const f=path.join(x.dir,z.c.id+'.json');fs.writeFileSync(f,JSON.stringify(z.c));const p=spawn(process.execPath,[script,'propose',x.root,'demo','GENESIS',f,z.file],{stdio:'ignore'});p.on('error',reject);p.on('close',resolve);});assert.deepEqual((await Promise.all([run(v),run(w)])).sort(),[0,1]);});
++
++test('learning can read and append to an explicitly migrated journal without dropping its scope', t => {
++ const x = setup(t), lesson = x.make(), first = x.p(lesson);
++ const read = head => readJournal(x.root, 'demo', head).snapshot;
++ const migrated = save(x.root, 'demo', first.sha256, {
++  reason: 'approved synthetic scope migration',
++  checkpoint: {...read(first.sha256).checkpoint, project_id:'demo', access_boundary:'test-local'}
++ });
++ const approval = x.d(lesson, first, 'APPROVE', migrated.sha256);
++ assert.equal(x.q(lesson, approval.sha256).status, 'ADVISORY_ONLY');
++ const next = x.p(x.make({id:'lesson-2',key:'another-key'}), approval.sha256);
++ for (const entry of [approval, next]) {
++  const snapshot = readJournal(x.root, 'demo', next.sha256, entry.sequence).snapshot;
++  assert.equal(snapshot.schema_version, '2.0.0');
++  assert.equal(snapshot.sha256, entry.sha256);
++  assert.equal(snapshot.checkpoint.project_id, 'demo');
++  assert.equal(snapshot.checkpoint.access_boundary, 'test-local');
++ }
++ assert.equal(x.get(next.sha256, 1).records[0].status, 'PENDING');
++});
+diff --git a/tests/test-phase05g-hardening.mjs b/tests/test-phase05g-hardening.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0c72f15be4c01e6a3342832be28ba6d0f574c7d
+--- /dev/null
++++ b/tests/test-phase05g-hardening.mjs
+@@ -0,0 +1,41 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import {createHash} from 'node:crypto';
++import {spawnSync} from 'node:child_process';
++import {assess} from '../skills/quality-testing-pro/scripts/quality-gate.mjs';
++import {checkpoint,compareCheckpoint,advise} from '../skills/ai-efficiency-pro/scripts/session-guard.mjs';
++import {selectContext} from '../skills/ai-efficiency-pro/scripts/context-pack.mjs';
++const hash=b=>createHash('sha256').update(b).digest('hex');
++const now='2026-12-11T00:00:00.000Z';
++const cp=()=>({project_id:'demo',access_boundary:'local',task_id:'T1',goal:'synthetic',revision:'r1',data_class:'synthetic',next_action:'review',constraints:[],decisions:[{id:'d1',detail:'keep'}],failed_attempts:[],verification:[],pending:[],sources:[]});
++const pack=(checkpoint,over={})=>selectContext({project_id:'demo',access_boundary:'local',expected_revision:'r1',budget_bytes:65536,checkpoint,candidates:[],...over});
++const pass={exit_code:0,total:1,passed:1,failed:0,skipped:0};
++const fail={exit_code:1,total:1,passed:0,failed:1,skipped:0};
++const tap=(name,ok=true)=>`TAP version 13\n${ok?'ok':'not ok'} 1 - ${name}\n1..1\n# tests 1\n# suites 0\n# pass ${+ok}\n# fail ${+!ok}\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1\n`;
++function setup(t){const d=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'g05g-')),rr=path.join(d,'resources'),ar=path.join(d,'artifacts');fs.mkdirSync(rr);fs.mkdirSync(ar);t.after(()=>fs.rmSync(d,{recursive:true,force:true}));const resources=['app','local','target-env'].map(id=>({id,path:id+'.txt'}));for(const r of resources)fs.writeFileSync(path.join(rr,r.path),r.id);const p={schema_version:'2.0.0',data_class:'synthetic',project_id:'demo',risk:'HIGH',release_requested:false,author:'author-1',target_environments:['target-env'],resources,checks:['review','functional','regression','target'].map(category=>({id:category,category,phase:'completion',environment:category==='target'?'target-env':'local',subjects:['app'],max_age_hours:8,finding_ids:category==='regression'?['issue']:[]}))};const e={schema_version:'2.0.0',policy_sha256:null,receipts:[],findings:[]};const put=a=>{const b=typeof a==='string'?a:JSON.stringify(a),h=hash(b);fs.writeFileSync(path.join(ar,h+'.bin'),b);return h;};const record=(c,over={},artifactOver={})=>{const result=c.category==='review'||c.category==='release-review'?{verdict:'PASS',reviewer:c.category==='review'?'reviewer-1':'reviewer-2'}:{...pass};const r={check_id:c.id,status:'EXECUTED',observed_at:now,subjects:Object.fromEntries([c.environment,...c.subjects].map(k=>[k,hash(k)])),output_sha256:null,result,note:'synthetic',...over};const a={format:result.verdict?'review-record-v1':'node-tap-v1',policy_sha256:hash(JSON.stringify(p)),check_id:c.id,observed_at:r.observed_at,subjects:r.subjects,...(result.verdict?result:{exit_code:result.exit_code,stdout:tap(c.id,result.exit_code===0)}),...artifactOver};r.output_sha256=put(a);e.receipts.push(r);return r;};const complete=()=>p.checks.forEach(c=>record(c));const run=()=>{const pb=JSON.stringify(p);e.policy_sha256=hash(pb);const eb=JSON.stringify(e),pf=path.join(d,'p.json'),ef=path.join(d,'e.json');fs.writeFileSync(pf,pb);fs.writeFileSync(ef,eb);return assess(pf,hash(pb),ef,hash(eb),rr,ar,now);};return {p,e,rr,ar,record,complete,put,run};}
++const row=(x,id)=>x.checks.find(c=>c.id===id);
++test('G05F-06 unified ID boundary accepts 256, rejects 257',()=>{let c=cp();c.decisions[0].id='a'.repeat(256);assert.equal(pack(checkpoint(c)).status,'PACK_READY');c.decisions[0].id+='a';assert.throws(()=>checkpoint(c));assert.throws(()=>pack(c));});
++test('G05F-07 unknown fields rejected at root and entry',()=>{for(const c of [{...cp(),extra:true},{...cp(),decisions:[{id:'d',detail:'keep',extra:true}]}]){assert.throws(()=>checkpoint(c));assert.throws(()=>compareCheckpoint(c,cp()));assert.throws(()=>pack(c));}});
++test('NEW scope mismatch or missing binding blocks packet',()=>{const c=cp();assert.equal(pack(checkpoint(c)).status,'PACK_READY');for(const over of [{project_id:'other'},{access_boundary:'other'}])assert.throws(()=>pack(c,over),/checkpoint.*mismatch/);delete c.project_id;delete c.access_boundary;assert.throws(()=>pack(c),/checkpoint.*binding/);});
++test('NEW sparse array is rejected by both helpers',()=>{const c=cp();c.decisions=Array(1);assert.throws(()=>checkpoint(c));assert.throws(()=>pack(c));assert.throws(()=>pack(cp(),{candidates:Array(1)}));});
++test('scope changes are not retained',()=>assert.equal(compareCheckpoint(cp(),{...cp(),project_id:'other'}).retained,false));
++test('manual handoff respects agent budget and is never execution',()=>{const p={complexity:'complex',request:'committee',approved:true,host_available:false,data_approved:true,read_only_enforced:false,pending_write:false,phase_boundary:false,native_compaction:false,already_compacted:false,checkpoint_ready:true,max_agents:0,agents_used:0,context:null};assert.equal(advise(p).collaboration,'BUDGET_BLOCKED');const a=advise({...p,max_agents:2});assert.equal(a.collaboration,'MANUAL_HANDOFF');assert.equal(a.proposed_additional_agents,0);assert.equal(a.execution,'NOT_RUN');});
++test('v2 valid independent review and target evidence is structurally ready',t=>{const x=setup(t);x.complete();const r=x.run();assert.equal(r.completion,'EVIDENCE_READY');assert.equal(r.actual_completion,'NOT_CERTIFIED');assert.equal(r.release_ready,false);});
++test('G05F-01 opaque failed log cannot prove declared pass',t=>{const x=setup(t);x.complete();const f=x.e.receipts.find(r=>r.check_id==='functional');f.output_sha256=x.put('exit_code=1 failed=1');assert.equal(row(x.run(),'functional').status,'INSUFFICIENT');assert.equal(x.run().completion,'BLOCKED');});
++test('G05F-01 supported actual failed TAP cannot become PASS',t=>{const x=setup(t);x.p.checks.forEach(c=>c.id==='functional'?x.record(c,{}, {exit_code:1,stdout:tap('functional',false)}):x.record(c));assert.equal(row(x.run(),'functional').status,'FAIL');});
++test('G05F-01 cannot reuse another check artifact or identical raw test output',t=>{const x=setup(t);x.complete();const f=x.e.receipts.find(r=>r.check_id==='functional'),g=x.e.receipts.find(r=>r.check_id==='regression');g.output_sha256=f.output_sha256;assert.equal(row(x.run(),'regression').status,'INSUFFICIENT');});
++test('G05F-02 target cannot be same as local environment',t=>{const x=setup(t);x.p.target_environments=['local'];x.p.checks.find(c=>c.id==='target').environment='local';assert.throws(x.run,/target environment/);});
++test('G05F-02 review author cannot self-approve',t=>{const x=setup(t);x.p.checks.forEach(c=>c.id==='review'?x.record(c,{result:{verdict:'PASS',reviewer:'author-1'}},{verdict:'PASS',reviewer:'author-1'}):x.record(c));assert.equal(row(x.run(),'review').status,'INSUFFICIENT');});
++test('G05F-03 unrelated review cannot resolve high finding',t=>{const x=setup(t);x.complete();x.e.findings=[{id:'issue',severity:'HIGH',status:'RESOLVED',description:'synthetic defect',resolution_checks:['review']}];assert.equal(x.run().findings[0].status,'OPEN_OR_UNVERIFIED');assert.equal(x.run().completion,'BLOCKED');});
++test('G05F-03 pinned relevant passing retest can structurally resolve',t=>{const x=setup(t);x.complete();x.e.findings=[{id:'issue',severity:'HIGH',status:'RESOLVED',description:'synthetic defect',resolution_checks:['regression']}];assert.equal(x.run().findings[0].status,'RESOLVED');fs.appendFileSync(path.join(x.rr,'app.txt'),'changed');assert.equal(x.run().findings[0].blocking,true);});
++test('unsupported/cancelled/inconsistent TAP never PASS',t=>{for(const raw of [tap('functional').replace('# cancelled 0','# cancelled 1'),tap('functional').replace('# pass 1','# pass 2'),tap('functional').replace('ok 1','not ok 1'),tap('functional').replace('1..1','1..2'),tap('functional')+'# pass 1\n']){const x=setup(t);x.p.checks.forEach(c=>c.id==='functional'?x.record(c,{}, {stdout:raw}):x.record(c));assert.notEqual(row(x.run(),'functional').status,'PASS');}});
++test('real Node 22 flat TAP stdout is parsed',t=>{const x=setup(t);
++ const file=path.join(x.rr,'actual.test.mjs');fs.writeFileSync(file,"import test from 'node:test'; test('actual run',()=>{});\n");const env={...process.env};delete env.NODE_TEST_CONTEXT;const actual=spawnSync(process.execPath,['--test','--test-reporter=tap',file],{encoding:'utf8',env});assert.equal(actual.status,0,actual.stderr);x.p.checks.forEach(c=>c.id==='functional'?x.record(c,{}, {stdout:actual.stdout,exit_code:actual.status}):x.record(c));assert.equal(row(x.run(),'functional').status,'PASS');});
++
++test('separately wrapped identical TAP logs cannot both satisfy checks',t=>{const x=setup(t);x.p.checks.forEach(c=>x.record(c,{},c.id==='regression'?{stdout:tap('functional').replace(/\n/g,'\r\n')}:{}));const r=x.run();assert.equal(row(r,'functional').status,'INSUFFICIENT');assert.equal(row(r,'regression').status,'INSUFFICIENT');});
++test('v1 policy is rejected rather than silently promoted',t=>{const x=setup(t);x.p.schema_version='1.0.0';assert.throws(x.run,/invalid policy/);});
++test('release reviewer must differ from completion reviewer',t=>{const x=setup(t);x.p.release_requested=true;for(const category of ['security','recovery','release-review'])x.p.checks.push({id:category,category,phase:'release',environment:'local',subjects:['app'],max_age_hours:8,finding_ids:[]});x.p.checks.forEach(c=>c.id==='release-review'?x.record(c,{result:{verdict:'PASS',reviewer:'reviewer-1'}},{verdict:'PASS',reviewer:'reviewer-1'}):x.record(c));const r=x.run();assert.equal(row(r,'release-review').status,'INSUFFICIENT');assert.equal(r.release_assessment,'BLOCKED');});
++test('real failed Node process cannot be declared PASS',t=>{const x=setup(t);const file=path.join(x.rr,'actual-fail.test.mjs');fs.writeFileSync(file,"import test from 'node:test'; import assert from 'node:assert/strict'; test('actual failed run',()=>assert.equal(1,2));\n");const env={...process.env};delete env.NODE_TEST_CONTEXT;const actual=spawnSync(process.execPath,['--test','--test-reporter=tap',file],{encoding:'utf8',env});assert.equal(actual.status,1,actual.stderr);x.p.checks.forEach(c=>c.id==='functional'?x.record(c,{}, {stdout:actual.stdout,exit_code:actual.status}):x.record(c));assert.equal(row(x.run(),'functional').status,'FAIL');});
+diff --git a/tests/test-phase05g-memory.mjs b/tests/test-phase05g-memory.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ccb27139beb00104a79e53719c3a72d1dab7ab34
+--- /dev/null
++++ b/tests/test-phase05g-memory.mjs
+@@ -0,0 +1,17 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import {save,readJournal,normalizeCheckpoint} from '../skills/documentation-pro/scripts/project-memory.mjs';
++import {checkpoint} from '../skills/ai-efficiency-pro/scripts/session-guard.mjs';
++import {selectContext} from '../skills/ai-efficiency-pro/scripts/context-pack.mjs';
++const old=()=>({task_id:'T1',goal:'synthetic',revision:'r1',data_class:'synthetic',next_action:'review',constraints:[],decisions:[{id:'d',detail:'keep'}],failed_attempts:[],verification:[],pending:[],sources:[]});
++const scoped=()=>({...old(),project_id:'demo',access_boundary:'local'});
++const root=t=>{const d=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'g05g-memory-'));t.after(()=>fs.rmSync(d,{recursive:true,force:true}));return d;};
++const pack=c=>selectContext({project_id:'demo',access_boundary:'local',expected_revision:'r1',budget_bytes:65536,checkpoint:c,candidates:[]});
++test('existing v1 journal loads byte-identically and requires explicit migration',t=>{const d=root(t),s=save(d,'demo','GENESIS',{reason:'legacy',checkpoint:old()});const file=path.join(d,'project-demo','000001.json'),bytes=fs.readFileSync(file);const r=readJournal(d,'demo',s.sha256);assert.equal(r.snapshot.schema_version,'1.0.0');assert.deepEqual(r.snapshot.checkpoint,old());assert.throws(()=>pack(r.snapshot.checkpoint),/binding required/);const upgraded=checkpoint({...r.snapshot.checkpoint,project_id:'demo',access_boundary:'local'});const next=save(d,'demo',s.sha256,{reason:'explicit approved scope migration',checkpoint:upgraded});assert.deepEqual(fs.readFileSync(file),bytes);const loaded=readJournal(d,'demo',next.sha256);assert.equal(loaded.snapshot.schema_version,'2.0.0');assert.equal(pack(loaded.snapshot.checkpoint).status,'PACK_READY');assert.equal(loaded.snapshot.previous_sha256,s.sha256);});
++test('wrong project save is rejected before journal creation',t=>{const d=root(t);assert.throws(()=>save(d,'other','GENESIS',{reason:'wrong scope',checkpoint:scoped()}),/project mismatch/);assert.deepEqual(fs.readdirSync(d),[]);});
++test('scoped save/read/pack roundtrip preserves all fields',t=>{const d=root(t),c=checkpoint(scoped()),s=save(d,'demo','GENESIS',{reason:'scoped',checkpoint:c});const r=readJournal(d,'demo',s.sha256);assert.deepEqual(pack(r.snapshot.checkpoint).packet.checkpoint,c);assert.deepEqual(normalizeCheckpoint(c),c);});
++test('sparse or partially bound checkpoint rejected by memory',()=>{const a=scoped();a.sources=Array(1);assert.throws(()=>normalizeCheckpoint(a));const b=scoped();delete b.access_boundary;assert.throws(()=>normalizeCheckpoint(b));});
++test('scoped journal cannot silently downgrade to unbound checkpoint',t=>{const d=root(t),s=save(d,'demo','GENESIS',{reason:'scoped',checkpoint:scoped()});assert.throws(()=>save(d,'demo',s.sha256,{reason:'unbound',checkpoint:old()}),/scope downgrade/);assert.equal(readJournal(d,'demo',s.sha256).snapshot.schema_version,'2.0.0');});
+diff --git a/tests/test-quality-gate.mjs b/tests/test-quality-gate.mjs
+index db88144b119b7f5449d04a31f1f3f85446ffbd4a..470b1a05e7270f076e85c38c234dcd2bf1bda889 100644
+--- a/tests/test-quality-gate.mjs
++++ b/tests/test-quality-gate.mjs
+@@ -12,15 +12,16 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
+ const NOW='2026-12-11T00:00:00.000Z',BEFORE='2026-12-10T23:00:00.000Z';
+ function setup(t){const d=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'quality-')),rr=path.join(d,'resources'),ar=path.join(d,'artifacts'),pf=path.join(d,'policy.json'),ef=path.join(d,'evidence.json');fs.mkdirSync(rr);fs.mkdirSync(ar);t.after(()=>fs.rmSync(d,{recursive:true,force:true}));
+  const resources=[{id:'app',path:'app.txt'},{id:'docs',path:'docs.txt'},{id:'local',path:'local.txt'},{id:'target-env',path:'target.txt'}];for(const r of resources)fs.writeFileSync(path.join(rr,r.path),r.id+' v1');
+- const policy={schema_version:'1.0.0',data_class:'synthetic',project_id:'demo',risk:'MEDIUM',release_requested:false,resources,checks:[]};
++ const policy={schema_version:'2.0.0',data_class:'synthetic',project_id:'demo',risk:'MEDIUM',release_requested:false,author:'synthetic-author',target_environments:['target-env'],resources,checks:[]};
+  const receipts=[],findings=[];const put=s=>{const b=Buffer.from(s),h=hash(b);fs.writeFileSync(path.join(ar,h+'.bin'),b);return h;};
+- const add=(category,phase='completion',subjects=['app'],environment='local')=>{const c={id:'check-'+category,category,phase,environment,subjects,max_age_hours:8};policy.checks.push(c);return c;};
+- const record=(c,over={})=>{const r={check_id:c.id,status:'EXECUTED',observed_at:BEFORE,subjects:Object.fromEntries([c.environment,...c.subjects].map(k=>[k,hash(fs.readFileSync(path.join(rr,resources.find(v=>v.id===k).path)))])),output_sha256:put(c.id+' synthetic output'),result:['review','release-review'].includes(c.category)?{verdict:'PASS',reviewer:'synthetic-reviewer'}:{exit_code:0,total:3,passed:3,failed:0,skipped:0},note:'synthetic observation',...over};receipts.push(r);return r;};
++ const add=(category,phase='completion',subjects=['app'],environment='local')=>{const c={id:'check-'+category,category,phase,environment,subjects,max_age_hours:8,finding_ids:category==='functional'?['issue']:[]};policy.checks.push(c);return c;};
++ const sync=r=>{if(r.status!=='EXECUTED')return;const c=policy.checks.find(c=>c.id===r.check_id),v=r.result;const artifact={format:v.verdict?'review-record-v1':'node-tap-v1',policy_sha256:hash(JSON.stringify(policy)),check_id:r.check_id,observed_at:r.observed_at,subjects:r.subjects};if(v.verdict)Object.assign(artifact,v);else{const rows=[];for(let i=0;i<v.total;i++)rows.push(`${i<v.passed||i>=v.passed+v.failed?'ok':'not ok'} ${i+1} - ${c.id} ${i}${i>=v.passed+v.failed?' # SKIP synthetic':''}`);Object.assign(artifact,{exit_code:v.exit_code,stdout:['TAP version 13',...rows,`1..${v.total}`,`# tests ${v.total}`,'# suites 0',`# pass ${v.passed}`,`# fail ${v.failed}`,'# cancelled 0',`# skipped ${v.skipped}`,'# todo 0','# duration_ms 1',''].join('\n')});}r.output_sha256=put(JSON.stringify(artifact));};
++ const record=(c,over={})=>{const r={check_id:c.id,status:'EXECUTED',observed_at:BEFORE,subjects:Object.fromEntries([c.environment,...c.subjects].map(k=>[k,hash(fs.readFileSync(path.join(rr,resources.find(v=>v.id===k).path)))])),output_sha256:null,result:['review','release-review'].includes(c.category)?{verdict:'PASS',reviewer:c.category==='review'?'synthetic-reviewer':'release-reviewer'}:{exit_code:0,total:3,passed:3,failed:0,skipped:0},note:'synthetic observation',...over};if(r.status==='EXECUTED')sync(r);receipts.push(r);return r;};
+  const review=add('review','completion',['docs']),functional=add('functional');const complete=()=>{for(const c of policy.checks)record(c);};
+  const release=()=>{policy.release_requested=true;for(const cat of ['target','security','recovery','release-review'])if(!policy.checks.some(c=>c.category===cat))add(cat,'release',['app'],cat==='target'?'target-env':'local');};
+  const risk=(v)=>{policy.risk=v;for(const cat of v==='HIGH'?['regression','target']:v==='CRITICAL'?['regression','target','security','recovery']:[])add(cat,'completion',['app'],cat==='target'?'target-env':'local');};
+- const write=()=>{const a=JSON.stringify(policy),p=hash(a),b=JSON.stringify({schema_version:'1.0.0',policy_sha256:p,receipts,findings});fs.writeFileSync(pf,a);fs.writeFileSync(ef,b);return [pf,p,ef,hash(b),rr,ar,NOW];};
+- const run=()=>assess(...write());return {d,rr,ar,pf,ef,policy,receipts,findings,add,record,complete,release,risk,write,run,review,functional,put};}
++ const write=()=>{const a=JSON.stringify(policy),p=hash(a),b=JSON.stringify({schema_version:'2.0.0',policy_sha256:p,receipts,findings});fs.writeFileSync(pf,a);fs.writeFileSync(ef,b);return [pf,p,ef,hash(b),rr,ar,NOW];};
++ const run=()=>assess(...write());return {d,rr,ar,pf,ef,policy,receipts,findings,add,record,complete,release,risk,write,run,review,functional,put,sync};}
+ const row=(r,id)=>r.checks.find(c=>c.id==='check-'+id);
+ const notRun={status:'NOT_RUN',observed_at:null,subjects:null,output_sha256:null,result:null};
+ test('empty evidence blocks all mandatory checks',t=>{const x=setup(t),r=x.run();assert.equal(r.completion,'BLOCKED');assert.ok(r.checks.every(c=>c.status==='MISSING'));});
+@@ -36,21 +37,21 @@ test('release-only functional cannot satisfy completion profile',t=>{const x=set
+ test('release requires separate categories',t=>{const x=setup(t);x.policy.release_requested=true;assert.throws(x.run,/release profile/);});
+ test('release evidence missing does not erase completion distinction',t=>{const x=setup(t);x.release();x.record(x.review);x.record(x.functional);const r=x.run();assert.equal(r.completion,'EVIDENCE_READY');assert.equal(r.release_assessment,'BLOCKED');});
+ test('all release evidence still requires review and never grants release',t=>{const x=setup(t);x.release();x.complete();const r=x.run();assert.equal(r.release_assessment,'REVIEW_REQUIRED');assert.equal(r.release_ready,false);});
+-test('nonzero exit fails even with all cases passed',t=>{const x=setup(t);x.complete();x.receipts[1].result.exit_code=1;assert.equal(row(x.run(),'functional').status,'FAIL');});
+-test('failed tests cannot pass with zero exit',t=>{const x=setup(t);x.complete();Object.assign(x.receipts[1].result,{passed:2,failed:1});assert.equal(row(x.run(),'functional').status,'FAIL');});
+-test('zero tests insufficient',t=>{const x=setup(t);x.complete();Object.assign(x.receipts[1].result,{total:0,passed:0});assert.equal(row(x.run(),'functional').status,'INSUFFICIENT');});
+-test('skipped tests insufficient',t=>{const x=setup(t);x.complete();Object.assign(x.receipts[1].result,{passed:2,skipped:1});assert.equal(row(x.run(),'functional').status,'INSUFFICIENT');});
++test('nonzero exit fails even with all cases passed',t=>{const x=setup(t);x.complete();x.receipts[1].result.exit_code=1;x.sync(x.receipts[1]);assert.equal(row(x.run(),'functional').status,'FAIL');});
++test('failed tests cannot pass with zero exit',t=>{const x=setup(t);x.complete();Object.assign(x.receipts[1].result,{passed:2,failed:1});x.sync(x.receipts[1]);assert.equal(row(x.run(),'functional').status,'FAIL');});
++test('zero tests insufficient',t=>{const x=setup(t);x.complete();Object.assign(x.receipts[1].result,{total:0,passed:0});x.sync(x.receipts[1]);assert.equal(row(x.run(),'functional').status,'INSUFFICIENT');});
++test('skipped tests insufficient',t=>{const x=setup(t);x.complete();Object.assign(x.receipts[1].result,{passed:2,skipped:1});x.sync(x.receipts[1]);assert.equal(row(x.run(),'functional').status,'INSUFFICIENT');});
+ test('inconsistent test counts rejected',t=>{const x=setup(t);x.complete();x.receipts[1].result.passed=9;assert.throws(x.run,/invalid test counts/);});
+-test('review failure blocks completion',t=>{const x=setup(t);x.complete();x.receipts[0].result.verdict='FAIL';assert.equal(x.run().completion,'BLOCKED');});
++test('review failure blocks completion',t=>{const x=setup(t);x.complete();x.receipts[0].result.verdict='FAIL';x.sync(x.receipts[0]);assert.equal(x.run().completion,'BLOCKED');});
+ test('not run and unsupported preserved without output',t=>{const x=setup(t);x.record(x.review,notRun);x.record(x.functional,{...notRun,status:'UNSUPPORTED'});const r=x.run();assert.deepEqual(r.checks.map(c=>c.status),['NOT_RUN','UNSUPPORTED']);assert.equal(r.completion,'BLOCKED');});
+ test('not run cannot claim executed evidence',t=>{const x=setup(t);x.record(x.review,{status:'NOT_RUN'});assert.throws(x.run,/unexecuted receipt/);});
+ test('changed app invalidates only affected evidence',t=>{const x=setup(t);x.complete();fs.appendFileSync(path.join(x.rr,'app.txt'),'changed');const r=x.run();assert.equal(row(r,'functional').status,'STALE');assert.equal(row(r,'review').status,'PASS');});
+ test('unrelated target change does not invalidate local scope',t=>{const x=setup(t);x.complete();fs.appendFileSync(path.join(x.rr,'target.txt'),'changed');assert.equal(x.run().completion,'EVIDENCE_READY');});
+ test('changed environment descriptor invalidates scoped evidence',t=>{const x=setup(t);x.complete();fs.appendFileSync(path.join(x.rr,'local.txt'),'changed');assert.ok(x.run().checks.every(c=>c.status==='STALE'));});
+ test('missing scoped subject rejected',t=>{const x=setup(t);x.complete();delete x.receipts[1].subjects.app;assert.throws(x.run,/scope mismatch/);});
+-test('old evidence expires and boundary is inclusive',t=>{const x=setup(t);x.complete();x.receipts[1].observed_at='2026-12-10T16:00:00.000Z';assert.equal(row(x.run(),'functional').status,'PASS');x.receipts[1].observed_at='2026-12-10T15:59:59.999Z';assert.equal(row(x.run(),'functional').status,'STALE');});
++test('old evidence expires and boundary is inclusive',t=>{const x=setup(t);x.complete();x.receipts[1].observed_at='2026-12-10T16:00:00.000Z';x.sync(x.receipts[1]);assert.equal(row(x.run(),'functional').status,'PASS');x.receipts[1].observed_at='2026-12-10T15:59:59.999Z';x.sync(x.receipts[1]);assert.equal(row(x.run(),'functional').status,'STALE');});
+ test('future timestamp rejected',t=>{const x=setup(t);x.complete();x.receipts[1].observed_at='2026-12-11T00:00:00.001Z';assert.throws(x.run,/future evidence/);});
+-test('stale failure remains failure',t=>{const x=setup(t);x.complete();x.receipts[1].result.exit_code=1;fs.appendFileSync(path.join(x.rr,'app.txt'),'changed');const r=row(x.run(),'functional');assert.equal(r.status,'FAIL');assert.equal(r.reason,'SCOPE_CHANGED_OR_EXPIRED');});
++test('stale failure remains failure',t=>{const x=setup(t);x.complete();x.receipts[1].result.exit_code=1;x.sync(x.receipts[1]);fs.appendFileSync(path.join(x.rr,'app.txt'),'changed');const r=row(x.run(),'functional');assert.equal(r.status,'FAIL');assert.equal(r.reason,'SCOPE_CHANGED_OR_EXPIRED');});
+ test('duplicate and unknown receipts rejected',t=>{const x=setup(t);x.complete();x.receipts.push(x.receipts[0]);assert.throws(x.run,/duplicate receipt/);x.receipts.pop();x.receipts[0].check_id='unknown';assert.throws(x.run,/receipt/);});
+ test('critical open finding overrides passing checks',t=>{const x=setup(t);x.complete();x.findings.push({id:'issue',severity:'CRITICAL',status:'OPEN',description:'synthetic issue',resolution_checks:[]});assert.equal(x.run().completion,'BLOCKED');});
+ test('high resolution requires current passing checks',t=>{const x=setup(t);x.complete();x.findings.push({id:'issue',severity:'HIGH',status:'RESOLVED',description:'synthetic issue',resolution_checks:[x.functional.id]});assert.equal(x.run().findings[0].status,'RESOLVED');fs.appendFileSync(path.join(x.rr,'app.txt'),'changed');assert.equal(x.run().findings[0].blocking,true);});
+@@ -63,3 +64,24 @@ test('unsafe resource path rejected',t=>{const x=setup(t);x.policy.resources[0].
+ test('resource and artifact symlinks rejected',{skip:process.platform==='win32'},t=>{const x=setup(t);x.complete();const f=path.join(x.rr,'app.txt'),g=path.join(x.d,'else');fs.renameSync(f,g);fs.symlinkSync(g,f);assert.throws(x.run,/symlink resource/);fs.unlinkSync(f);fs.renameSync(g,f);const p=path.join(x.ar,x.receipts[0].output_sha256+'.bin');fs.renameSync(p,g);fs.symlinkSync(g,p);assert.throws(x.run,/regular file/);});
+ test('unknown fields, non-synthetic policy, invalid risk rejected',t=>{const x=setup(t);x.policy.data_class='approved_local';assert.throws(x.run,/invalid policy/);x.policy.data_class='synthetic';x.policy.extra=true;assert.throws(x.run,/invalid policy/);delete x.policy.extra;x.policy.risk='UNKNOWN';assert.throws(x.run,/invalid policy/);});
+ test('CLI distinguishes incomplete, ready, invalid and is read only',t=>{const x=setup(t),run=(...a)=>spawnSync(process.execPath,[script,...a],{encoding:'utf8'});let a=x.write(),b=fs.readFileSync(x.ef),r=run(...a);assert.equal(r.status,2,r.stderr);assert.deepEqual(fs.readFileSync(x.ef),b);x.complete();a=x.write();r=run(...a);assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).actual_completion,'NOT_CERTIFIED');assert.equal(run().status,1);});
++
++test('a bound nonzero exit remains FAIL when the TAP format is unsupported', t => {
++ const x = setup(t);
++ x.complete();
++ const receipt = x.receipts[1];
++ const artifact = JSON.parse(fs.readFileSync(path.join(x.ar, receipt.output_sha256 + '.bin')));
++ artifact.exit_code = 1;
++ artifact.stdout = 'test runner stopped before emitting the TAP plan\n';
++ receipt.output_sha256 = x.put(JSON.stringify(artifact));
++ assert.equal(row(x.run(), 'functional').status, 'FAIL');
++});
++
++test('ambiguous top-level TAP result lines block a declared pass', t => {
++ const x = setup(t);
++ x.complete();
++ const receipt = x.receipts[1];
++ const artifact = JSON.parse(fs.readFileSync(path.join(x.ar, receipt.output_sha256 + '.bin')));
++ artifact.stdout = artifact.stdout.replace('1..3', 'not ok - unnumbered result\n1..3');
++ receipt.output_sha256 = x.put(JSON.stringify(artifact));
++ assert.equal(row(x.run(), 'functional').status, 'INSUFFICIENT');
++});
+diff --git a/tests/test-review-exchange.mjs b/tests/test-review-exchange.mjs
+index feea5717fa4bf993581f3c3e26c97d95577a052c..443b3ee39b3bcdd6fa614fd57e9cd413c851b5bb 100644
+--- a/tests/test-review-exchange.mjs
++++ b/tests/test-review-exchange.mjs
+@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
+ import { fingerprint,prepareReview,acceptReview } from '../skills/ai-orchestration-pro/scripts/review-exchange.mjs';
+ import { save,readJournal } from '../skills/documentation-pro/scripts/project-memory.mjs';
+ const sha=c=>c.repeat(64);
+-const cp=()=>({task_id:'T1',goal:'가상 검토',revision:'r1',data_class:'synthetic',next_action:'다음 작업',constraints:[{id:'C1',detail:'local only'}],decisions:[{id:'D1',detail:'preserve'}],failed_attempts:[{id:'F1',detail:'failed method'}],verification:[{id:'V1',detail:'Windows',status:'NOT_RUN'}],pending:[],sources:[]});
++const cp=()=>({project_id:'demo',access_boundary:'local',task_id:'T1',goal:'가상 검토',revision:'r1',data_class:'synthetic',next_action:'다음 작업',constraints:[{id:'C1',detail:'local only'}],decisions:[{id:'D1',detail:'preserve'}],failed_attempts:[{id:'F1',detail:'failed method'}],verification:[{id:'V1',detail:'Windows',status:'NOT_RUN'}],pending:[],sources:[]});
+ const dimensions=()=>({provider:'synthetic-B',model:'model-B',host:'manual',host_version:'test',metric_definition:'test',scope:'demo'});
+ function input(){return {request_id:'review-1',author:{provider:'synthetic-A',model:'model-A',session_id:'author-1'},reviewer:{provider:'synthetic-B',model:'model-B',profile:'reviewer'},criteria:[{id:'Q1',question:'Check the decision'},{id:'Q2',question:'Check untested environment'}],transfer_approved:true,data_approved:true,context_input:{project_id:'demo',expected_revision:'r1',access_boundary:'local',budget_bytes:65536,checkpoint:cp(),candidates:[]},usage_input:{project_id:'demo',task_id:'T1',access_boundary:'local',budget:{max_attempts:2,max_agents:1,max_tokens:null,token_scope:null},attempts:[],request:{identity:{operation:'review-1',revision:'r1',input_sha256:sha('a'),method_sha256:sha('b'),environment_sha256:sha('c'),effect:'read_only'},usage_scope:dimensions(),planned_agents:1,planned_tokens:null,approved:true,reuse_approved:false,result_current:false,current_result_sha256:null,evidence_sha256:null,retry_reviewed:false,write_reconciled:false}}};}
+ function pin(x){x.usage_input.request.identity.input_sha256=fingerprint(x).input_sha256;return x;}
+diff --git a/tests/test-stage-pilot.mjs b/tests/test-stage-pilot.mjs
+index b6b37774848b0508ed098ea49d37b486488e751e..2cb6e610ccc30f92910bbcc8af9e5a1c96ddf029 100644
+--- a/tests/test-stage-pilot.mjs
++++ b/tests/test-stage-pilot.mjs
+@@ -11,7 +11,7 @@ const root=fileURLToPath(new URL('../',import.meta.url)),script=path.join(root,'
+ const sha=b=>createHash('sha256').update(b).digest('hex');
+ const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+ const skills=['ai-efficiency-pro','ai-orchestration-pro','planning-pro','debugging-pro','quality-testing-pro'];
+-const helpers=['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs','ai-orchestration-pro/assets/review.synthetic.json'];
++const helpers=['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/session-guard.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs','ai-orchestration-pro/assets/review.synthetic.json'];
+ function fixture(t){
+  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'suite-stage-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const source=path.join(dir,'source'),parent=path.join(dir,'한글 test folder');fs.mkdirSync(source);fs.mkdirSync(parent);const dest=path.join(parent,'suite-pilot-demo'),inv=path.join(dir,'inventory.json');
+@@ -25,7 +25,7 @@ function fixture(t){
+ const cli=(...args)=>spawnSync(process.execPath,[script,...args],{encoding:'utf8'});
+ function child(...args){return new Promise((resolve,reject)=>{const p=spawn(process.execPath,[script,...args],{stdio:'ignore'});p.on('error',reject);p.on('close',resolve);});}
+ test('dry run creates no target and preserves source',t=>{const x=fixture(t),b=fs.readFileSync(x.inv);assert.equal(x.plan().status,'PLAN_ONLY');assert.equal(fs.existsSync(x.dest),false);assert.deepEqual(fs.readFileSync(x.inv),b);});
+-test('stage then verify all bytes with receipt and five skills',t=>{const x=fixture(t);assert.equal(x.stage().status,'STAGED_DRAFT_ONLY');const r=x.verify();assert.equal(r.files,9);assert.deepEqual(r.skills,skills);assert.equal(r.host_activation,'NOT_RUN');assert.equal(r.release,'NOT_APPROVED');});
++test('stage then verify all bytes with receipt and five skills',t=>{const x=fixture(t);assert.equal(x.stage().status,'STAGED_DRAFT_ONLY');const r=x.verify();assert.equal(r.files,10);assert.deepEqual(r.skills,skills);assert.equal(r.host_activation,'NOT_RUN');assert.equal(r.release,'NOT_APPROVED');});
+ test('existing target with user files is never overwritten',t=>{const x=fixture(t);fs.mkdirSync(x.dest);const f=path.join(x.dest,'AGENTS.md');fs.writeFileSync(f,'user');assert.throws(x.stage,/already exists/);assert.equal(fs.readFileSync(f,'utf8'),'user');});
+ test('same destination cannot be restaged',t=>{const x=fixture(t);x.stage();assert.throws(x.stage,/already exists/);assert.equal(x.verify().status,'VERIFIED_DRAFT_ONLY');});
+ test('changed source rejected before any write',t=>{const x=fixture(t);fs.appendFileSync(path.join(x.source,'skills',skills[0],'SKILL.md'),'x');assert.throws(x.stage,/source bytes differ/);assert.equal(fs.existsSync(x.dest),false);});
+@@ -42,3 +42,29 @@ test('symbolic link in source or target rejected',{skip:process.platform==='win3
+ test('actual staged review helpers resolve sibling imports and run example',t=>{const x=fixture(t);x.stage();const r=path.join(x.dest,'.agents','skills','ai-orchestration-pro');const out=spawnSync(process.execPath,[path.join(r,'scripts','review-exchange.mjs'),'prepare',path.join(r,'assets','review.synthetic.json')],{encoding:'utf8'});assert.equal(out.status,0,out.stderr);assert.equal(JSON.parse(out.stdout).status,'READY_FOR_MANUAL_REVIEW');assert.equal(JSON.parse(out.stdout).model_calls,0);});
+ test('CLI requires explicit apply and separate verify',t=>{const x=fixture(t);assert.equal(cli('plan',x.source,x.dest,x.inv,x.p).status,0);assert.equal(cli('stage',x.source,x.dest,x.inv,x.p).status,1);assert.equal(fs.existsSync(x.dest),false);assert.equal(cli('stage',x.source,x.dest,x.inv,x.p,'--apply-synthetic').status,0);assert.equal(cli('verify',x.dest,x.inv,x.p).status,0);});
+ test('two simultaneous writers never overwrite each other',async t=>{const x=fixture(t),a=['stage',x.source,x.dest,x.inv,x.p,'--apply-synthetic'];const codes=await Promise.all([child(...a),child(...a)]);assert.deepEqual(codes.sort(),[0,1]);assert.equal(x.verify().status,'VERIFIED_DRAFT_ONLY');});
++
++test('plan rejects an inventory missing the Context Pack dependency before staging', t => {
++ const x = fixture(t);
++ x.m.files = x.m.files.filter(file => !file.path.endsWith('/session-guard.mjs'));
++ assert.throws(() => planOrStage(x.source, x.dest, x.inv, x.pin(), true), /dependency/);
++ assert.equal(fs.existsSync(x.dest), false);
++});
++
++test('the current pilot inventory stages the checked-in skill versions', t => {
++ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'architecture/SKILL_MANIFEST_V2.json')));
++ const inventory = path.join(root, manifest.pilot_inventory.path);
++ const pin = manifest.pilot_inventory.sha256;
++ const parent = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'pilot-current-'));
++ t.after(() => fs.rmSync(parent, {recursive:true,force:true}));
++ const target = path.join(parent, 'suite-pilot-current');
++ const result = planOrStage(root, target, inventory, pin, true);
++ assert.deepEqual(result.skills, manifest.packs.pilot);
++ assert.equal(result.status, 'STAGED_DRAFT_ONLY');
++ assert.equal(verifyStage(target, inventory, pin).status, 'VERIFIED_DRAFT_ONLY');
++ for (const skill of result.skills) {
++  const entry = manifest.skills.find(s => s.id === skill);
++  for (const helper of entry.additional_helpers ?? []) {
++   assert.ok(fs.statSync(path.join(target, '.agents', 'skills', skill, 'scripts', helper)).isFile());
++  }
++ }
++});
