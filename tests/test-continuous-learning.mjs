@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {propose,decide,lookup,inspectLearning} from '../skills/documentation-pro/scripts/continuous-learning.mjs';
-import {save} from '../skills/documentation-pro/scripts/project-memory.mjs';
+import {save,readJournal} from '../skills/documentation-pro/scripts/project-memory.mjs';
 const script=fileURLToPath(new URL('../skills/documentation-pro/scripts/continuous-learning.mjs',import.meta.url));
 const digest=b=>createHash('sha256').update(b).digest('hex');
 function setup(t){const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'learn-')),root=path.join(dir,'store');fs.mkdirSync(root);t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));let n=0;
@@ -44,3 +44,23 @@ test('symlink evidence rejected',{skip:process.platform==='win32'},t=>{const x=s
 test('oversized evidence rejected',t=>{const x=setup(t),v=x.make();fs.writeFileSync(v.file,Buffer.alloc(65537));assert.throws(()=>x.p(v),/regular input/);});
 test('CLI explicit proposal approval lookup and historical preview',t=>{const x=setup(t),v=x.make(),f=path.join(x.dir,'input.json'),run=(...args)=>spawnSync(process.execPath,[script,...args],{encoding:'utf8'});fs.writeFileSync(f,JSON.stringify(v.c));let a=run('propose',x.root,'demo','GENESIS',f,v.file);assert.equal(a.status,0,a.stderr);const r=JSON.parse(a.stdout);fs.writeFileSync(f,JSON.stringify({id:v.c.id,candidate_sha256:r.candidate_sha256,action:'APPROVE',reviewer:'owner',reason:'reviewed'}));assert.equal(run('decide',x.root,'demo',r.sha256,f).status,1);a=run('decide',x.root,'demo',r.sha256,f,v.file);assert.equal(a.status,0,a.stderr);const b=JSON.parse(a.stdout);fs.writeFileSync(f,JSON.stringify({key:v.c.key,scope:v.c.scope,evidence_sha256:v.c.evidence_sha256}));a=run('lookup',x.root,'demo',b.sha256,f,v.file);assert.equal(JSON.parse(a.stdout).status,'ADVISORY_ONLY');assert.equal(run('restore-preview',x.root,'demo',b.sha256,'1').status,0);});
 test('two concurrent proposals at same head publish at most one',async t=>{const x=setup(t),v=x.make(),w=x.make({id:'lesson-2'});const run=z=>new Promise((resolve,reject)=>{const f=path.join(x.dir,z.c.id+'.json');fs.writeFileSync(f,JSON.stringify(z.c));const p=spawn(process.execPath,[script,'propose',x.root,'demo','GENESIS',f,z.file],{stdio:'ignore'});p.on('error',reject);p.on('close',resolve);});assert.deepEqual((await Promise.all([run(v),run(w)])).sort(),[0,1]);});
+
+test('learning can read and append to an explicitly migrated journal without dropping its scope', t => {
+ const x = setup(t), lesson = x.make(), first = x.p(lesson);
+ const read = head => readJournal(x.root, 'demo', head).snapshot;
+ const migrated = save(x.root, 'demo', first.sha256, {
+  reason: 'approved synthetic scope migration',
+  checkpoint: {...read(first.sha256).checkpoint, project_id:'demo', access_boundary:'test-local'}
+ });
+ const approval = x.d(lesson, first, 'APPROVE', migrated.sha256);
+ assert.equal(x.q(lesson, approval.sha256).status, 'ADVISORY_ONLY');
+ const next = x.p(x.make({id:'lesson-2',key:'another-key'}), approval.sha256);
+ for (const entry of [approval, next]) {
+  const snapshot = readJournal(x.root, 'demo', next.sha256, entry.sequence).snapshot;
+  assert.equal(snapshot.schema_version, '2.0.0');
+  assert.equal(snapshot.sha256, entry.sha256);
+  assert.equal(snapshot.checkpoint.project_id, 'demo');
+  assert.equal(snapshot.checkpoint.access_boundary, 'test-local');
+ }
+ assert.equal(x.get(next.sha256, 1).records[0].status, 'PENDING');
+});

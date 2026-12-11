@@ -7,14 +7,14 @@
   "data_approved": true,
   "context_input": {
     "project_id":"demo","expected_revision":"r1","access_boundary":"local","budget_bytes":65536,
-    "checkpoint": {"task_id":"T1","goal":"가상 검토","revision":"r1","data_class":"synthetic","next_action":"다음 작업","constraints":[{"id":"C1","detail":"local only"}],"decisions":[{"id":"D1","detail":"preserve"}],"failed_attempts":[{"id":"F1","detail":"failed method"}],"verification":[{"id":"V1","detail":"Windows","status":"NOT_RUN"}],"pending":[],"sources":[]},
+    "checkpoint": {"project_id":"demo","access_boundary":"local","task_id":"T1","goal":"가상 검토","revision":"r1","data_class":"synthetic","next_action":"다음 작업","constraints":[{"id":"C1","detail":"local only"}],"decisions":[{"id":"D1","detail":"preserve"}],"failed_attempts":[{"id":"F1","detail":"failed method"}],"verification":[{"id":"V1","detail":"Windows","status":"NOT_RUN"}],"pending":[],"sources":[]},
     "candidates": []
   },
   "usage_input": {
     "project_id":"demo","task_id":"T1","access_boundary":"local",
     "budget":{"max_attempts":2,"max_agents":1,"max_tokens":null,"token_scope":null},"attempts":[],
     "request": {
-      "identity":{"operation":"review-1","revision":"r1","input_sha256":"58c54693c289b107de1c6cfb3ab606c07d30d0132cc174b750a26a18a83cfbac","method_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","environment_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","effect":"read_only"},
+      "identity":{"operation":"review-1","revision":"r1","input_sha256":"3aeb2a62f677a6dd1f688dee5adc1fe82111fb16b9fd40ccd431aede3dbd55da","method_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","environment_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","effect":"read_only"},
       "usage_scope":{"provider":"synthetic-B","model":"model-B","host":"manual","host_version":"test","metric_definition":"test","scope":"demo"},
       "planned_agents":1,"planned_tokens":null,"approved":true,"reuse_approved":false,"result_current":false,"current_result_sha256":null,"evidence_sha256":null,"retry_reviewed":false,"write_reconciled":false
     }

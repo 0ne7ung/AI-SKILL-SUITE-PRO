@@ -1,6 +1,6 @@
 # AI Collaboration PRO — 수동 독립 리뷰 교환 계약
 
-Node.js 22 기준, 하나의 추가 advisor만 사용하는 가상 자료 파일럿. 실제 모델 호출, Paseo 프로필 조회, 네트워크, 자동 위임, 소스 수정, 병합, 백그라운드 실행 없음. ai-efficiency-pro/scripts/context-pack.mjs와 usage-plan.mjs를 상대 경로에서 import하므로 두 스킬이 나란히 배치되어 있어야 한다. 미설치/경로 불일치 시 기존 수동 인계 절차로 전환한다. Documentation의 project-memory에서 복원한 체크포인트를 명시적으로 제공할 수 있으나 journal 조회는 이 도구의 책임이 아니다.
+Node.js 22 기준, 하나의 추가 advisor만 사용하는 가상 자료 파일럿. 실제 모델 호출, Paseo 프로필 조회, 네트워크, 자동 위임, 소스 수정, 병합, 백그라운드 실행 없음. ai-efficiency-pro/scripts/context-pack.mjs와 usage-plan.mjs를 상대 경로에서 import하므로 두 스킬이 나란히 배치되어 있어야 한다. context-pack.mjs와 같은 디렉터리에 session-guard.mjs도 필요하다. 미설치/경로 불일치 시 기존 수동 인계 절차로 전환한다. Documentation의 project-memory에서 복원한 체크포인트를 명시적으로 제공할 수 있으나 journal 조회는 이 도구의 책임이 아니다.
 
 ## 실행 (저장소 루트)
 
@@ -11,7 +11,7 @@ Node.js 22 기준, 하나의 추가 advisor만 사용하는 가상 자료 파일
 
 ## 입력 계약
 
-정확히 request_id(1~128 영문/숫자/밑줄/하이픈), author(provider, model, session_id), reviewer(provider, model, profile), criteria(1~12개 고유 id 및 question), transfer_approved, data_approved, context_input, usage_input. 참여자 및 프로필은 호출자가 확인한 라벨이며 실제 공급자 인증 또는 프로필 조회 결과가 아니다. 추가 호출 및 자료 전송 승인 모두 필요하다. context_input은 기존 context-pack 계약, usage_input은 usage-plan 계약을 그대로 사용한다.
+정확히 request_id(1~128 영문/숫자/밑줄/하이픈), author(provider, model, session_id), reviewer(provider, model, profile), criteria(1~12개 고유 id 및 question), transfer_approved, data_approved, context_input, usage_input. 참여자 및 프로필은 호출자가 확인한 라벨이며 실제 공급자 인증 또는 프로필 조회 결과가 아니다. 추가 호출 및 자료 전송 승인 모두 필요하다. context_input.checkpoint의 project_id·access_boundary는 context_input의 값과, revision은 expected_revision과 일치해야 한다. 기존 예제를 이관하면 fingerprint를 다시 실행하여 usage_input.request.identity.input_sha256을 갱신한다. context_input은 context-pack 계약, usage_input은 usage-plan 계약을 그대로 사용한다.
 
 1. 실제로 필요한 검토 질문을 선정한다. 입력 원문 및 자료 승인, project/revision/currentness를 확인한다. synthetic이 아니거나 명시 승인이 없으면 BLOCKED. PACK_READY만 허용한다. 보조 자료 보류(PACK_PARTIAL)도 검토 후 재준비한다.
 2. fingerprint의 input_sha256을 usage_input.request.identity.input_sha256으로 사용한다. 입력 해시는 request_id, author, reviewer, criteria, context_packet의 JSON.stringify UTF-8 SHA-256. 변경 시 재계산하고 기존 시도 이력을 보존한다. method_sha256과 environment_sha256은 실제 검토 방법과 환경의 확인된 해시로 별도 관리한다.

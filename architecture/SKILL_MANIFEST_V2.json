@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "design_version": "0.3.1-universal",
-  "status": "SESSION_GUARD_PARTIAL_NOT_RELEASED",
+  "status": "PHASE05H_LOCAL_INTEGRATION_NOT_RELEASED",
   "baseline_commit": "fe85c5fc120341cc47500b198a2e4e552a5a4e9f",
   "canonical_root": "skills",
   "project_install_root": ".agents/skills",
@@ -139,7 +139,7 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.5.0-usage.1",
+      "draft_version": "0.5.0-usage.2",
       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
       "additional_helpers": [
         "session-guard.mjs",
@@ -173,7 +173,7 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.5.0-collab.1",
+      "draft_version": "0.5.0-collab.2",
       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
       "additional_helpers": [
         "review-exchange.mjs"
@@ -337,7 +337,7 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "specialist",
-      "draft_version": "0.5.0-gate.1",
+      "draft_version": "0.5.0-gate.2",
       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
       "additional_helpers": [
         "quality-gate.mjs"
@@ -416,7 +416,7 @@
       "additional_sources_required": false,
       "draft_status": "DRAFT_WRITTEN",
       "layer": "core",
-      "draft_version": "0.5.0-learning.1",
+      "draft_version": "0.5.0-learning.2",
       "content_audit": "PHASE05B_REVIEWED_MODEL_TEST_PENDING",
       "additional_helpers": [
         "project-memory.mjs",
@@ -633,7 +633,8 @@
     "Phase05D-1: 37 local Node tests passed for optional checkpoint, compaction/delegation advice, read reuse and usage normalization helpers; native host integration and usage savings NOT_RUN. No changes to installable flags.",
     "Phase05G-3: optional reviewed synthetic lessons within Documentation PRO; reused unmodified project-memory persistence; native activation and actual learning effects NOT_RUN; all 16 installable flags remain false.",
     "Phase05G-4: optional synthetic read-only execution ledger in Planning PRO, pinned plan/ledger/artifact checks and dependency/state tracking; not a runtime, storage engine or release certification. All 16 installable flags false; host activation NOT_RUN.",
-    "Phase05G-5: optional synthetic read-only risk-aware quality gate in Quality Testing PRO; checks pinned policies/evidence, current file hashes, freshness, declared results and findings; no runtime authentication or release certification. All 16 installable flags false; host activation NOT_RUN."
+    "Phase05G-5: optional synthetic read-only risk-aware quality gate in Quality Testing PRO; checks pinned policies/evidence, current file hashes, freshness, declared results and findings; no runtime authentication or release certification. All 16 installable flags false; host activation NOT_RUN.",
+    "Phase05H: Quality Gate policy/evidence v2, scoped Context Pack and Project Memory v1/v2. The five-skill pilot inventory is documented in architecture/INSTALLATION_AND_RELEASE.md."
   ],
   "project_profile_template": "templates/PROJECT_PROFILE.md",
   "profile_loading": "explicit-local-context-only",

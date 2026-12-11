@@ -64,3 +64,24 @@ test('unsafe resource path rejected',t=>{const x=setup(t);x.policy.resources[0].
 test('resource and artifact symlinks rejected',{skip:process.platform==='win32'},t=>{const x=setup(t);x.complete();const f=path.join(x.rr,'app.txt'),g=path.join(x.d,'else');fs.renameSync(f,g);fs.symlinkSync(g,f);assert.throws(x.run,/symlink resource/);fs.unlinkSync(f);fs.renameSync(g,f);const p=path.join(x.ar,x.receipts[0].output_sha256+'.bin');fs.renameSync(p,g);fs.symlinkSync(g,p);assert.throws(x.run,/regular file/);});
 test('unknown fields, non-synthetic policy, invalid risk rejected',t=>{const x=setup(t);x.policy.data_class='approved_local';assert.throws(x.run,/invalid policy/);x.policy.data_class='synthetic';x.policy.extra=true;assert.throws(x.run,/invalid policy/);delete x.policy.extra;x.policy.risk='UNKNOWN';assert.throws(x.run,/invalid policy/);});
 test('CLI distinguishes incomplete, ready, invalid and is read only',t=>{const x=setup(t),run=(...a)=>spawnSync(process.execPath,[script,...a],{encoding:'utf8'});let a=x.write(),b=fs.readFileSync(x.ef),r=run(...a);assert.equal(r.status,2,r.stderr);assert.deepEqual(fs.readFileSync(x.ef),b);x.complete();a=x.write();r=run(...a);assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).actual_completion,'NOT_CERTIFIED');assert.equal(run().status,1);});
+
+test('a bound nonzero exit remains FAIL when the TAP format is unsupported', t => {
+ const x = setup(t);
+ x.complete();
+ const receipt = x.receipts[1];
+ const artifact = JSON.parse(fs.readFileSync(path.join(x.ar, receipt.output_sha256 + '.bin')));
+ artifact.exit_code = 1;
+ artifact.stdout = 'test runner stopped before emitting the TAP plan\n';
+ receipt.output_sha256 = x.put(JSON.stringify(artifact));
+ assert.equal(row(x.run(), 'functional').status, 'FAIL');
+});
+
+test('ambiguous top-level TAP result lines block a declared pass', t => {
+ const x = setup(t);
+ x.complete();
+ const receipt = x.receipts[1];
+ const artifact = JSON.parse(fs.readFileSync(path.join(x.ar, receipt.output_sha256 + '.bin')));
+ artifact.stdout = artifact.stdout.replace('1..3', 'not ok - unnumbered result\n1..3');
+ receipt.output_sha256 = x.put(JSON.stringify(artifact));
+ assert.equal(row(x.run(), 'functional').status, 'INSUFFICIENT');
+});

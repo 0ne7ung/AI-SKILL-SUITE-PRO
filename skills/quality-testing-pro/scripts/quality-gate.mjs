@@ -34,12 +34,21 @@ function parseTap(raw,exitCode){
  const [total,suites,passed,failed,cancelled,skipped,todo]=n.map(m=>Number(m[1]));
  if(![total,suites,passed,failed,cancelled,skipped,todo].every(v=>integer(v,0,1000000))||suites!==0||cancelled!==0||todo!==0||Number(plan[1])!==total||total!==passed+failed+skipped)return null;
  const body=lines.slice(1,-9), results=[];
+ let diagnostic=false;
  for(const l of body){
-  if(/^\s+(?:not ok|ok) \d+/.test(l)||/^1\.\./.test(l)||/^# (?:tests|suites|pass|fail|cancelled|skipped|todo) \d+/.test(l))return null;
+  if(diagnostic){
+   if(l==='  ...') diagnostic=false;
+   else if(l && !l.startsWith('  ')) return null;
+   continue;
+  }
+  if(l==='  ---' && results.length){diagnostic=true;continue;}
+  if(/^# (?:tests|suites|pass|fail|cancelled|skipped|todo) \d+/.test(l))return null;
+  if(!l || l.startsWith('#'))continue;
   const m=/^(not ok|ok) (\d+)(?: - .*)?$/.exec(l);
-  if(m){if(Number(m[2])!==results.length+1)return null;results.push(/ # SKIP(?: |$)/i.test(l)?'skip':/ # TODO(?: |$)/i.test(l)?'todo':m[1]==='ok'?'pass':'fail');}
+  if(!m || Number(m[2])!==results.length+1)return null;
+  results.push(/ # SKIP(?: |$)/i.test(l)?'skip':/ # TODO(?: |$)/i.test(l)?'todo':m[1]==='ok'?'pass':'fail');
  }
- if(results.length!==total||results.filter(x=>x==='pass').length!==passed||results.filter(x=>x==='fail').length!==failed||results.filter(x=>x==='skip').length!==skipped)return null;
+ if(diagnostic||results.length!==total||results.filter(x=>x==='pass').length!==passed||results.filter(x=>x==='fail').length!==failed||results.filter(x=>x==='skip').length!==skipped)return null;
  return {exit_code:exitCode,total,passed,failed,skipped};
 }
 function artifactResult(b,r,c,policyPin){
@@ -47,7 +56,11 @@ function artifactResult(b,r,c,policyPin){
  const base=['format','policy_sha256','check_id','observed_at','subjects'];
  const isTest=kinds[c.category]==='test';
  if(!exact(a,[...base,...(isTest?['exit_code','stdout']:['verdict','reviewer'])])||a.format!==(isTest?'node-tap-v1':'review-record-v1')||a.policy_sha256!==policyPin||a.check_id!==c.id||a.observed_at!==r.observed_at||!isDeepStrictEqual(a.subjects,r.subjects))return null;
- if(isTest){const result=parseTap(a.stdout,a.exit_code);return result?{result,raw_hash:hash(a.stdout.replace(/\r\n/g,'\n').trimEnd())}:null;}
+ if(isTest){
+  const result=parseTap(a.stdout,a.exit_code);
+  return {result, raw_hash:result ? hash(a.stdout.replace(/\r\n/g,'\n').trimEnd()) : null,
+   failed:integer(a.exit_code,1,255)};
+ }
  if(!['PASS','FAIL'].includes(a.verdict)||!text(a.reviewer))return null;
  return {result:{verdict:a.verdict,reviewer:a.reviewer},raw_hash:null};
 }
@@ -70,7 +83,11 @@ export function assess(policyFile,policyPin,evidenceFile,evidencePin,resourceRoo
    const v=r.result;if(kinds[c.category]==='test'){need(exact(v,['exit_code','total','passed','failed','skipped'])&&integer(v.exit_code,0,255)&&['total','passed','failed','skipped'].every(k=>integer(v[k],0,1000000))&&v.total===v.passed+v.failed+v.skipped,'invalid test counts');status=v.exit_code!==0||v.failed>0?'FAIL':v.total===0||v.skipped>0?'INSUFFICIENT':'PASS';}
    else {need(exact(v,['verdict','reviewer'])&&['PASS','FAIL'].includes(v.verdict)&&text(v.reviewer),'invalid review result');status=v.verdict;}
    const observedResult=artifactResult(artifact,r,c,policyPin);
-   if(!observedResult){if(status!=='FAIL')status='INSUFFICIENT';reason='UNSUPPORTED_OR_UNBOUND_ARTIFACT';}
+   if(!observedResult?.result){
+    if(observedResult?.failed)status='FAIL';
+    else if(status!=='FAIL')status='INSUFFICIENT';
+    reason='UNSUPPORTED_OR_UNBOUND_ARTIFACT';
+   }
    else {
     const actual=observedResult.result;
     if(observedResult.raw_hash!==null){

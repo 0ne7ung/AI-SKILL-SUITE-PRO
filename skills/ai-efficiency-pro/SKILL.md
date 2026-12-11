@@ -2,7 +2,7 @@
 name: ai-efficiency-pro
 description: "업무·학습·조사·개발의 긴 AI 세션에서 컨텍스트 관리, 즉시 인계 요약, 반복 탐색 감소, 실제 사용량 비교를 지원한다. Use for long tasks, compaction, handoff summaries and token efficiency. 간단한 작업에는 요약·압축을 강제하지 않는다."
 metadata:
-  version: "0.5.0-usage.1"
+  version: "0.5.0-usage.2"
 ---
 
 # AI Efficiency PRO
@@ -42,7 +42,7 @@ metadata:
 - 읽기 범위를 줄이는 것과 실제 컨텍스트를 압축하는 것을 구분한다.
 
 ### 3. 손실 방지 체크
-- 긴 작업에서 승인된 현재 체크포인트와 출처별 발췌가 준비되어 있고 선택의 실익이 있을 때만 [context-pack.mjs](scripts/context-pack.mjs)를 사용한다. [컨텍스트 선택 계약](references/context-pack.md)에 따라 필수 상태 전체를 보존하고, 동일 출처·버전·범위·접근 경계·해시·발췌만 중복 제거한다. 변경/미확인/미승인 자료는 재사용하지 않는다. 필수 항목의 충돌·예산 부족은 중단하고 보조 항목의 제외 이유는 검토한다. 바이트 예산은 실제 토큰이 아니며, 전체 출력이 아닌 packet의 압축 없는 JSON 직렬화 크기만 제한한다. 원문 최신성·권한·프로젝트 연결은 호출자가 확인하며 자동 압축이나 전송을 하지 않는다.
+- 긴 작업에서 승인된 현재 체크포인트와 출처별 발췌가 준비되어 있고 선택의 실익이 있을 때만 [context-pack.mjs](scripts/context-pack.mjs)를 사용한다. [컨텍스트 선택 계약](references/context-pack.md)에 따라 Session Guard로 체크포인트 내부의 project_id, access_boundary와 요청의 범위 및 revision을 확인한다. 필수 상태 전체를 보존하고, 동일 출처·버전·범위·접근 경계·해시·발췌만 중복 제거한다. 변경/미확인/미승인 자료는 재사용하지 않는다. 필수 항목의 충돌·예산 부족은 중단하고 보조 항목의 제외 이유는 검토한다. 바이트 예산은 실제 토큰이 아니며, 전체 출력이 아닌 packet의 압축 없는 JSON 직렬화 크기만 제한한다. 원문 최신성·권한·프로젝트 연결은 호출자가 확인하며 자동 압축이나 전송을 하지 않는다.
 보존 대상:
 - 사용자의 정확한 목표·필수 제약·제외 범위
 - 변경된 산출물·원문 버전·미완료 상태(개발 시 기준 커밋 포함)

@@ -11,13 +11,13 @@ node scripts/session-guard.mjs usage input.json
 node scripts/session-guard.mjs codex input.json
 
 ### checkpoint / compare
-checkpoint 필수 필드: task_id, goal, revision, data_class(synthetic 또는 approved_local), next_action. 배열 constraints, decisions, failed_attempts, verification, pending, sources는 빈 배열도 허용하며 각각 {id,detail} 형식. verification에는 status(PASS/FAIL/NOT_RUN/BLOCKED) 추가. 전 그룹에서 ID 고유. 입력 승인 라벨은 사실 여부를 인증하지 않으며 비밀 탐지기도 아니다. 추가 필드는 출력에서 제외된다. 필요한 의미가 배열에 이미 포함되는지 확인한다.
-compare 입력: {before: checkpoint, after: checkpoint}. 동일 시점의 정보 보존 검사이며 ID 및 기록 문자열/상태 정확 일치를 검사한다. 바뀌거나 누락된 항목 및 추가 항목을 표시. 합법적인 진행 후 갱신과 구분한다. 동일해도 원문 진실성이나 요약 의미 보존 전체를 보장하지 않는다.
+checkpoint 필수 필드: task_id, goal, revision, data_class(synthetic 또는 approved_local), next_action. 배열 constraints, decisions, failed_attempts, verification, pending, sources는 빈 배열도 허용하며 각각 {id,detail} 형식. verification에는 status(PASS/FAIL/NOT_RUN/BLOCKED) 추가. 전 그룹에서 ID 고유. 입력 승인 라벨은 사실 여부를 인증하지 않으며 비밀 탐지기도 아니다. 그룹은 빈 슬롯 없이 최대 100개이며 항목 ID는 최대 256자다. 정의 밖의 필드는 오류다. project_id와 access_boundary는 둘 다 생략하거나 함께 지정한다. Context Pack에서 사용할 때는 두 필드가 모두 필요하다.
+compare 입력: {before: checkpoint, after: checkpoint}. 동일 시점의 정보 보존 검사이며 ID 및 기록 문자열/상태 정확 일치를 검사한다. 프로젝트 또는 접근 경계 변경은 retained=false로 기록한다. 바뀌거나 누락된 항목 및 추가 항목을 표시. 합법적인 진행 후 갱신과 구분한다. 동일해도 원문 진실성이나 요약 의미 보존 전체를 보장하지 않는다.
 
 ### advise
 입력: complexity(small/normal/complex), request(none/review/committee/handoff), approved, host_available, data_approved, read_only_enforced, pending_write, phase_boundary, native_compaction, already_compacted, checkpoint_ready(각 boolean), max_agents, agents_used(사용자가 정한 추가 에이전트 수 상한 및 이미 사용한 수). context는 null 또는 {used,window,threshold}로 실제 관측한 토큰과 명시한 비율 임계값을 전달한다. 임의 추정한 임계값을 기본값으로 강제하지 않는다. 미관측은 null.
 - 압축은 작은 작업, 이미 압축된 상태에서 추천하지 않는다. 단계 경계 또는 관측된 압력이 있으면 checkpoint 및 진행 중인 쓰기 확인 후 내장 기능이나 수동 요약을 추천한다.
-- 추가 AI는 명시된 요청, 승인, 데이터 권한과 실제 호스트 가용성, 필요한 읽기 전용 제약, 남은 예산 확인 후 추천한다. 모델 비용/구독 한도를 조회하거나 차단하는 실행기가 아니다. 수동 인계는 별도 실제 전달 승인 및 수신자 접근 범위 확인이 필요하다. 두 작업 추천이 동시에 나오는 경우 먼저 상태 보존/미완료 작업을 정리하고 중복 작업 금지. 실행 결과 NOT_RUN.
+- 추가 AI는 명시된 요청, 승인, 데이터 권한과 실제 호스트 가용성, 필요한 읽기 전용 제약, 남은 예산 확인 후 추천한다. 모델 비용/구독 한도를 조회하거나 차단하는 실행기가 아니다. 남은 예산은 수동 인계에도 적용한다. review/handoff는 1명, committee는 2명이 필요하며 부족하면 BUDGET_BLOCKED를 반환한다. 수동 인계는 별도 실제 전달 승인 및 수신자 접근 범위 확인이 필요하다. 두 작업 추천이 동시에 나오는 경우 먼저 상태 보존/미완료 작업을 정리하고 중복 작업 금지. 실행 결과 NOT_RUN.
 
 ### reuse
 입력 {previous,current,approved,is_current}; previous/current 각각 {source,revision,scope,access_boundary,sha256}. SHA256은 실제 원본에서 호출자가 확인한 소문자 64자리. 동일 범위/버전/경계/해시와 유효 승인 및 현재성 확인 시에만 재사용 추천. 도구가 파일 해시를 계산하거나 접근 권한을 인증하지 않는다. 오래된 출처/새 질문/다른 권한은 재확인.

@@ -23,7 +23,7 @@ export function readInventory(file,pin){
  const seen=new Set();let total=0;
  for(const f of m.files){need(exact(f,['path','git_blob','size'])&&validPath(f.path)&&!seen.has(f.path.toLowerCase())&&hex(f.git_blob,40)&&Number.isSafeInteger(f.size)&&f.size>=0&&f.size<=LIMIT,'invalid or duplicate inventory file');seen.add(f.path.toLowerCase());total+=f.size;}
  need(total<=TOTAL&&PILOT.every(s=>seen.has(s+'/skill.md')),'incomplete or oversized inventory');
- for(const p of ['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs'])need(seen.has(p),'missing collaboration dependency');
+ for(const p of ['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/session-guard.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs'])need(seen.has(p),'missing collaboration dependency');
  return {...m,files:m.files.map(f=>({path:f.path,git_blob:f.git_blob,size:f.size}))};
 }
 function safeRead(root,rel){const a=rel.split('/');let p=root;for(const part of a.slice(0,-1))p=realDir(path.join(p,part));return bytes(path.join(p,a.at(-1)));}

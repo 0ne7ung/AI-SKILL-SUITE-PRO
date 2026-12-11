@@ -11,7 +11,7 @@ const root=fileURLToPath(new URL('../',import.meta.url)),script=path.join(root,'
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const skills=['ai-efficiency-pro','ai-orchestration-pro','planning-pro','debugging-pro','quality-testing-pro'];
-const helpers=['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs','ai-orchestration-pro/assets/review.synthetic.json'];
+const helpers=['ai-efficiency-pro/scripts/context-pack.mjs','ai-efficiency-pro/scripts/session-guard.mjs','ai-efficiency-pro/scripts/usage-plan.mjs','ai-orchestration-pro/scripts/review-exchange.mjs','ai-orchestration-pro/assets/review.synthetic.json'];
 function fixture(t){
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'suite-stage-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const source=path.join(dir,'source'),parent=path.join(dir,'한글 test folder');fs.mkdirSync(source);fs.mkdirSync(parent);const dest=path.join(parent,'suite-pilot-demo'),inv=path.join(dir,'inventory.json');
@@ -25,7 +25,7 @@ function fixture(t){
 const cli=(...args)=>spawnSync(process.execPath,[script,...args],{encoding:'utf8'});
 function child(...args){return new Promise((resolve,reject)=>{const p=spawn(process.execPath,[script,...args],{stdio:'ignore'});p.on('error',reject);p.on('close',resolve);});}
 test('dry run creates no target and preserves source',t=>{const x=fixture(t),b=fs.readFileSync(x.inv);assert.equal(x.plan().status,'PLAN_ONLY');assert.equal(fs.existsSync(x.dest),false);assert.deepEqual(fs.readFileSync(x.inv),b);});
-test('stage then verify all bytes with receipt and five skills',t=>{const x=fixture(t);assert.equal(x.stage().status,'STAGED_DRAFT_ONLY');const r=x.verify();assert.equal(r.files,9);assert.deepEqual(r.skills,skills);assert.equal(r.host_activation,'NOT_RUN');assert.equal(r.release,'NOT_APPROVED');});
+test('stage then verify all bytes with receipt and five skills',t=>{const x=fixture(t);assert.equal(x.stage().status,'STAGED_DRAFT_ONLY');const r=x.verify();assert.equal(r.files,10);assert.deepEqual(r.skills,skills);assert.equal(r.host_activation,'NOT_RUN');assert.equal(r.release,'NOT_APPROVED');});
 test('existing target with user files is never overwritten',t=>{const x=fixture(t);fs.mkdirSync(x.dest);const f=path.join(x.dest,'AGENTS.md');fs.writeFileSync(f,'user');assert.throws(x.stage,/already exists/);assert.equal(fs.readFileSync(f,'utf8'),'user');});
 test('same destination cannot be restaged',t=>{const x=fixture(t);x.stage();assert.throws(x.stage,/already exists/);assert.equal(x.verify().status,'VERIFIED_DRAFT_ONLY');});
 test('changed source rejected before any write',t=>{const x=fixture(t);fs.appendFileSync(path.join(x.source,'skills',skills[0],'SKILL.md'),'x');assert.throws(x.stage,/source bytes differ/);assert.equal(fs.existsSync(x.dest),false);});
@@ -42,3 +42,10 @@ test('symbolic link in source or target rejected',{skip:process.platform==='win3
 test('actual staged review helpers resolve sibling imports and run example',t=>{const x=fixture(t);x.stage();const r=path.join(x.dest,'.agents','skills','ai-orchestration-pro');const out=spawnSync(process.execPath,[path.join(r,'scripts','review-exchange.mjs'),'prepare',path.join(r,'assets','review.synthetic.json')],{encoding:'utf8'});assert.equal(out.status,0,out.stderr);assert.equal(JSON.parse(out.stdout).status,'READY_FOR_MANUAL_REVIEW');assert.equal(JSON.parse(out.stdout).model_calls,0);});
 test('CLI requires explicit apply and separate verify',t=>{const x=fixture(t);assert.equal(cli('plan',x.source,x.dest,x.inv,x.p).status,0);assert.equal(cli('stage',x.source,x.dest,x.inv,x.p).status,1);assert.equal(fs.existsSync(x.dest),false);assert.equal(cli('stage',x.source,x.dest,x.inv,x.p,'--apply-synthetic').status,0);assert.equal(cli('verify',x.dest,x.inv,x.p).status,0);});
 test('two simultaneous writers never overwrite each other',async t=>{const x=fixture(t),a=['stage',x.source,x.dest,x.inv,x.p,'--apply-synthetic'];const codes=await Promise.all([child(...a),child(...a)]);assert.deepEqual(codes.sort(),[0,1]);assert.equal(x.verify().status,'VERIFIED_DRAFT_ONLY');});
+
+test('plan rejects an inventory missing the Context Pack dependency before staging', t => {
+ const x = fixture(t);
+ x.m.files = x.m.files.filter(file => !file.path.endsWith('/session-guard.mjs'));
+ assert.throws(() => planOrStage(x.source, x.dest, x.inv, x.pin(), true), /dependency/);
+ assert.equal(fs.existsSync(x.dest), false);
+});

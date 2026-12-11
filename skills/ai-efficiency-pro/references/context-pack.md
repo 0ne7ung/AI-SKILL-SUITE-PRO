@@ -15,7 +15,9 @@ Node.js 22 기준, 기존 AI Efficiency PRO의 선택적 보조 도구. 새로�
 - checkpoint: 기존 Documentation PRO의 project-memory.mjs가 반환한 snapshot.checkpoint 또는 동일 계약의 승인된 현재 체크포인트. project ID와 head pin은 별도로 검증해야 한다.
 - candidates: 최대 100개의 승인된 로컬 발췌 후보.
 
-checkpoint는 task_id, goal, revision, data_class, next_action, constraints, decisions, failed_attempts, verification, pending, sources를 정확히 포함한다. 각 그룹 최대 100개, 항목 id 전역 고유, id 최대 256자, detail 최대 4000자. verification은 PASS/FAIL/NOT_RUN/BLOCKED 그대로 유지. 이 도구는 체크포인트 전체를 필수 정보로 취급하고 임의 축약/변경하지 않는다. data_class는 synthetic 또는 approved_local이다. 승인 라벨만으로 실제 승인이 입증되지 않는다.
+체크포인트는 같은 디렉터리의 session-guard.mjs로 검증한다. 내부 project_id 및 access_boundary는 요청의 두 값과 각각 일치해야 하며 revision은 expected_revision과 일치해야 한다. 결합 값이 없는 v1 스냅샷은 독립 보관한 head, 프로젝트, 접근 경계 및 현재 revision을 확인한 후 명시적으로 이관한다.
+
+checkpoint는 project_id, access_boundary, task_id, goal, revision, data_class, next_action, constraints, decisions, failed_attempts, verification, pending, sources를 정확히 포함한다. 각 그룹 최대 100개, 항목 id 전역 고유, id 최대 256자, detail 최대 4000자. verification은 PASS/FAIL/NOT_RUN/BLOCKED 그대로 유지. 이 도구는 체크포인트 전체를 필수 정보로 취급하고 임의 축약/변경하지 않는다. data_class는 synthetic 또는 approved_local이다. 승인 라벨만으로 실제 승인이 입증되지 않는다.
 
 후보는 정확히 다음 필드를 가진다(아래는 가상 예시; 원문 해시는 실사용 시 실제 관측값이어야 함).
 

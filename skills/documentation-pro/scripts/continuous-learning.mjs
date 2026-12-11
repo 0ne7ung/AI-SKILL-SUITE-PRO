@@ -35,37 +35,42 @@ function recordsFrom(cp){
   for(const link of [c.supersedes,c.restores])if(link!==null)need(ids.get(link)?.candidate.key===c.key,'invalid historical link');
   if(r.status==='APPROVED'){need(!active.has(c.key),'conflicting approvals');active.add(c.key);}if(r.status==='PENDING'){need(!pending.has(c.key),'conflicting proposals');pending.add(c.key);}ids.set(c.id,r);records.push(r);
  }
- need(equal(cp,checkpoint(records)),'invalid learning checkpoint');return records;
+ // readJournal has already validated the version and project binding.
+ const binding = Object.hasOwn(cp, 'project_id')
+  ? {project_id: cp.project_id, access_boundary: cp.access_boundary}
+  : {};
+ need(equal(cp,{...checkpoint(records), ...binding}),'invalid learning checkpoint');
+ return {records, binding};
 }
 function load(root,project,head,sequence=null){
  need(id(project)&&(head==='GENESIS'||sha(head)),'project and independently pinned head required');const base=path.resolve(root);need(fs.realpathSync(base)===base&&fs.lstatSync(base).isDirectory(),'trusted real root required');
- if(head==='GENESIS'&&sequence===null){try{fs.lstatSync(path.join(base,'project-'+project));}catch(e){if(e.code==='ENOENT')return [];throw e;}}
- const r=readJournal(base,project,head,sequence);return r.snapshot?recordsFrom(r.snapshot.checkpoint):[];
+ if(head==='GENESIS'&&sequence===null){try{fs.lstatSync(path.join(base,'project-'+project));}catch(e){if(e.code==='ENOENT')return {records:[],binding:{}};throw e;}}
+ const r=readJournal(base,project,head,sequence);return r.snapshot?recordsFrom(r.snapshot.checkpoint):{records:[],binding:{}};
 }
-function persist(root,project,head,records,reason){const r=save(root,project,head,{reason,checkpoint:checkpoint(records)});return {...r,status:'LEARNING_RECORD_SAVED',automatic_application:false,approval_authentication:'CALLER_REQUIRED'};}
+function persist(root,project,head,state,reason){const r=save(root,project,head,{reason,checkpoint:{...checkpoint(state.records), ...state.binding}});return {...r,status:'LEARNING_RECORD_SAVED',automatic_application:false,approval_authentication:'CALLER_REQUIRED'};}
 const find=(rs,id)=>rs.find(r=>r.candidate.id===id);
 const activeFor=(rs,key)=>rs.find(r=>r.candidate.key===key&&r.status==='APPROVED');
 export function propose(root,project,head,input,evidenceFile){
- const c=candidate(input);evidence(evidenceFile,project,c);const rs=load(root,project,head);need(rs.length<LIMIT&&!find(rs,c.id),'record limit or duplicate ID');need(!rs.some(r=>r.candidate.key===c.key&&r.status==='PENDING'),'pending conflict; resolve first');
+ const c=candidate(input);evidence(evidenceFile,project,c);const state=load(root,project,head),rs=state.records;need(rs.length<LIMIT&&!find(rs,c.id),'record limit or duplicate ID');need(!rs.some(r=>r.candidate.key===c.key&&r.status==='PENDING'),'pending conflict; resolve first');
  const active=activeFor(rs,c.key);need(c.supersedes===(active?.candidate.id??null),'active conflict; explicit supersedes required');
  if(c.restores!==null){const prior=find(rs,c.restores);need(prior&&['SUPERSEDED','REVOKED'].includes(prior.status)&&prior.candidate.key===c.key&&prior.candidate.kind===c.kind&&prior.candidate.lesson===c.lesson&&prior.candidate.evidence_sha256!==c.evidence_sha256,'restore requires historical approved lesson and fresh evidence');}
  else need(!active||!equal({...active.candidate,id:c.id,supersedes:c.supersedes},c),'duplicate active lesson');
- const candidate_sha256=fingerprint(c);rs.push({candidate:c,candidate_sha256,status:'PENDING',approval:null,resolution:null});return {...persist(root,project,head,rs,'propose '+c.id),candidate_sha256,record_status:'PENDING'};
+ const candidate_sha256=fingerprint(c);rs.push({candidate:c,candidate_sha256,status:'PENDING',approval:null,resolution:null});return {...persist(root,project,head,state,'propose '+c.id),candidate_sha256,record_status:'PENDING'};
 }
 export function decide(root,project,head,input,evidenceFile=null){
- need(exact(input,['id','candidate_sha256','action','reviewer','reason'])&&id(input.id)&&sha(input.candidate_sha256)&&['APPROVE','REJECT','REVOKE'].includes(input.action),'invalid explicit decision');const stamp=review({reviewer:input.reviewer,reason:input.reason});const rs=load(root,project,head),r=find(rs,input.id);need(r&&r.candidate_sha256===input.candidate_sha256,'candidate pin mismatch');
+ need(exact(input,['id','candidate_sha256','action','reviewer','reason'])&&id(input.id)&&sha(input.candidate_sha256)&&['APPROVE','REJECT','REVOKE'].includes(input.action),'invalid explicit decision');const stamp=review({reviewer:input.reviewer,reason:input.reason});const state=load(root,project,head),rs=state.records,r=find(rs,input.id);need(r&&r.candidate_sha256===input.candidate_sha256,'candidate pin mismatch');
  if(input.action==='APPROVE'){need(r.status==='PENDING','only pending may be approved');evidence(evidenceFile,project,r.candidate);const a=activeFor(rs,r.candidate.key);need(r.candidate.supersedes===(a?.candidate.id??null),'active conflict; reject and repropose');if(a){a.status='SUPERSEDED';a.resolution=stamp;}r.status='APPROVED';r.approval=stamp;}
  else if(input.action==='REJECT'){need(r.status==='PENDING','only pending may be rejected');r.status='REJECTED';r.resolution=stamp;}
  else {need(r.status==='APPROVED','only active may be revoked');r.status='REVOKED';r.resolution=stamp;}
- return {...persist(root,project,head,rs,input.action+' '+r.candidate.id),record_status:r.status};
+ return {...persist(root,project,head,state,input.action+' '+r.candidate.id),record_status:r.status};
 }
 export function lookup(root,project,head,query,evidenceFile){
- need(exact(query,['key','scope','evidence_sha256'])&&id(query.key)&&sha(query.evidence_sha256),'invalid lookup');const s=scope(query.scope),r=activeFor(load(root,project,head),query.key);
+ need(exact(query,['key','scope','evidence_sha256'])&&id(query.key)&&sha(query.evidence_sha256),'invalid lookup');const s=scope(query.scope),r=activeFor(load(root,project,head).records,query.key);
  const base={project_id:project,head,automatic_application:false,model_calls:0,currentness:'CALLER_RECHECK_REQUIRED',approval_authentication:'CALLER_REQUIRED'};
  if(!r||!equal(r.candidate.scope,s)||r.candidate.evidence_sha256!==query.evidence_sha256)return {...base,status:'NO_MATCH',lesson:null};
  evidence(evidenceFile,project,r.candidate);return {...base,status:'ADVISORY_ONLY',lesson:r.candidate.lesson,kind:r.candidate.kind,candidate_id:r.candidate.id,approval:r.approval};
 }
-export function inspectLearning(root,project,head,sequence=null){return {status:'READ_ONLY',project_id:project,head,sequence,records:load(root,project,head,sequence),automatic_application:false,model_calls:0};}
+export function inspectLearning(root,project,head,sequence=null){return {status:'READ_ONLY',project_id:project,head,sequence,records:load(root,project,head,sequence).records,automatic_application:false,model_calls:0};}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  try{const [mode,root,project,head,arg,ev]=process.argv.slice(2);const n=process.argv.length;let out;
   if(mode==='propose'&&n===8)out=propose(root,project,head,parse(read(arg)),ev);

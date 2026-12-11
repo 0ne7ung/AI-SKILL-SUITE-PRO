@@ -18,6 +18,8 @@ EXPECTED_HEAD는 독립적인 신뢰 위치에 보존한 직전 저장 응답의
 {
   "reason": "가상 단계 완료",
   "checkpoint": {
+    "project_id": "demo",
+    "access_boundary": "local",
     "task_id": "T01",
     "goal": "가상 프로젝트 개선",
     "revision": "r1",
@@ -33,6 +35,14 @@ EXPECTED_HEAD는 독립적인 신뢰 위치에 보존한 직전 저장 응답의
 }
 ~~~
 정확한 필드 집합을 요구한다. 그룹당 최대 100개, 항목 ID 전역 고유, ID 최대 256자, 상세/목표/작업 ID/revision/다음 행동 최대 4000자, reason 최대 1000자. 검증 상태 PASS/FAIL/NOT_RUN/BLOCKED, 데이터 분류 synthetic/approved_local. 라벨은 실제 승인이나 사실을 인증하지 않는다. 데이터 클래스가 맞더라도 기밀을 기록하지 않는다. 체크포인트마다 필요한 전체 현재 상태를 보존한다. 코드의 revision 문자열은 실제 Git 커밋을 조회하지 않는다.
+
+예시의 PROJECT는 demo다. project_id와 access_boundary를 함께 지정하면 v2(2.0.0)를 저장한다. 내부 프로젝트 ID는 저널의 PROJECT와 일치해야 한다. access_boundary는 공백만으로 구성할 수 없고 최대 256자다. v1(1.0.0)은 두 필드가 없는 기존 형식이다.
+
+### 기존 저널 이관
+
+1. 독립 보관한 최신 head로 load를 실행하고 프로젝트·현재 revision·접근 경계를 확인한다.
+2. 기존 checkpoint 전체를 보존한 채 두 필드를 명시한다. 승인된 사유와 기존 head를 사용해 같은 저널에 save한다.
+3. 새 head로 load하여 v2 및 두 값을 확인한 뒤 Context Pack에 전달한다. 이전 스냅샷과 해시는 그대로 보존한다. v2 이후 v1 추가는 거부한다. head 충돌 시 최신 기록을 다시 확인한다.
 
 ## 저장과 복원
 프로젝트별 project-PROJECT 폴더 안에 000001.json부터 순차 스냅샷을 만든다. 이전 파일 원문 SHA-256과 순번 및 프로젝트 ID를 연결한다. 예상 head가 현재와 다르면 중단; 파일을 먼저 쓰고 fsync한 뒤 같은 디렉터리의 배타적 hard link로 공개한다. hard link 미지원 파일시스템에서는 실패하며 덮어쓰기 대체 경로 없음. 미공개 pending-*.tmp는 조회 결과에서 건수만 보고하고 자동 삭제하지 않는다. 손상된 스냅샷이나 순번 공백, 프로젝트 불일치는 실패 처리하며 이전 정상 스냅샷으로 조용히 자동 후퇴하지 않는다.
